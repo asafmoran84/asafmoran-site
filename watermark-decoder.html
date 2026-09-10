@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>מפענח סימני מים סמויים | אסף מורן</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&family=Frank+Ruhl+Libre:wght@700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FBF9F5;
+      --card: #FFFFFF;
+      --night: #0F172A;
+      --night-sec: #475569;
+      --brass-dark: #785415;
+      --brass-rich: #B88E3E;
+      --brass-wash: #FAF4E6;
+      --brass-border: #DECFAA;
+      --radius: 14px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Assistant", sans-serif;
+      background: var(--bg);
+      color: var(--night);
+      line-height: 1.7;
+      padding: 3rem 1.25rem;
+      min-height: 100vh;
+    }
+    .wrap {
+      max-width: 680px;
+      margin-inline: auto;
+    }
+    .header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    h1 {
+      font-family: "Frank Ruhl Libre", serif;
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--night);
+      margin-bottom: 0.5rem;
+    }
+    p.sub {
+      color: var(--night-sec);
+      font-size: 1rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1.5px solid var(--brass-border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05);
+      margin-bottom: 1.5rem;
+    }
+    label {
+      display: block;
+      font-weight: 800;
+      font-size: 1rem;
+      margin-bottom: 0.5rem;
+      color: var(--night);
+    }
+    textarea {
+      width: 100%;
+      height: 140px;
+      padding: 0.85rem 1rem;
+      border-radius: 8px;
+      border: 1.5px solid #D1D5DB;
+      font-family: inherit;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      resize: vertical;
+      background: #FAFAFA;
+      transition: border-color 0.2s;
+    }
+    textarea:focus {
+      outline: none;
+      border-color: var(--brass-rich);
+      background: #FFFFFF;
+    }
+    .btn-row {
+      display: flex;
+      gap: 0.75rem;
+      margin-top: 1rem;
+      flex-wrap: wrap;
+    }
+    button {
+      padding: 0.65rem 1.6rem;
+      border-radius: 99px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #7A5716 0%, #B88E3E 50%, #9E7428 100%);
+      color: #FFFFFF;
+      border: none;
+      box-shadow: 0 3px 10px rgba(184, 142, 62, 0.3);
+    }
+    .btn-primary:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+    .btn-secondary {
+      background: var(--card);
+      border: 1.5px solid var(--brass-border);
+      color: var(--night);
+    }
+    .btn-secondary:hover {
+      background: var(--brass-wash);
+    }
+    .result-box {
+      display: none;
+      margin-top: 1.5rem;
+      padding: 1.25rem 1.4rem;
+      border-radius: 10px;
+      border: 1.5px solid;
+      animation: fadeIn 0.3s ease;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .result-box.found {
+      background: #F0FDF4;
+      border-color: #86EFAC;
+      color: #14532D;
+    }
+    .result-box.not-found {
+      background: #FEF2F2;
+      border-color: #FECACA;
+      color: #7F1D1D;
+    }
+    .result-id {
+      font-size: 1.35rem;
+      font-weight: 900;
+      font-family: monospace;
+      letter-spacing: 0.05em;
+      margin-top: 0.3rem;
+      display: block;
+      direction: ltr;
+      text-align: right;
+    }
+    .quick-links {
+      text-align: center;
+      margin-top: 2rem;
+      font-size: 0.9rem;
+    }
+    .quick-links a {
+      color: var(--brass-dark);
+      text-decoration: none;
+      font-weight: 700;
+      margin: 0 0.5rem;
+    }
+    .quick-links a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="wrap">
+    <div class="header">
+      <h1>מפענח סימני מים סמויים</h1>
+      <p class="sub">הדבק כאן טקסט שחשוד כהעתקה מהאתר כדי לחלץ את המזהה הסמוי</p>
+    </div>
+
+    <div class="card">
+      <label for="textInput">טקסט לבדיקה:</label>
+      <textarea id="textInput" placeholder="הדבק כאן את הטקסט המועתק (למשל מפוסט, מייל או אתר מתחרה)..."></textarea>
+
+      <div class="btn-row">
+        <button class="btn-primary" onclick="decodeWatermark()">פענח מזהה מדליף</button>
+        <button class="btn-secondary" onclick="clearAll()">נקה</button>
+      </div>
+
+      <div id="resultBox" class="result-box"></div>
+    </div>
+
+    <div class="quick-links">
+      <a href="brain-dump-guide.html" target="_blank">← פתח את מדריך הפריקה היומית לבדיקה</a> &middot;
+      <a href="decision-guide.html" target="_blank">פתח את מדריך קבלת החלטות לבדיקה</a>
+    </div>
+  </div>
+
+  <script>
+    // פונקציית פענוח - זהה ב-100% לקוד הפייתון שסיפקת
+    function extractZeroWidth(text) {
+      var binary = "";
+      var zwCount = 0;
+      for (var i = 0; i < text.length; i++) {
+        var c = text.charAt(i);
+        if (c === "\u200b") {
+          binary += "0";
+          zwCount++;
+        } else if (c === "\u200c") {
+          binary += "1";
+          zwCount++;
+        }
+      }
+
+      var result = "";
+      for (var j = 0; j < binary.length; j += 8) {
+        var chunk = binary.slice(j, j + 8);
+        if (chunk.length === 8) {
+          result += String.fromCharCode(parseInt(chunk, 2));
+        }
+      }
+      return { id: result, count: zwCount };
+    }
+
+    function decodeWatermark() {
+      var text = document.getElementById("textInput").value;
+      var box = document.getElementById("resultBox");
+
+      if (!text || !text.trim()) {
+        box.className = "result-box not-found";
+        box.style.display = "block";
+        box.innerHTML = "נא להדביק טקסט בתיבה כדי לבצע בדיקה.";
+        return;
+      }
+
+      var res = extractZeroWidth(text);
+
+      if (res.id && res.id.length > 0) {
+        box.className = "result-box found";
+        box.style.display = "block";
+        box.innerHTML = 
+          "<strong>נמצא סימן מים סמוי!</strong> (" + res.count + " תווי רוחב-אפס זוהו)<br>" +
+          "המזהה שנחלץ:<br>" +
+          "<span class=\"result-id\">" + escapeHtml(res.id) + "</span>";
+      } else {
+        box.className = "result-box not-found";
+        box.style.display = "block";
+        box.innerHTML = "לא נמצאו תווי סימן מים סמוי בטקסט שהודבק.";
+      }
+    }
+
+    function clearAll() {
+      document.getElementById("textInput").value = "";
+      document.getElementById("resultBox").style.display = "none";
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+<!-- Site mark on a dark tile, so it stays legible as a browser-tab icon on both
+     light and dark tab bars. Same geometry as logo-c2.svg. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="אסף מורן">
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#14313B"/>
+      <stop offset="1" stop-color="#20505E"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#tile)"/>
+  <g fill="none" stroke="#F0DCCB" stroke-width="4.4" stroke-linecap="round">
+    <path d="M12 51 L 32 38"/>
+    <path d="M20 53 L 32 38"/>
+    <path d="M32 53 L 32 38"/>
+    <path d="M44 53 L 32 38"/>
+    <path d="M52 51 L 32 38"/>
+  </g>
+  <path d="M32 39 V 12" fill="none" stroke="#E09A5F" stroke-width="5.2" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,2150 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>לנווט בביטחון: המדריך המעשי ליציאה מאי־ודאות וקבלת החלטות בהירות | אסף מורן</title>
+  <meta name="description" content="המדריך המעשי מבית אסף מורן ליציאה מאי־ודאות וקבלת החלטות בהירות: מעבר מעמדת הנמנע לעמדת הנוכח, מודל SMART, עיקרון הצעד הקטן והמנצח, ודף עבודה אישי לפעולה.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;500;600;700;800&family=Frank+Ruhl+Libre:wght@500;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    /* ==========================================================================
+       DESIGN SYSTEM: לילה ופליז על רקע בהיר (LIGHT EDITION: NIGHT & BRASS)
+       השילוב: רקע נייר/קלף פרימיום בהיר, דיו כחול-לילה עמוק, ונגיעות פליז מוזהב
+       ========================================================================== */
+    :root {
+      /* Backgrounds & Surfaces (בהיר, יוקרתי, טקסטורת נייר איכותי) */
+      --bg-base: #FBF9F5;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F5F1E8;
+      --bg-brass-wash: #FAF4E6;
+      --bg-quote: #F8F5EE;
+      --bg-contrast-light: #F1F5F9;
+
+      /* Night Tones - דיו לילה עמוק לקריאות מושלמת ומראה אצילי */
+      --night-primary: #0F172A;     /* כחול-לילה עמוק וצלול */
+      --night-body: #1E293B;        /* טקסט ראשי */
+      --night-secondary: #475569;   /* טקסט משני */
+      --night-muted: #64748B;       /* הערות ותוויות */
+      --night-chip: #152238;
+
+      /* Brass Palette - פליז מלוטש, עשיר ועתיק */
+      --brass-dark: #785415;
+      --brass-core: #9E7428;
+      --brass-rich: #B88E3E;
+      --brass-light: #D4AF37;
+      --brass-pale: #EED79D;
+      --brass-border: #DECFAA;
+      --brass-border-subtle: rgba(184, 142, 62, 0.22);
+      --brass-glow: rgba(184, 142, 62, 0.12);
+
+      /* Accent Stance Colors */
+      --avoidant-bg: #F8FAFC;
+      --avoidant-border: #CBD5E1;
+      --avoidant-text: #475569;
+      --present-bg: #FDFBF7;
+      --present-border: var(--brass-rich);
+      --present-glow: rgba(184, 142, 62, 0.14);
+
+      /* Gradients */
+      --grad-brass: linear-gradient(135deg, #7A5716 0%, #B88E3E 50%, #9E7428 100%);
+      --grad-brass-badge: linear-gradient(135deg, #FAF4E6 0%, #F5EBCE 100%);
+      --grad-night-badge: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+
+      /* UI Dimensions & Shadows */
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-xl: 26px;
+      --shadow-soft: 0 4px 20px -2px rgba(15, 23, 42, 0.05), 0 2px 6px rgba(184, 142, 62, 0.06);
+      --shadow-card: 0 10px 30px -4px rgba(15, 23, 42, 0.06), 0 2px 8px rgba(184, 142, 62, 0.08);
+      --shadow-hover: 0 14px 34px -4px rgba(15, 23, 42, 0.1), 0 4px 12px rgba(184, 142, 62, 0.14);
+    }
+
+    /* Reset & Base */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+      background-color: var(--bg-base);
+      color: var(--night-body);
+    }
+
+    body {
+      font-family: "Assistant", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      line-height: 1.75;
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse 90% 50% at 50% -5%, #F5EEE1 0%, transparent 70%),
+        radial-gradient(circle at 10% 40%, rgba(184, 142, 62, 0.04) 0%, transparent 40%),
+        var(--bg-base);
+      padding: 2.5rem 1.25rem 5rem;
+      position: relative;
+    }
+
+    /* Watermark / Paper Texture Feel */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image: radial-gradient(rgba(184, 142, 62, 0.12) 1px, transparent 1px);
+      background-size: 32px 32px;
+      opacity: 0.45;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 860px;
+      margin-inline: auto;
+    }
+
+    /* Top Bar */
+    .top-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .palette-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      background: var(--bg-surface);
+      border: 1px solid var(--brass-border);
+      box-shadow: var(--shadow-soft);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--night-primary);
+    }
+
+    .swatch-pair {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .swatch {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+    }
+    .swatch.night { background: var(--night-primary); }
+    .swatch.brass { background: var(--brass-rich); box-shadow: 0 0 5px rgba(184, 142, 62, 0.4); }
+
+    .action-group {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--brass-border);
+      color: var(--brass-dark);
+      padding: 0.5rem 1.15rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--shadow-soft);
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .action-btn:hover {
+      background: var(--bg-brass-wash);
+      border-color: var(--brass-rich);
+      transform: translateY(-1px);
+    }
+
+    .action-btn.btn-outline {
+      color: var(--night-secondary);
+      border-color: #CBD5E1;
+    }
+    .action-btn.btn-outline:hover {
+      background: #F1F5F9;
+      color: var(--night-primary);
+      border-color: #94A3B8;
+    }
+
+    /* Header Card */
+    .guide-header {
+      text-align: center;
+      padding: 3.25rem 2.25rem 2.75rem;
+      border-radius: var(--radius-xl);
+      background: var(--bg-surface);
+      border: 1px solid var(--brass-border);
+      box-shadow: var(--shadow-card);
+      margin-bottom: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .guide-header::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 15%;
+      left: 15%;
+      height: 3.5px;
+      background: var(--grad-brass);
+    }
+
+    .header-sub-tag {
+      display: inline-block;
+      font-size: 0.86rem;
+      letter-spacing: 0.05em;
+      color: var(--brass-dark);
+      font-weight: 800;
+      margin-bottom: 0.85rem;
+      padding: 0.3rem 1rem;
+      border-radius: 99px;
+      background: var(--bg-brass-wash);
+      border: 1px solid var(--brass-border);
+    }
+
+    .guide-title {
+      font-family: "Frank Ruhl Libre", Georgia, serif;
+      font-size: clamp(2.1rem, 4.8vw, 3rem);
+      font-weight: 900;
+      line-height: 1.22;
+      color: var(--night-primary);
+      margin-bottom: 1.35rem;
+      letter-spacing: -0.01em;
+    }
+
+    .guide-title span {
+      background: var(--grad-brass);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .lead-manifesto {
+      font-size: 1.16rem;
+      line-height: 1.88;
+      color: var(--night-body);
+      max-width: 720px;
+      margin-inline: auto;
+      font-weight: 400;
+    }
+
+    .lead-manifesto strong {
+      color: var(--brass-dark);
+      font-weight: 800;
+    }
+
+    /* Section Cards */
+    .section-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--brass-border);
+      border-radius: var(--radius-lg);
+      padding: 2.25rem;
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow-card);
+      position: relative;
+    }
+
+    .section-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      margin-bottom: 1.65rem;
+      border-bottom: 2px solid var(--bg-subtle);
+      padding-bottom: 0.95rem;
+    }
+
+    .section-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: var(--bg-brass-wash);
+      border: 1px solid var(--brass-border);
+      display: grid;
+      place-items: center;
+      color: var(--brass-dark);
+      flex-shrink: 0;
+    }
+
+    .section-title {
+      font-family: "Frank Ruhl Libre", Georgia, serif;
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--night-primary);
+      line-height: 1.3;
+    }
+
+    /* Step Heading inside cards */
+    .step-header-banner {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      margin-bottom: 1.75rem;
+      border-bottom: 2px solid var(--bg-subtle);
+      padding-bottom: 1.25rem;
+    }
+
+    .step-badge-number {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: var(--night-primary);
+      border: 2px solid var(--brass-rich);
+      display: grid;
+      place-items: center;
+      font-family: "Frank Ruhl Libre", serif;
+      font-weight: 900;
+      font-size: 1.5rem;
+      color: #FAF4E5;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.22);
+      flex-shrink: 0;
+    }
+
+    .step-banner-text h2 {
+      font-family: "Frank Ruhl Libre", Georgia, serif;
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--night-primary);
+      line-height: 1.25;
+      margin-bottom: 0.3rem;
+    }
+
+    .step-banner-text p {
+      font-size: 1.02rem;
+      color: var(--night-secondary);
+      font-weight: 500;
+    }
+
+    /* Mindset Stances: The Avoidant vs. The Present (עמדת הנמנע מול עמדת הנוכח) */
+    .stances-comparison-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+      margin-bottom: 1.75rem;
+    }
+
+    @media (min-width: 720px) {
+      .stances-comparison-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .stance-card {
+      border-radius: var(--radius-md);
+      padding: 1.6rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transition: all 0.2s ease;
+    }
+
+    .stance-card.avoidant {
+      background: #F8FAFC;
+      border: 1.5px solid #CBD5E1;
+    }
+
+    .stance-card.avoidant:hover {
+      border-color: #94A3B8;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .stance-card.present {
+      background: linear-gradient(145deg, #FFFDF9 0%, #FAF4E5 100%);
+      border: 1.5px solid var(--brass-rich);
+      box-shadow: 0 4px 16px rgba(184, 142, 62, 0.1);
+    }
+
+    .stance-card.present:hover {
+      box-shadow: 0 6px 22px rgba(184, 142, 62, 0.18);
+      transform: translateY(-2px);
+    }
+
+    .stance-top {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .stance-badge-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .stance-card.avoidant .stance-badge-icon {
+      background: #E2E8F0;
+      color: #475569;
+    }
+
+    .stance-card.present .stance-badge-icon {
+      background: var(--night-primary);
+      color: var(--brass-light);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.25);
+    }
+
+    .stance-name {
+      font-family: "Frank Ruhl Libre", Georgia, serif;
+      font-size: 1.35rem;
+      font-weight: 800;
+    }
+
+    .stance-card.avoidant .stance-name {
+      color: #334155;
+    }
+
+    .stance-card.present .stance-name {
+      color: var(--brass-dark);
+    }
+
+    .stance-desc {
+      font-size: 1.02rem;
+      line-height: 1.75;
+      color: var(--night-body);
+      flex: 1;
+    }
+
+    .stance-card.avoidant .stance-desc strong {
+      color: #1E293B;
+    }
+
+    .stance-card.present .stance-desc strong {
+      color: var(--brass-dark);
+      font-weight: 800;
+    }
+
+    .stance-tagline {
+      margin-top: 1rem;
+      padding-top: 0.85rem;
+      border-top: 1px dashed rgba(0,0,0,0.08);
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .stance-card.avoidant .stance-tagline {
+      color: #64748B;
+    }
+
+    .stance-card.present .stance-tagline {
+      color: var(--brass-core);
+    }
+
+    /* Central Transition Quote Callout */
+    .shift-callout {
+      background: linear-gradient(135deg, #FFFDF8 0%, #FAF4E5 100%);
+      border: 1.5px solid var(--brass-border);
+      border-radius: var(--radius-md);
+      padding: 1.5rem 1.85rem;
+      margin: 1.5rem 0 0.5rem;
+      display: flex;
+      gap: 1.25rem;
+      align-items: center;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .shift-callout-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--night-primary);
+      color: var(--brass-light);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.2);
+    }
+
+    .shift-callout-text {
+      font-size: 1.08rem;
+      line-height: 1.75;
+      color: var(--night-primary);
+    }
+
+    .shift-callout-text strong {
+      color: var(--brass-dark);
+      font-weight: 800;
+    }
+
+    /* 2 Columns: Sphere of Influence (מיפוי מרחב ההשפעה) */
+    .sub-section-title {
+      font-family: "Frank Ruhl Libre", Georgia, serif;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--night-primary);
+      margin: 2rem 0 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .sub-section-title::before {
+      content: "";
+      display: inline-block;
+      width: 7px;
+      height: 20px;
+      background: var(--brass-rich);
+      border-radius: 4px;
+    }
+
+    .sub-section-lead {
+      font-size: 1.05rem;
+      color: var(--night-secondary);
+      margin-bottom: 1.35rem;
+      line-height: 1.75;
+    }
+
+    .sphere-mapping-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.35rem;
+      margin-bottom: 2rem;
+    }
+
+    @media (min-width: 720px) {
+      .sphere-mapping-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .sphere-column {
+      background: var(--bg-base);
+      border: 1px solid var(--brass-border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1.6rem 1.6rem;
+      display: flex;
+      flex-direction: column;
+      transition: all 0.2s ease;
+    }
+
+    .sphere-column:hover {
+      background: #FFFDF9;
+      border-color: var(--brass-rich);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .sphere-col-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+      margin-bottom: 1.15rem;
+      padding-bottom: 0.85rem;
+      border-bottom: 1.5px solid var(--brass-border);
+    }
+
+    .sphere-col-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+    }
+
+    .sphere-column.env .sphere-col-num {
+      background: #E2E8F0;
+      color: #334155;
+    }
+
+    .sphere-column.choice .sphere-col-num {
+      background: var(--night-primary);
+      color: #FAF4E5;
+      border: 1.5px solid var(--brass-rich);
+    }
+
+    .sphere-col-title-wrap h3 {
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--night-primary);
+      line-height: 1.3;
+    }
+
+    .sphere-col-title-wrap span {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--night-muted);
+    }
+
+    .sphere-items-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      margin-bottom: 1.25rem;
+      flex: 1;
+    }
+
+    .sphere-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      font-size: 1rem;
+      line-height: 1.65;
+      color: var(--night-body);
+    }
+
+    .sphere-item svg {
+      flex-shrink: 0;
+      margin-top: 5px;
+    }
+
+    .sphere-insight-pill {
+      background: #FFFFFF;
+      border: 1px dashed var(--brass-border);
+      border-radius: var(--radius-sm);
+      padding: 0.85rem 1rem;
+      font-size: 0.92rem;
+      line-height: 1.6;
+      color: var(--night-secondary);
+      margin-top: auto;
+    }
+
+    .sphere-insight-pill strong {
+      color: var(--brass-dark);
+      font-weight: 800;
+    }
+
+    /* Presence Language Shift (הפעלת שפת הנוכחות) */
+    .dialogue-shift-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .dialogue-shift-card {
+      background: var(--bg-base);
+      border: 1px solid var(--brass-border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1.35rem 1.6rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.85rem;
+      transition: all 0.2s ease;
+    }
+
+    @media (min-width: 680px) {
+      .dialogue-shift-card {
+        grid-template-columns: 1fr auto 1.35fr;
+        align-items: center;
+        gap: 1.25rem;
+      }
+    }
+
+    .dialogue-shift-card:hover {
+      background: #FFFFFF;
+      border-color: var(--brass-rich);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .shift-from {
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: var(--radius-sm);
+      padding: 0.85rem 1.15rem;
+    }
+
+    .shift-tag-neg {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #64748B;
+      margin-bottom: 0.35rem;
+    }
+
+    .shift-from-quote {
+      font-size: 0.98rem;
+      color: #475569;
+      line-height: 1.6;
+    }
+
+    .shift-arrow {
+      display: grid;
+      place-items: center;
+      color: var(--brass-rich);
+    }
+
+    .shift-to {
+      background: linear-gradient(135deg, #FAF4E5 0%, #FFFFFF 100%);
+      border: 1.5px solid var(--brass-rich);
+      border-radius: var(--radius-sm);
+      padding: 0.85rem 1.15rem;
+      box-shadow: 0 2px 8px rgba(184, 142, 62, 0.08);
+    }
+
+    .shift-tag-pos {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--brass-dark);
+      margin-bottom: 0.35rem;
+    }
+
+    .shift-to-quote {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--night-primary);
+      line-height: 1.6;
+    }
+
+    /* Presence Declaration (הצהרת נוכחות אישית) */
+    .declaration-card {
+      background: linear-gradient(135deg, #FFFDF8 0%, #FAF4E5 100%);
+      border: 2px solid var(--brass-rich);
+      border-radius: var(--radius-lg);
+      padding: 2rem 2.25rem;
+      margin: 1.75rem 0 0.5rem;
+      box-shadow: 0 8px 24px rgba(184, 142, 62, 0.15);
+      position: relative;
+      text-align: center;
+    }
+
+    .declaration-emblem {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: var(--night-primary);
+      border: 2px solid var(--brass-light);
+      display: grid;
+      place-items: center;
+      margin: 0 auto 1rem;
+      color: var(--brass-pale);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.25);
+    }
+
+    .declaration-label {
+      font-size: 0.9rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--brass-dark);
+      margin-bottom: 0.65rem;
+      text-transform: uppercase;
+    }
+
+    .declaration-text {
+      font-family: "Frank Ruhl Libre", Georgia, serif;
+      font-size: clamp(1.25rem, 3.2vw, 1.65rem);
+      font-weight: 800;
+      line-height: 1.6;
+      color: var(--night-primary);
+      max-width: 680px;
+      margin: 0 auto 1.35rem;
+    }
+
+    .declaration-actions {
+      display: flex;
+      justify-content: center;
+      gap: 0.75rem;
+    }
+
+    .copy-decl-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--grad-brass);
+      color: #FFFFFF;
+      border: none;
+      padding: 0.55rem 1.4rem;
+      border-radius: 99px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(184, 142, 62, 0.35);
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .copy-decl-btn:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .copy-decl-btn:active {
+      transform: translateY(0);
+    }
+
+    /* SMART Model Section (שלב 2) */
+    .smart-cards-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      margin-top: 1.5rem;
+    }
+
+    .smart-dimension-card {
+      background: var(--bg-base);
+      border: 1px solid var(--brass-border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1.5rem 1.75rem;
+      display: flex;
+      gap: 1.35rem;
+      align-items: flex-start;
+      transition: all 0.2s ease;
+    }
+
+    .smart-dimension-card:hover {
+      background: #FFFFFF;
+      border-color: var(--brass-rich);
+      box-shadow: var(--shadow-soft);
+      transform: translateX(-3px);
+    }
+
+    .smart-letter-badge {
+      width: 54px;
+      height: 54px;
+      border-radius: var(--radius-sm);
+      background: var(--night-primary);
+      border: 2px solid var(--brass-rich);
+      display: grid;
+      place-items: center;
+      font-family: "Frank Ruhl Libre", Georgia, serif;
+      font-weight: 900;
+      font-size: 1.9rem;
+      color: var(--brass-pale);
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.2);
+      flex-shrink: 0;
+      line-height: 1;
+    }
+
+    .smart-card-content {
+      flex: 1;
+    }
+
+    .smart-dim-head {
+      display: flex;
+      align-items: baseline;
+      gap: 0.6rem;
+      margin-bottom: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .smart-dim-title {
+      font-size: 1.22rem;
+      font-weight: 800;
+      color: var(--night-primary);
+    }
+
+    .smart-dim-en {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--brass-dark);
+      background: var(--bg-brass-wash);
+      border: 1px solid var(--brass-border);
+      padding: 0.1rem 0.55rem;
+      border-radius: 4px;
+    }
+
+    .smart-dim-lead {
+      font-size: 1.02rem;
+      line-height: 1.72;
+      color: var(--night-body);
+      margin-bottom: 0.85rem;
+    }
+
+    .smart-dim-lead strong {
+      color: var(--brass-dark);
+      font-weight: 800;
+    }
+
+    .smart-example-pill {
+      background: #FFFFFF;
+      border: 1px dashed var(--brass-border);
+      border-radius: var(--radius-sm);
+      padding: 0.9rem 1.15rem;
+      border-inline-start: 3.5px solid var(--brass-rich);
+      font-size: 0.96rem;
+      line-height: 1.68;
+      color: var(--night-secondary);
+    }
+
+    .smart-example-pill strong {
+      color: var(--brass-dark);
+      font-weight: 800;
+    }
+
+    /* Step 3: The Micro-Win Principle (עיקרון הצעד הקטן והמנצח) */
+    .micro-win-box {
+      background: linear-gradient(135deg, #FFFDF8 0%, #FAF4E5 100%);
+      border: 1.5px solid var(--brass-border);
+      border-radius: var(--radius-md);
+      padding: 1.6rem 1.85rem;
+      margin-bottom: 1.75rem;
+      border-inline-start: 4px solid var(--brass-rich);
+    }
+
+    .micro-win-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--night-primary);
+      margin-bottom: 0.65rem;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .micro-win-text {
+      font-size: 1.04rem;
+      line-height: 1.8;
+      color: var(--night-body);
+    }
+
+    .micro-win-text strong {
+      color: var(--brass-dark);
+      font-weight: 800;
+    }
+
+    .micro-steps-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      margin: 1.5rem 0 2rem;
+    }
+
+    @media (min-width: 600px) {
+      .micro-steps-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .micro-step-card {
+      background: var(--bg-base);
+      border: 1px solid var(--brass-border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1.2rem 1.35rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+      transition: all 0.2s ease;
+    }
+
+    .micro-step-card:hover {
+      background: #FFFFFF;
+      border-color: var(--brass-rich);
+      box-shadow: var(--shadow-soft);
+      transform: translateY(-2px);
+    }
+
+    .micro-step-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: var(--bg-brass-wash);
+      border: 1px solid var(--brass-border);
+      color: var(--brass-dark);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .micro-step-content {
+      font-size: 0.98rem;
+      line-height: 1.65;
+      color: var(--night-body);
+      font-weight: 600;
+    }
+
+    /* Supportive Environment Cards (יצירת סביבה תומכת ומעודדת) */
+    .support-environment-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.15rem;
+      margin-top: 1.25rem;
+    }
+
+    @media (min-width: 680px) {
+      .support-environment-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .support-item-card {
+      background: var(--bg-base);
+      border: 1px solid var(--brass-border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1.4rem 1.5rem;
+      display: flex;
+      gap: 1.1rem;
+      align-items: flex-start;
+      transition: all 0.2s ease;
+    }
+
+    .support-item-card:hover {
+      background: #FFFFFF;
+      border-color: var(--brass-rich);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .support-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: var(--bg-brass-wash);
+      border: 1px solid var(--brass-border);
+      color: var(--brass-dark);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .support-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--night-primary);
+      margin-bottom: 0.35rem;
+    }
+
+    .support-text {
+      font-size: 0.98rem;
+      line-height: 1.68;
+      color: var(--night-secondary);
+    }
+
+    .support-text strong {
+      color: var(--brass-dark);
+    }
+
+    /* Action Worksheet (דף עבודה אישי לפעולה) */
+    .worksheet-section {
+      background: var(--bg-surface);
+      border: 1.5px solid var(--brass-rich);
+      border-radius: var(--radius-xl);
+      padding: 2.5rem 2.25rem;
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow-hover);
+      position: relative;
+    }
+
+    .worksheet-intro-header {
+      text-align: center;
+      margin-bottom: 2rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 2px solid var(--bg-subtle);
+    }
+
+    .worksheet-badge {
+      display: inline-block;
+      font-size: 0.84rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      color: var(--brass-dark);
+      background: var(--bg-brass-wash);
+      border: 1px solid var(--brass-border);
+      padding: 0.25rem 0.9rem;
+      border-radius: 99px;
+      margin-bottom: 0.65rem;
+    }
+
+    .worksheet-main-title {
+      font-family: "Frank Ruhl Libre", Georgia, serif;
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--night-primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .worksheet-sub-note {
+      font-size: 1.02rem;
+      color: var(--night-secondary);
+      max-width: 620px;
+      margin-inline: auto;
+    }
+
+    .worksheet-table-container {
+      width: 100%;
+      overflow-x: auto;
+      margin-bottom: 1.75rem;
+      border: 1.5px solid var(--brass-border);
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .worksheet-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: right;
+    }
+
+    .worksheet-table th {
+      background: var(--bg-brass-wash);
+      color: var(--night-primary);
+      font-family: "Frank Ruhl Libre", serif;
+      font-weight: 800;
+      font-size: 1.05rem;
+      padding: 1.1rem 1.25rem;
+      border-bottom: 2px solid var(--brass-border);
+      white-space: nowrap;
+    }
+
+    .worksheet-table td {
+      padding: 1.25rem 1.25rem;
+      border-bottom: 1px solid var(--bg-subtle);
+      vertical-align: top;
+    }
+
+    .worksheet-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .worksheet-table tr:nth-child(even) td {
+      background: #FAF9F6;
+    }
+
+    .col-step {
+      width: 18%;
+      font-weight: 800;
+      color: var(--brass-dark);
+      font-size: 1.02rem;
+      line-height: 1.4;
+    }
+
+    .col-question {
+      width: 42%;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--night-primary);
+      line-height: 1.65;
+    }
+
+    .col-action {
+      width: 40%;
+    }
+
+    .worksheet-input {
+      width: 100%;
+      min-height: 85px;
+      padding: 0.75rem 0.95rem;
+      border: 1.5px solid var(--brass-border-subtle);
+      border-radius: var(--radius-sm);
+      background: #FFFFFF;
+      font-family: "Assistant", sans-serif;
+      font-size: 0.96rem;
+      line-height: 1.6;
+      color: var(--night-primary);
+      resize: vertical;
+      transition: all 0.2s ease;
+    }
+
+    .worksheet-input:focus {
+      outline: none;
+      border-color: var(--brass-rich);
+      box-shadow: 0 0 0 3px rgba(184, 142, 62, 0.15);
+      background: #FFFDF9;
+    }
+
+    .worksheet-input::placeholder {
+      color: #94A3B8;
+      font-style: italic;
+    }
+
+    /* Printable Line Placeholder (for printed empty sheet) */
+    .print-handwriting-lines {
+      display: none;
+    }
+
+    .worksheet-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius-sm);
+      background: var(--bg-brass-wash);
+      border: 1px solid var(--brass-border);
+    }
+
+    .autosave-status {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--brass-dark);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .worksheet-btns {
+      display: flex;
+      gap: 0.6rem;
+    }
+
+    /* Closing Empowerment Card (זכור: בהירות וביטחון...) */
+    .closing-wisdom-card {
+      margin-top: 2rem;
+      padding: 1.85rem 2.25rem;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, #FAF4E5 0%, #FFFFFF 100%);
+      border: 2px solid var(--brass-rich);
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      box-shadow: var(--shadow-card);
+      text-align: right;
+    }
+
+    .closing-wisdom-icon {
+      font-size: 2.4rem;
+      flex-shrink: 0;
+      line-height: 1;
+    }
+
+    .closing-wisdom-text {
+      font-family: "Frank Ruhl Libre", Georgia, serif;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--night-primary);
+      line-height: 1.75;
+    }
+
+    .closing-wisdom-text strong {
+      color: var(--brass-dark);
+    }
+
+    /* Footer & Copyright */
+    .site-footer {
+      margin-top: 3.5rem;
+      position: relative;
+    }
+
+    .copyright-box {
+      background: var(--bg-surface);
+      border: 1.5px solid var(--brass-border);
+      border-radius: var(--radius-md);
+      padding: 1.75rem 2rem;
+      text-align: center;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .copyright-head {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .copyright-badge {
+      display: inline-grid;
+      place-items: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--bg-brass-wash);
+      border: 1.5px solid var(--brass-rich);
+      color: var(--brass-dark);
+      font-size: 1.05rem;
+      font-weight: 800;
+      line-height: 1;
+      box-shadow: 0 1px 4px rgba(184, 142, 62, 0.2);
+    }
+
+    .copyright-holder {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--night-primary);
+    }
+
+    .copyright-holder a {
+      color: var(--brass-dark);
+      text-decoration: none;
+      border-bottom: 1.5px solid var(--brass-border);
+      transition: all 0.2s ease;
+    }
+
+    .copyright-holder a:hover {
+      color: var(--brass-rich);
+      border-color: var(--brass-rich);
+    }
+
+    .copyright-legal {
+      font-size: 0.95rem;
+      line-height: 1.75;
+      color: var(--night-secondary);
+      max-width: 720px;
+      margin: 0 auto 0.85rem;
+    }
+
+    .copyright-legal a {
+      color: var(--night-primary);
+      font-weight: 700;
+      text-decoration: underline;
+      text-decoration-color: var(--brass-rich);
+      text-underline-offset: 3px;
+      transition: color 0.2s ease;
+    }
+
+    .copyright-legal a:hover {
+      color: var(--brass-dark);
+    }
+
+    .disclaimer-note {
+      font-size: 0.82rem;
+      color: var(--night-muted);
+      margin: 0;
+    }
+
+    .print-page-footer {
+      display: none;
+    }
+
+    /* Print Styles */
+    @media print {
+      @page {
+        margin: 1.4cm 1.4cm 2cm 1.4cm;
+        size: A4 portrait;
+      }
+      body {
+        background: #FFFFFF !important;
+        padding: 0;
+        color: #0F172A !important;
+      }
+      body::before, .top-actions, .declaration-actions, .worksheet-toolbar { 
+        display: none !important; 
+      }
+      .container {
+        max-width: 100% !important;
+        width: 100% !important;
+      }
+      .section-card, .worksheet-section, .guide-header, .shift-callout, .declaration-card, .closing-wisdom-card, .copyright-box {
+        border: 1px solid #CBD5E1 !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+        margin-bottom: 1.5rem !important;
+        padding: 1.5rem !important;
+      }
+      .smart-dimension-card, .micro-step-card, .support-item-card, .stance-card, .sphere-column {
+        break-inside: avoid;
+        border: 1px solid #CBD5E1 !important;
+        box-shadow: none !important;
+      }
+      .worksheet-input {
+        border: none !important;
+        background: transparent !important;
+        padding: 0 !important;
+        resize: none !important;
+        box-shadow: none !important;
+        min-height: auto !important;
+      }
+      .print-handwriting-lines {
+        display: block !important;
+        margin-top: 0.5rem;
+      }
+      .handwriting-line {
+        border-bottom: 1px dotted #94A3B8;
+        height: 22px;
+      }
+      .print-page-footer {
+        display: block !important;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        text-align: center;
+        font-size: 8pt;
+        line-height: 1.4;
+        color: #475569;
+        border-top: 1px solid #CBD5E1;
+        padding-top: 6px;
+        background: #FFFFFF;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    
+    <!-- Top Action Bar -->
+    <div class="top-actions">
+      <div class="palette-badge">
+        <div class="swatch-pair">
+          <span class="swatch night" title="דיו כחול-לילה (Night Navy Ink)"></span>
+          <span class="swatch brass" title="פליז מוזהב (Brushed Brass)"></span>
+        </div>
+        <span>פלטת לילה ופליז על רקע בהיר (Fine Stationery)</span>
+      </div>
+
+      <div class="action-group">
+        <button class="action-btn" onclick="window.print()" title="שמור כ-PDF או הדפס למשרד">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect x="6" y="14" width="12" height="8"></rect>
+          </svg>
+          הדפסה / שמירה כ-PDF
+        </button>
+      </div>
+    </div>
+
+    <!-- Header / Hero -->
+    <header class="guide-header">
+      <span class="header-sub-tag">פרוטוקול לקבלת החלטות ובהירות מעשית</span>
+      <h1 class="guide-title">לנווט בביטחון: <span>המדריך המעשי</span> ליציאה מאי־ודאות וקבלת החלטות בהירות</h1>
+      <p class="lead-manifesto">
+        מדריך זה מציע <strong>שלושה שלבים מובנים, בהירים ומעשיים</strong> ליצירת ביטחון פנימי, 
+        מעבר מהססנות פאסיבית למנהיגות אישית, <strong>והנעת פעולה אפקטיבית</strong> בצומתי חיים והחלטה.
+      </p>
+    </header>
+
+    <!-- מבוא: מהססנות לבהירות מעשית -->
+    <section class="section-card">
+      <div class="section-title-wrap">
+        <div class="section-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+          </svg>
+        </div>
+        <h2 class="section-title">הקדמה: מהססנות לבהירות מעשית</h2>
+      </div>
+
+      <p style="font-size: 1.08rem; line-height: 1.85; color: var(--night-body); margin-bottom: 1.5rem;">
+        אי־ודאות היא חלק טבעי בכל תהליך של התפתחות, שינוי ובחירה בצומתי חיים. הרגע שבו הדרך קדימה עדיין מתבהרת אינו תקלה – הוא מציע הזדמנות יקרת־ערך לעצור, לבחון ערכים ולהגדיר כיוון מדויק.
+      </p>
+
+      <p style="font-size: 1.05rem; font-weight: 700; color: var(--night-primary); margin-bottom: 1.15rem;">
+        בכל צומת כזה קיימות שתי גישות תודעתיות להתמודדות:
+      </p>
+
+      <!-- 2 Stances Comparison Cards -->
+      <div class="stances-comparison-grid">
+        <!-- Stance 1: The Avoidant -->
+        <article class="stance-card avoidant">
+          <div class="stance-top">
+            <div class="stance-badge-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line>
+              </svg>
+            </div>
+            <h3 class="stance-name">עמדת ה"נמנע"</h3>
+          </div>
+          <p class="stance-desc">
+            מצב שבו תשומת הלב מופנית <strong>להמתנה לשינוי חיצוני</strong>, לדחיית החלטות, לחיפוש מתמיד אחר ביטחונות מוחלטים, או לפעולה מתוך תחושה שהנסיבות מכתיבות את הקצב. בעמדה זו האנרגיה ממוקדת במחסומים ובמה שטרם ידוע.
+          </p>
+          <div class="stance-tagline">
+            ⚠️ מוקד תשומת הלב: מה שחסר, מעכב ואינו בשליטתך.
+          </div>
+        </article>
+
+        <!-- Stance 2: The Present -->
+        <article class="stance-card present">
+          <div class="stance-top">
+            <div class="stance-badge-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 14 14"></polyline>
+                <path d="M12 2v2"></path>
+                <path d="M12 20v2"></path>
+              </svg>
+            </div>
+            <h3 class="stance-name">עמדת ה"נוכח"</h3>
+          </div>
+          <p class="stance-desc">
+            מצב שבו תשומת הלב מופנית <strong>לפעולה אקטיבית</strong>, ללקיחת אחריות מלאה על הבחירות, <strong>לזיהוי מרחב ההשפעה הקיים</strong>, ולפסיעה קדימה גם כשהתמונה השלמה נבנית תוך כדי תנועה.
+          </p>
+          <div class="stance-tagline">
+            ✨ מוקד תשומת הלב: פעולה מיידית, מנהיגות ובחירה חופשית.
+          </div>
+        </article>
+      </div>
+
+      <!-- Shift Key Callout -->
+      <div class="shift-callout">
+        <div class="shift-callout-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>
+          </svg>
+        </div>
+        <div class="shift-callout-text">
+          <strong>עקרון המפתח:</strong> המעבר מעמדת ה"נמנע" לעמדת ה"נוכח" אינו דורש העלמת אי־הוודאות, אלא בחירה מודעת <strong>להיות במרכז העשייה וההנהגה של חייך</strong>.
+        </div>
+      </div>
+    </section>
+
+    <!-- שלב 1: איסוף ומיפוי – מעבר מעמדת ה"נמנע" לעמדת ה"נוכח" -->
+    <section class="section-card">
+      <div class="step-header-banner">
+        <div class="step-badge-number">1</div>
+        <div class="step-banner-text">
+          <h2>שלב 1: איסוף ומיפוי – מעבר מעמדת ה"נמנע" לעמדת ה"נוכח"</h2>
+          <p>הצעד הראשון ביצירת ביטחון: הגדרה מדויקת של המציאות ומיקוד תשומת הלב במה שנתון להשפעתך הישירה.</p>
+        </div>
+      </div>
+
+      <!-- 1.1 מיפוי מרחב ההשפעה -->
+      <h3 class="sub-section-title">1. מיפוי מרחב ההשפעה</h3>
+      <p class="sub-section-lead">
+        קח דף חלק וחלק אותו לשני טורים ברורים:
+      </p>
+
+      <div class="sphere-mapping-grid">
+        <!-- Col 1: נתוני הסביבה -->
+        <div class="sphere-column env">
+          <div class="sphere-col-header">
+            <span class="sphere-col-num">1</span>
+            <div class="sphere-col-title-wrap">
+              <h3>נתוני הסביבה</h3>
+              <span>מעבר להשפעה ישירה</span>
+            </div>
+          </div>
+          <ul class="sphere-items-list">
+            <li class="sphere-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>
+              <span><strong>תנאי השוק</strong> והכלכלה הכללית</span>
+            </li>
+            <li class="sphere-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>
+              <span><strong>החלטות ותגובות</strong> של אנשים אחרים</span>
+            </li>
+            <li class="sphere-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>
+              <span><strong>לוחות זמנים חיצוניים</strong> ואילוצים מערכתיים</span>
+            </li>
+          </ul>
+          <div class="sphere-insight-pill">
+            📌 <strong>הגישה הנכונה:</strong> מכירים בהם כנתונים עובדתיים קיימים – ללא מאבק פנימי עקר.
+          </div>
+        </div>
+
+        <!-- Col 2: מרחב הבחירה -->
+        <div class="sphere-column choice">
+          <div class="sphere-col-header">
+            <span class="sphere-col-num">2</span>
+            <div class="sphere-col-title-wrap">
+              <h3>מרחב הבחירה</h3>
+              <span>בשליטה ובהשפעה מלאה</span>
+            </div>
+          </div>
+          <ul class="sphere-items-list">
+            <li class="sphere-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--brass-dark)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span><strong>סדרי עדיפויות</strong> והגבולות האישיים שלך</span>
+            </li>
+            <li class="sphere-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--brass-dark)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span><strong>התגובות והפרשנות</strong> שלך למציאות</span>
+            </li>
+            <li class="sphere-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--brass-dark)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span><strong>המשאבים שאתה מקצה</strong> (זמן, אנרגיה, כסף)</span>
+            </li>
+            <li class="sphere-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--brass-dark)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span><strong>הידע שאתה אוסף</strong> והצעדים שאתה בוחר לעשות</span>
+            </li>
+          </ul>
+          <div class="sphere-insight-pill" style="border-color: var(--brass-rich); background: #FAF4E5;">
+            🎯 <strong>הגישה הנכונה:</strong> כאן מושקעת 100% מתשומת הלב ומהאנרגיה שלך.
+          </div>
+        </div>
+      </div>
+
+      <!-- 1.2 הפעלת שפת הנוכחות -->
+      <h3 class="sub-section-title">2. הפעלת שפת הנוכחות</h3>
+      <p class="sub-section-lead">
+        שים לב לשיח הפנימי שלך. מעבר לעמדת ה"נוכח" מתבטא בהחלפת שאלות של חוסר אונים בשאלות שמייצרות אפשרויות:
+      </p>
+
+      <div class="dialogue-shift-grid">
+        <!-- Shift 1 -->
+        <div class="dialogue-shift-card">
+          <div class="shift-from">
+            <span class="shift-tag-neg">חוסר אונים / תקיעות</span>
+            <div class="shift-from-quote">"אני חייב לחכות שדברים יסתדרו מעצמם..."</div>
+          </div>
+          <div class="shift-arrow" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="19" y1="12" x2="5" y2="12"></line>
+              <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+          </div>
+          <div class="shift-to">
+            <span class="shift-tag-pos">עמדת ה"נוכח" שואלת:</span>
+            <div class="shift-to-quote">"איזה צעד מקדם ומעצים ביכולתי לעשות כבר היום?"</div>
+          </div>
+        </div>
+
+        <!-- Shift 2 -->
+        <div class="dialogue-shift-card">
+          <div class="shift-from">
+            <span class="shift-tag-neg">מיקוד בקושי ההחלטה</span>
+            <div class="shift-from-quote">"קשה מדי להחליט עכשיו, אין לי מספיק ודאות..."</div>
+          </div>
+          <div class="shift-arrow" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="19" y1="12" x2="5" y2="12"></line>
+              <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+          </div>
+          <div class="shift-to">
+            <span class="shift-tag-pos">עמדת ה"נוכח" שואלת:</span>
+            <div class="shift-to-quote">"מה הערך המוביל שינחה את הבחירה שלי קדימה?"</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- תרגיל יישומי לשלב 1: הצהרת נוכחות אישית -->
+      <div class="declaration-card">
+        <div class="declaration-emblem" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+          </svg>
+        </div>
+        <div class="declaration-label">תרגיל יישומי לשלב 1 &middot; נסח ושנן</div>
+        <blockquote class="declaration-text" id="presenceDeclaration">
+          "אני בוחר להוביל את התהליך הזה מתוך הקשבה לערכים שלי, וממקד את כל המשאבים שלי בצעדים הברורים שניצבים מולי כעת."
+        </blockquote>
+        <div class="declaration-actions">
+          <button class="copy-decl-btn" id="copyDeclBtn" onclick="copyDeclaration()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <span id="copyDeclText">העתק הצהרה אישית</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- שלב 2: גיבוש כיוון מדויק באמצעות מודל SMART -->
+    <section class="section-card">
+      <div class="step-header-banner">
+        <div class="step-badge-number">2</div>
+        <div class="step-banner-text">
+          <h2>שלב 2: גיבוש כיוון מדויק באמצעות מודל SMART</h2>
+          <p>תרגום הכוונות למטרת החלטה ברורה ומובנית ההופכת רעיונות כלליים ליעדים ברי־השגה המייצרים שקט וביטחון.</p>
+        </div>
+      </div>
+
+      <p style="font-size: 1.05rem; line-height: 1.8; color: var(--night-body); margin-bottom: 0.5rem;">
+        לאחר שהפנמת את עמדת ה"נוכח", השלב הבא הוא הגדרת ההחלטה או המטרה לפי <strong>חמשת הממדים המדויקים</strong> של מודל SMART:
+      </p>
+
+      <div class="smart-cards-stack">
+        <!-- S -->
+        <div class="smart-dimension-card">
+          <div class="smart-letter-badge">S</div>
+          <div class="smart-card-content">
+            <div class="smart-dim-head">
+              <h3 class="smart-dim-title">Specific – ממוקד וספציפי</h3>
+              <span class="smart-dim-en">הגדרה ברורה</span>
+            </div>
+            <p class="smart-dim-lead">
+              הגדר בדיוק רב מהי התוצאה הרצויה. <strong>בהירות מולידה עוצמה.</strong> ככל שהיעד חד וחד-משמעי יותר, כך קל יותר לגייס עבורו מוטיבציה ופעולה.
+            </p>
+            <div class="smart-example-pill">
+              💡 <strong>לדוגמה:</strong> במקום לומר <em>"אני רוצה להחליט על הכיוון המקצועי שלי"</em>, הגדר: <strong>"אני בוחר ומאפיין את המודל המרכזי של השירות שאציע ברבעון הקרוב".</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- M -->
+        <div class="smart-dimension-card">
+          <div class="smart-letter-badge">M</div>
+          <div class="smart-card-content">
+            <div class="smart-dim-head">
+              <h3 class="smart-dim-title">Measurable – מדיד ובר־כימות</h3>
+              <span class="smart-dim-en">סימן להצלחה</span>
+            </div>
+            <p class="smart-dim-lead">
+              כיצד תדע בבירור שההחלטה התקבלה והחלה להתממש? <strong>הגדר סימן מוחשי וברור להצלחה.</strong> יעד שאינו מדיד אינו מאפשר לוודא התקדמות.
+            </p>
+            <div class="smart-example-pill">
+              💡 <strong>לדוגמה:</strong> קיומו של <strong>מסמך אפיון כתוב בן שני עמודים</strong>, או <strong>פגישה מסוכמת ביומן</strong> שמניעה את התהליך קדימה.
+            </div>
+          </div>
+        </div>
+
+        <!-- A -->
+        <div class="smart-dimension-card">
+          <div class="smart-letter-badge">A</div>
+          <div class="smart-card-content">
+            <div class="smart-dim-head">
+              <h3 class="smart-dim-title">Achievable – בר־השגה ומעצים</h3>
+              <span class="smart-dim-en">ביטחון ביכולת</span>
+            </div>
+            <p class="smart-dim-lead">
+              ודא שהמטרה נמצאת <strong>בהישג ידך</strong> ונתמכת על ידי הכישורים, המיומנויות והמשאבים שברשותך. בחר מטרות שמאתגרות אותך בצורה חיובית ומקדמת, מתוך אמונה ביכולת שלך לממשן.
+            </p>
+          </div>
+        </div>
+
+        <!-- R -->
+        <div class="smart-dimension-card">
+          <div class="smart-letter-badge">R</div>
+          <div class="smart-card-content">
+            <div class="smart-dim-head">
+              <h3 class="smart-dim-title">Relevant – רלוונטי ומחובר לחזון</h3>
+              <span class="smart-dim-en">חיבור ערכי</span>
+            </div>
+            <p class="smart-dim-lead">
+              האם ההחלטה הזו משרתת את הערכים הגבוהים ביותר שלך? האם היא מתחברת לתמונת העתיד שאתה בונה? <strong>ודא שהבחירה מחזקת את המשמעות והחזון האישי שלך.</strong>
+            </p>
+          </div>
+        </div>
+
+        <!-- T -->
+        <div class="smart-dimension-card">
+          <div class="smart-letter-badge">T</div>
+          <div class="smart-card-content">
+            <div class="smart-dim-head">
+              <h3 class="smart-dim-title">Time-bound – תחום בזמן</h3>
+              <span class="smart-dim-en">דדליין לפעולה</span>
+            </div>
+            <p class="smart-dim-lead">
+              קבע מועד ברור ומדויק לקבלת ההחלטה ולביצוע הצעד הראשון. <strong>לוח זמנים מוגדר הופך אי־ודאות לפעולה ממוקדת ומתוזמנת.</strong>
+            </p>
+            <div class="smart-example-pill">
+              💡 <strong>לדוגמה:</strong> <strong>"אקבל את ההחלטה הסופית עד יום חמישי בשעה 17:00, ואבצע את שיחת ההנעה ביום ראשון שלאחריו".</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- שלב 3: צעד ראשון והטמעה בעולם המעשה -->
+    <section class="section-card">
+      <div class="step-header-banner">
+        <div class="step-badge-number">3</div>
+        <div class="step-banner-text">
+          <h2>שלב 3: צעד ראשון והטמעה בעולם המעשה</h2>
+          <p>הדרך המיטבית להפוך החלטה לעובדה קיימת: חיבור מיידי לפעולה מעשית המבססת ביטחון ומייצרת מומנטום.</p>
+        </div>
+      </div>
+
+      <!-- 3.1 עיקרון "הצעד הקטן והמנצח" -->
+      <div class="micro-win-box">
+        <h3 class="micro-win-title">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--brass-dark)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+          </svg>
+          1. עיקרון "הצעד הקטן והמנצח"
+        </h3>
+        <p class="micro-win-text">
+          כדי להתניע את המטרה שהצבת, <strong>חובה לבחור את הצעד הקטן ביותר האפשרי</strong> שנחוץ להתנעת התהליך, ועדיף שיהיה גם <strong>הקל ביותר לביצוע</strong>.
+          <br><br>
+          הרעיון המרכזי כאן אינו לבצע פעולה גרנדיוזית, אלא <strong>להוריד את סף ההתנגדות למינימום המוחלט</strong> וליצור תנועה מיידית בלי מאמץ מיותר. צעד מיקרוסקופי וקל מייצר הצלחה מהירה, וזו מצידה מולידה ביטחון ומומנטום שמניעים את הצעדים הבאים.
+        </p>
+      </div>
+
+      <p style="font-size: 1.05rem; font-weight: 700; color: var(--night-primary); margin-bottom: 0.85rem;">
+        בחר פעולה אחת, קלילה וקטנה, שתוכל לבצע בתוך 24 שעות מקבלת ההחלטה:
+      </p>
+
+      <div class="micro-steps-grid">
+        <!-- Step A -->
+        <div class="micro-step-card">
+          <div class="micro-step-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+            </svg>
+          </div>
+          <div class="micro-step-content">
+            לפתוח מסמך חדש ולכתוב בו <strong>רק את הכותרת</strong> של הפרויקט.
+          </div>
+        </div>
+
+        <!-- Step B -->
+        <div class="micro-step-card">
+          <div class="micro-step-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+            </svg>
+          </div>
+          <div class="micro-step-content">
+            לשלוח <strong>הודעת טקסט קצרה</strong> בת משפט אחד לתיאום שיחה.
+          </div>
+        </div>
+
+        <!-- Step C -->
+        <div class="micro-step-card">
+          <div class="micro-step-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+          </div>
+          <div class="micro-step-content">
+            לפתוח את היומן ולסמן <strong>משבצת זמן של 10 דקות</strong> עבור המטרה.
+          </div>
+        </div>
+
+        <!-- Step D -->
+        <div class="micro-step-card">
+          <div class="micro-step-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+          </div>
+          <div class="micro-step-content">
+            להוריד אפליקציה רלוונטית או <strong>לשמור קישור למידע</strong> הנחוץ לך.
+          </div>
+        </div>
+      </div>
+
+      <div style="background: var(--bg-base); border-inline-start: 3.5px solid var(--brass-rich); padding: 1rem 1.35rem; border-radius: var(--radius-sm); margin-bottom: 2rem; font-size: 1rem; color: var(--night-body);">
+        🌟 <strong>התוצאה המיידית:</strong> ביצוע של הצעד הקל והקטן ביותר מעביר אותך מיידית מעמדת ה"נמנע" הממתין, לעמדת ה"נוכח" שמתחיל להניע את גלגלי העשייה בקלילות ובביטחון.
+      </div>
+
+      <!-- 3.2 יצירת סביבה תומכת ומעודדת -->
+      <h3 class="sub-section-title">2. יצירת סביבה תומכת ומעודדת</h3>
+      <p class="sub-section-lead">
+        כדי לשמר את התנועה ולמנוע חזרה לספקות, עטוף את ההחלטה בעוגנים חיצוניים:
+      </p>
+
+      <div class="support-environment-grid">
+        <div class="support-item-card">
+          <div class="support-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>
+          </div>
+          <div>
+            <h4 class="support-title">שיתוף שותף לדרך</h4>
+            <p class="support-text">
+              שתף אדם קרוב או שותף לדרך בהחלטה שקיבלת ובלוחות הזמנים שהגדרת. <strong>מחויבות משותפת מחזקת את כוח הרצון ומייצרת השראה.</strong>
+            </p>
+          </div>
+        </div>
+
+        <div class="support-item-card">
+          <div class="support-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+              <line x1="8" y1="21" x2="16" y2="21"></line>
+              <line x1="12" y1="17" x2="12" y2="21"></line>
+            </svg>
+          </div>
+          <div>
+            <h4 class="support-title">ארגון סביבת העבודה</h4>
+            <p class="support-text">
+              ארגן את סביבת העבודה כך שתשקף את הכיוון החדש שבחרת – <strong>סדר פיזי, לוח חזון מול העיניים, ויומן מתוכנן מראש.</strong>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- סיכום: דף עבודה אישי לפעולה -->
+    <section class="worksheet-section" id="worksheet">
+      <div class="worksheet-intro-header">
+        <span class="worksheet-badge">סיכום יישומי &middot; דף עבודה</span>
+        <h2 class="worksheet-main-title">דף עבודה אישי לפעולה</h2>
+        <p class="worksheet-sub-note">
+          הדפס או רשום לעצמך את השאלות הבאות בכל פעם שאתה עומד בפני צומת החלטה. המילוי נשמר אוטומטית במכשירך.
+        </p>
+      </div>
+
+      <div class="worksheet-toolbar">
+        <span class="autosave-status" id="saveStatus">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+            <polyline points="17 21 17 13 7 13 7 21"></polyline>
+            <polyline points="7 3 7 8 15 8"></polyline>
+          </svg>
+          <span>השינויים נשמרים מקומית</span>
+        </span>
+
+        <div class="worksheet-btns">
+          <button class="action-btn btn-outline" onclick="clearWorksheet()" style="padding: 0.35rem 0.85rem; font-size: 0.82rem;">
+            ניקוי טופס
+          </button>
+          <button class="action-btn" onclick="window.print()" style="padding: 0.35rem 0.85rem; font-size: 0.82rem;">
+            הדפס דף עבודה
+          </button>
+        </div>
+      </div>
+
+      <div class="worksheet-table-container">
+        <table class="worksheet-table">
+          <thead>
+            <tr>
+              <th class="col-step">שלב</th>
+              <th class="col-question">שאלת מיקוד מעצימה</th>
+              <th class="col-action">הפעולה שלי (עמדת ה"נוכח")</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Row 1 -->
+            <tr>
+              <td class="col-step">
+                <strong>1. מיפוי ונוכחות</strong>
+              </td>
+              <td class="col-question">
+                היכן מרחב ההשפעה הישיר שלי כרגע, ועל מה אני בוחר לקחת אחריות מלאה?
+              </td>
+              <td class="col-action">
+                <textarea 
+                  class="worksheet-input" 
+                  id="actionStep1" 
+                  placeholder="כתוב כאן את מרחב ההשפעה והאחריות שלקחת..."
+                  oninput="handleInputSave('actionStep1')"
+                ></textarea>
+                <div class="print-handwriting-lines" aria-hidden="true">
+                  <div class="handwriting-line"></div>
+                  <div class="handwriting-line"></div>
+                  <div class="handwriting-line"></div>
+                </div>
+              </td>
+            </tr>
+
+            <!-- Row 2 -->
+            <tr>
+              <td class="col-step">
+                <strong>2. הגדרת SMART</strong>
+              </td>
+              <td class="col-question">
+                מהו היעד המדויק, המדיד והתחום בזמן שקידום שלו יביא אותי לתוצאה הרצויה?
+              </td>
+              <td class="col-action">
+                <textarea 
+                  class="worksheet-input" 
+                  id="actionStep2" 
+                  placeholder="כתוב כאן את היעד המדויק לפי חמשת הממדים..."
+                  oninput="handleInputSave('actionStep2')"
+                ></textarea>
+                <div class="print-handwriting-lines" aria-hidden="true">
+                  <div class="handwriting-line"></div>
+                  <div class="handwriting-line"></div>
+                  <div class="handwriting-line"></div>
+                </div>
+              </td>
+            </tr>
+
+            <!-- Row 3 -->
+            <tr>
+              <td class="col-step">
+                <strong>3. צעד ראשון</strong>
+              </td>
+              <td class="col-question">
+                מהו הצעד הקטן והקל ביותר שאבצע ב-24 השעות הקרובות כדי להתניע את המטרה?
+              </td>
+              <td class="col-action">
+                <textarea 
+                  class="worksheet-input" 
+                  id="actionStep3" 
+                  placeholder="כתוב כאן את הצעד המיקרוסקופי ל-24 השעות הקרובות..."
+                  oninput="handleInputSave('actionStep3')"
+                ></textarea>
+                <div class="print-handwriting-lines" aria-hidden="true">
+                  <div class="handwriting-line"></div>
+                  <div class="handwriting-line"></div>
+                  <div class="handwriting-line"></div>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Final Closing Quote -->
+      <div class="closing-wisdom-card">
+        <span class="closing-wisdom-icon" role="img" aria-label="מצפן">🧭</span>
+        <p class="closing-wisdom-text">
+          <strong>זכור:</strong> בהירות וביטחון אינם תנאי מוקדם לתנועה; הם נולדים ומתחזקים מעצם הבחירה לעשות צעד קדימה – גם הקטן והקל ביותר – מתוך נוכחות, מיקוד ואמונה בדרך.
+        </p>
+      </div>
+    </section>
+
+    <!-- Footer & Copyright -->
+    <footer class="site-footer">
+      <div class="copyright-box">
+        <div class="copyright-head">
+          <span class="copyright-badge" aria-label="זכויות יוצרים">&copy;</span>
+          <span class="copyright-holder">כל הזכויות שמורות לאסף מורן &middot; <a href="https://asafmoran.co.il" target="_blank" rel="noopener">asafmoran.co.il</a></span>
+        </div>
+        <p class="copyright-legal">
+          אין להעתיק, להפיץ, לפרסם, לשדר, ולעשות כל פעולה אחרת ללא אישור בכתב ומראש מאסף מורן באמצעות <a href="https://asafmoran.co.il/#contact" target="_blank" rel="noopener">עמוד צור קשר באתר</a>.
+        </p>
+        <p class="disclaimer-note">
+          מדריך זה הינו כלי להתפתחות אישית, בהירות מעשית וקבלת החלטות, ואינו תחליף לייעוץ רפואי, פסיכולוגי, משפטי או פיננסי.
+        </p>
+      </div>
+    </footer>
+
+    <!-- Fixed Print Footer for every physical printed page -->
+    <div class="print-page-footer" aria-hidden="true">
+      &copy; כל הזכויות שמורות לאסף מורן asafmoran.co.il | לנווט בביטחון: המדריך המעשי ליציאה מאי־ודאות וקבלת החלטות בהירות | אין להעתיק ללא אישור מראש
+    </div>
+
+  </div>
+
+  <!-- Interactive Logic & Steganographic Watermark -->
+  <script>
+    // 1. Worksheet Local Storage Persistence
+    var fields = ["actionStep1", "actionStep2", "actionStep3"];
+
+    function loadWorksheet() {
+      try {
+        fields.forEach(function(fieldId) {
+          var val = localStorage.getItem("am_guide_" + fieldId);
+          var el = document.getElementById(fieldId);
+          if (val && el) {
+            el.value = val;
+          }
+        });
+      } catch(e) {}
+    }
+
+    function handleInputSave(fieldId) {
+      try {
+        var el = document.getElementById(fieldId);
+        if (el) {
+          localStorage.setItem("am_guide_" + fieldId, el.value);
+          showSaveNotification();
+        }
+      } catch(e) {}
+    }
+
+    var saveTimeout = null;
+    function showSaveNotification() {
+      var statusEl = document.getElementById("saveStatus");
+      if (!statusEl) return;
+      statusEl.innerHTML = "<span>✓ נשמר במכשירך</span>";
+      clearTimeout(saveTimeout);
+      saveTimeout = setTimeout(function() {
+        statusEl.innerHTML = "<span>השינויים נשמרים מקומית</span>";
+      }, 2000);
+    }
+
+    function clearWorksheet() {
+      if (confirm("האם אתה בטוח שברצונך לנקות את התשובות שמילאת בדף העבודה?")) {
+        fields.forEach(function(fieldId) {
+          var el = document.getElementById(fieldId);
+          if (el) el.value = "";
+          try {
+            localStorage.removeItem("am_guide_" + fieldId);
+          } catch(e) {}
+        });
+        showSaveNotification();
+      }
+    }
+
+    // 2. Copy Declaration to Clipboard
+    function copyDeclaration() {
+      var text = "אני בוחר להוביל את התהליך הזה מתוך הקשבה לערכים שלי, וממקד את כל המשאבים שלי בצעדים הברורים שניצבים מולי כעת.";
+      var btnText = document.getElementById("copyDeclText");
+      
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function() {
+          btnText.textContent = "הועתק בהצלחה! ✓";
+          setTimeout(function() {
+            btnText.textContent = "העתק הצהרה אישית";
+          }, 2500);
+        });
+      } else {
+        // Fallback
+        var temp = document.createElement("textarea");
+        temp.value = text;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand("copy");
+        document.body.removeChild(temp);
+        btnText.textContent = "הועתק בהצלחה! ✓";
+        setTimeout(function() {
+          btnText.textContent = "העתק הצהרה אישית";
+        }, 2500);
+      }
+    }
+
+    // Initialize on page load
+    document.addEventListener("DOMContentLoaded", loadWorksheet);
+
+    /* ==========================================================================
+       סימן מים סמוי בעת העתקה (Zero-Width Steganography)
+       תואם 1:1 למערכת הגנת התוכן ולמפענח של אסף מורן
+       ========================================================================== */
+    (function () {
+      function getWatermarkId() {
+        var params = new URLSearchParams(window.location.search);
+        var customId = params.get("u") || params.get("lead") || params.get("id") || params.get("client");
+        if (customId) return customId.trim();
+
+        var storedId = null;
+        try {
+          storedId = localStorage.getItem("am_copy_uid");
+        } catch (err) {}
+
+        if (!storedId) {
+          storedId = "UID_" + Math.random().toString(36).substring(2, 7) + "_" + Date.now().toString(36);
+          try {
+            localStorage.setItem("am_copy_uid", storedId);
+          } catch (err) {}
+        }
+        return storedId;
+      }
+
+      function textToBinary(str) {
+        var bin = "";
+        for (var i = 0; i < str.length; i++) {
+          var code = str.charCodeAt(i);
+          if (code > 255) code = 63;
+          var b = code.toString(2);
+          while (b.length < 8) b = "0" + b;
+          bin += b;
+        }
+        return bin;
+      }
+
+      function binaryToZeroWidth(bin) {
+        var payload = "";
+        for (var i = 0; i < bin.length; i++) {
+          payload += bin.charAt(i) === "0" ? "\u200b" : "\u200c";
+        }
+        return payload;
+      }
+
+      document.addEventListener("copy", function (e) {
+        var selectedText = window.getSelection().toString();
+        if (!selectedText || selectedText.trim().length < 15) return;
+
+        var markId = getWatermarkId();
+        var binary = textToBinary(markId);
+        var invisibleMark = binaryToZeroWidth(binary);
+
+        var finalCopiedText = selectedText + invisibleMark;
+
+        if (e.clipboardData) {
+          e.clipboardData.setData("text/plain", finalCopiedText);
+          e.preventDefault();
+        } else if (window.clipboardData) {
+          window.clipboardData.setData("Text", finalCopiedText);
+          e.preventDefault();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

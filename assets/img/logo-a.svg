@@ -1,0 +1,9 @@
+<!-- Option A - "Focus": an open ring with a beam entering the gap and reaching the core.
+     Concept: the fog opens and attention lands on one point. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="אסף מורן">
+  <g fill="none" stroke-linecap="round">
+    <path d="M51.05 21 A 22 22 0 1 0 51.05 43" stroke="#14313B" stroke-width="6"/>
+    <path d="M60 32 H 43" stroke="#A9552A" stroke-width="6"/>
+  </g>
+  <circle cx="32" cy="32" r="7.5" fill="#14313B"/>
+</svg>

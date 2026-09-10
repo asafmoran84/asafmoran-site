@@ -1,0 +1,12 @@
+<!-- Option E - "Breakthrough with a leg": two paths meet, break forward as one straight
+     line, and a leg drops from its far end. The forward stroke plus the leg reads as
+     a resh - the first letter of מורן - without being spelled out. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="אסף מורן">
+  <g fill="none" stroke="#14313B" stroke-width="6" stroke-linecap="round">
+    <path d="M8 13 L 25 26"/>
+    <path d="M8 39 L 25 26"/>
+  </g>
+  <path d="M25 26 H 51 V 52" fill="none" stroke="#A9552A" stroke-width="7"
+        stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="25" cy="26" r="4.5" fill="#14313B"/>
+</svg>

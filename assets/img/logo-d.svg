@@ -1,0 +1,10 @@
+<!-- Option D - Aleph held inside the focus ring. Combines A and B.
+     Concept: the person and the clarity, one mark. Needs a little more room to read. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="אסף מורן">
+  <path d="M46.9 16.4 A 22 22 0 1 0 51.5 24.6" fill="none" stroke="#14313B" stroke-width="5.5" stroke-linecap="round"/>
+  <g fill="none" stroke="#14313B" stroke-width="5.5" stroke-linecap="round">
+    <path d="M40.5 23 L 24 42.5"/>
+    <path d="M23.5 25.5 L 32 33"/>
+  </g>
+  <path d="M40.5 40.5 L 32 33" fill="none" stroke="#A9552A" stroke-width="5.5" stroke-linecap="round"/>
+</svg>

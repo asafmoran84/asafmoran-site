@@ -1,0 +1,12 @@
+<!-- Option C - "Rooted, rising", drawn to the owner's sketch.
+     Four scattered directions fan down from a single junction; one straight line rises
+     from it. The fan reads as roots: the many options are what the rise stands on. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="אסף מורן">
+  <g fill="none" stroke="#14313B" stroke-width="5" stroke-linecap="round">
+    <path d="M7 56 L 32 40"/>
+    <path d="M17 58 L 32 40"/>
+    <path d="M47 58 L 32 40"/>
+    <path d="M57 56 L 32 40"/>
+  </g>
+  <path d="M32 41 V 7" fill="none" stroke="#A9552A" stroke-width="6" stroke-linecap="round"/>
+</svg>

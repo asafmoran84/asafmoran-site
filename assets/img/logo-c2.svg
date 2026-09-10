@@ -1,0 +1,13 @@
+<!-- Option C2 - as C, plus a fifth line running straight down from the junction,
+     in the same weight and colour as the other four. Read as the path you stay on
+     when no decision is made: an option like any other, just not the one that rises. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="אסף מורן">
+  <g fill="none" stroke="#14313B" stroke-width="5" stroke-linecap="round">
+    <path d="M7 56 L 32 40"/>
+    <path d="M17 58 L 32 40"/>
+    <path d="M32 58 L 32 40"/>
+    <path d="M47 58 L 32 40"/>
+    <path d="M57 56 L 32 40"/>
+  </g>
+  <path d="M32 41 V 7" fill="none" stroke="#A9552A" stroke-width="6" stroke-linecap="round"/>
+</svg>
