@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>הצעות לבחירה: כותרת המדריך, סמל לאתר ולאינסטגרם, וחלופות לגופן Ploni</title>
+  
+  <!-- גופנים להשוואה ישירה מ-Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700;800&family=Heebo:wght@300;400;500;600;700;800;900&family=Rubik:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --night: #14313B;
+      --night-deep: #0D222A;
+      --night-light: #20505E;
+      --gold: #B88E3E;
+      --gold-light: #E09A5F;
+      --bg: #FBF9F6;
+      --card-bg: #FFFFFF;
+      --border: #E8E2D8;
+      --text: #1E293B;
+      --text-muted: #585F6D;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Assistant', sans-serif;
+      line-height: 1.6;
+      padding: 2.5rem 1rem 5rem;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 3.5rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .badge {
+      display: inline-block;
+      background: #F5E8DF;
+      color: #8B4321;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 0.35rem 1rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      color: var(--night);
+      margin-bottom: 0.75rem;
+      font-weight: 800;
+    }
+
+    .subtitle {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .section {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2.2rem;
+      margin-bottom: 2.5rem;
+      box-shadow: 0 4px 20px rgba(20, 49, 59, 0.04);
+    }
+
+    .section-title {
+      font-size: 1.5rem;
+      color: var(--night);
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .section-desc {
+      color: var(--text-muted);
+      margin-bottom: 1.75rem;
+      font-size: 1rem;
+    }
+
+    /* Part 1: Titles Grid */
+    .title-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .title-card {
+      background: #FAF8F5;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+      position: relative;
+      transition: all 0.2s ease;
+    }
+
+    .title-card:hover {
+      border-color: var(--gold);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(20, 49, 59, 0.08);
+    }
+
+    .title-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: #ECE5DA;
+      color: var(--night);
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+      display: inline-block;
+      margin-bottom: 0.75rem;
+    }
+
+    .title-main {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--night);
+      margin-bottom: 0.4rem;
+      line-height: 1.3;
+    }
+
+    .title-sub {
+      font-size: 0.95rem;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+    }
+
+    .title-explanation {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* Part 2: Logo concepts */
+    .logo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.75rem;
+    }
+
+    .logo-card {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      background: #FAF8F5;
+    }
+
+    .logo-visual {
+      background: var(--night);
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 220px;
+      gap: 1rem;
+    }
+
+    .ig-avatar-mock {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background: var(--night-deep);
+      border: 2px solid var(--gold);
+      padding: 2px;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    }
+
+    .ig-avatar-mock img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .logo-info {
+      padding: 1.5rem;
+    }
+
+    .logo-name {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--night);
+      margin-bottom: 0.5rem;
+    }
+
+    .logo-concept {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* Part 3: Font Comparison */
+    .font-sample-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.75rem;
+      margin-bottom: 1.5rem;
+      background: #FFFFFF;
+    }
+
+    .font-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid #F0EBE1;
+    }
+
+    .font-name {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--night);
+    }
+
+    .font-meta {
+      font-size: 0.85rem;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .sample-title {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--night);
+      margin-bottom: 0.5rem;
+      line-height: 1.25;
+    }
+
+    .sample-guide {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 0.75rem;
+    }
+
+    .sample-body {
+      font-size: 1.05rem;
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    /* Font Families */
+    .font-heebo { font-family: 'Heebo', sans-serif; }
+    .font-assistant { font-family: 'Assistant', sans-serif; }
+    .font-rubik { font-family: 'Rubik', sans-serif; }
+    .font-ploni-fallback { font-family: 'Ploni', 'Ploni ML v2 AAA', 'Heebo', sans-serif; }
+
+    .callout-box {
+      background: #FAF4E6;
+      border-right: 4px solid var(--gold);
+      padding: 1.25rem 1.5rem;
+      border-radius: 0 12px 12px 0;
+      margin-top: 1.5rem;
+      font-size: 0.95rem;
+      color: #6B4E1B;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <header>
+    <span class="badge">תצוגה מקדימה לבחירתך · לא בוצעו שינויים באתר</span>
+    <h1>שלושת העדכונים לבחירתך</h1>
+    <p class="subtitle">סקירה מסודרת של חלופות לכותרת המדריך, הצעות לסמל המותג ("פעולה מתוך בהירות") מותאם לאינסטגרם ולאתר, והשוואת גופנים מקבילים לפונט Ploni.</p>
+  </header>
+
+  <!-- חלק 1: כותרות למדריך -->
+  <section class="section">
+    <h2 class="section-title">1. חלופות קצרות לכותרת המדריך החינמי</h2>
+    <p class="section-desc">הכותרת המקורית מונה 11 מילים: <em>"לנווט בביטחון: המדריך המעשי ליציאה מאי־ודאות וקבלת החלטות בהירות"</em>. להלן הצעות חדות, קליטות וממוקדות:</p>
+
+    <div class="title-grid">
+      <!-- הצעה 1 -->
+      <div class="title-card">
+        <span class="title-tag">מומלץ ביותר · שימור השם המקורי</span>
+        <div class="title-main">לנווט בביטחון</div>
+        <div class="title-sub">המדריך המעשי להחלטות בהירות</div>
+        <div class="title-explanation">משמר את השם שכבר מוכר ומזוהה איתך, אך מקצר את כותרת המשנה מ-9 מילים ל-4 בלבד. קליט מאוד לקריאה, מעולה לשער המדריך.</div>
+      </div>
+
+      <!-- הצעה 2 -->
+      <div class="title-card">
+        <span class="title-tag">דגש על פעולה ועשייה</span>
+        <div class="title-main">לפעול בביטחון</div>
+        <div class="title-sub">המדריך להכרעה ויציאה מאי־ודאות</div>
+        <div class="title-explanation">מחליף את המילה "לנווט" (שהיא מנטלית בעיקרה) ב"לפעול" – מעביר מסר ישיר של מעבר מתקיעות לתנועה ולעשייה.</div>
+      </div>
+
+      <!-- הצעה 3 -->
+      <div class="title-card">
+        <span class="title-tag">הטרנספורמציה של האימון</span>
+        <div class="title-main">מערפל לפעולה</div>
+        <div class="title-sub">המדריך המעשי לקבלת החלטות</div>
+        <div class="title-explanation">משתמש בדיוק בביטוי מתוך האתר שלך: "הופך ערפל להחלטה ולצעדים מעשיים". הכותרת מציגה ניגוד חזק ופתרון מיידי.</div>
+      </div>
+
+      <!-- הצעה 4 -->
+      <div class="title-card">
+        <span class="title-tag">ישיר וממוקד כאב</span>
+        <div class="title-main">מאי־ודאות לבהירות</div>
+        <div class="title-sub">צעדים מעשיים לקבלת החלטות</div>
+        <div class="title-explanation">מדבר בדיוק על הצורך של הלקוח: נמצא בחוסר ודאות וזקוק לבהירות כדי להכריע.</div>
+      </div>
+
+      <!-- הצעה 5 -->
+      <div class="title-card">
+        <span class="title-tag">אולטרה-קצר (2 מילים)</span>
+        <div class="title-main">להחליט בבהירות</div>
+        <div class="title-sub">מדריך מעשי</div>
+        <div class="title-explanation">מינימליסטי, ישיר ונטול מילים מיותרות. בולט מאוד במודעות אינסטגרם ובתמונות שער.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- חלק 2: הצעות לסמל -->
+  <section class="section">
+    <h2 class="section-title">2. רעיונות לסמל ("פעולה מתוך בהירות") — לאתר ולאינסטגרם</h2>
+    <p class="section-desc">הסמל חייב לשדר שהבהירות אינה רק מחשבה אלא מקור לתנועה ולפעולה, ולהיראות חד וברור הן כאייקון דפדפן (Favicon) והן בעיגול הפרופיל של אינסטגרם:</p>
+
+    <div class="logo-grid">
+      <!-- קונספט 1 -->
+      <div class="logo-card">
+        <div class="logo-visual">
+          <div class="ig-avatar-mock">
+            <!-- SVG Icon 1: Focus Vector -->
+            <svg viewBox="0 0 64 64" width="60" height="60">
+              <g fill="none" stroke="#FAF8F5" stroke-width="2.6" stroke-linecap="round" opacity="0.65">
+                <path d="M14 52 L32 38" />
+                <path d="M22 54 L32 38" />
+                <path d="M32 55 L32 38" />
+                <path d="M42 54 L32 38" />
+                <path d="M50 52 L32 38" />
+              </g>
+              <!-- Arrow/Beam shooting forward -->
+              <path d="M32 38 L32 14" stroke="#E09A5F" stroke-width="4.5" stroke-linecap="round" fill="none" />
+              <path d="M26 21 L32 14 L38 21" stroke="#E09A5F" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+              <!-- Focus glow dot -->
+              <circle cx="32" cy="38" r="3.5" fill="#E09A5F" />
+            </svg>
+          </div>
+          <span style="color:#FAF8F5; font-size:0.8rem; opacity:0.8;">תצוגה מקדימה בעיגול אינסטגרם</span>
+        </div>
+        <div class="logo-info">
+          <div class="logo-name">א׳ — וקטור המיקוד והעשייה</div>
+          <div class="logo-concept">שכלול של הסמל הנוכחי (השרטוט שלך): מספר מסלולים מתכנסים לנקודת מיקוד צלולה, וממנה יוצא חץ/וקטור איתן וחד למעלה. מראה מובהק של יציאה מהססנות לפעולה נחושה.</div>
+        </div>
+      </div>
+
+      <!-- קונספט 2 -->
+      <div class="logo-card">
+        <div class="logo-visual">
+          <div class="ig-avatar-mock">
+            <!-- SVG Icon 2: Modern Compass / Action Needle -->
+            <svg viewBox="0 0 64 64" width="60" height="60">
+              <circle cx="32" cy="32" r="25" stroke="#E8E2D8" stroke-width="1.8" fill="none" opacity="0.35" />
+              <circle cx="32" cy="32" r="18" stroke="#E8E2D8" stroke-width="1.2" stroke-dasharray="2 3" fill="none" opacity="0.45" />
+              <!-- Diagonal Action Needle -->
+              <path d="M20 44 L44 20" stroke="#E09A5F" stroke-width="4" stroke-linecap="round" />
+              <polygon points="44,20 34,22 42,30" fill="#E09A5F" />
+              <circle cx="32" cy="32" r="3" fill="#FFFFFF" />
+            </svg>
+          </div>
+          <span style="color:#FAF8F5; font-size:0.8rem; opacity:0.8;">תצוגה מקדימה בעיגול אינסטגרם</span>
+        </div>
+        <div class="logo-info">
+          <div class="logo-name">ב׳ — מצפן הפעולה (Action Compass)</div>
+          <div class="logo-concept">סמל עגול אלגנטי המשקף בדיוק את רעיון הניווט. מחוג המצפן מכוון קדימה ולמעלה (באלכסון של 45 מעלות – כיוון של צמיחה והתקדמות). משדר יוקרה, שקט ודיוק.</div>
+        </div>
+      </div>
+
+      <!-- קונספט 3 -->
+      <div class="logo-card">
+        <div class="logo-visual">
+          <div class="ig-avatar-mock">
+            <!-- SVG Icon 3: Monogram Alef Dynamic -->
+            <svg viewBox="0 0 64 64" width="60" height="60">
+              <!-- Geometric Alef with forward dynamism -->
+              <path d="M18 46 L46 18" stroke="#E09A5F" stroke-width="4.8" stroke-linecap="round" />
+              <path d="M22 23 C22 23 27 28 32 28" stroke="#FAF8F5" stroke-width="3.8" stroke-linecap="round" fill="none" />
+              <path d="M32 36 C37 36 42 41 42 41" stroke="#FAF8F5" stroke-width="3.8" stroke-linecap="round" fill="none" />
+              <circle cx="46" cy="18" r="3.2" fill="#E09A5F" />
+            </svg>
+          </div>
+          <span style="color:#FAF8F5; font-size:0.8rem; opacity:0.8;">תצוגה מקדימה בעיגול אינסטגרם</span>
+        </div>
+        <div class="logo-info">
+          <div class="logo-name">ג׳ — מונוגרמת א׳ דינמית</div>
+          <div class="logo-concept">האות א' (אסף / אימון) בגיאומטריה מודרנית ומינימליסטית. הקו האלכסוני המרכזי הופך לציר תנועה הפורץ קדימה ולמעלה, בעוד הידיים מעניקות קרקוע ויציבות.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- חלק 3: הגופנים -->
+  <section class="section">
+    <h2 class="section-title">3. השוואת גופנים: למצוא את התחליף המדויק ל-Ploni</h2>
+    <p class="section-desc">הפונט <strong>Ploni (פלוני)</strong> של אאא (AlefAlefAlef) מציע אותיות פתוחות, חיתוכים ישרים וגאומטריה מודרנית ונקייה. כיוון שפלוני הוא גופן מסחרי בתשלום, בדקנו את החלופות הקרובות ביותר ב-Google Fonts שפתוחות לשימוש באתר ובמדריכים:</p>
+
+    <!-- מועמד 1: Heebo -->
+    <div class="font-sample-card font-heebo">
+      <div class="font-header">
+        <div>
+          <span class="font-name">Heebo (היבו)</span>
+          <span style="margin-right: 0.5rem; font-size:0.8rem; background:#E3F2FD; color:#1565C0; padding:2px 8px; border-radius:4px; font-weight:700;">התאום הקרוב ביותר לפלוני</span>
+        </div>
+        <span class="font-meta">Google Fonts · 9 משקלים (Thin עד Black)</span>
+      </div>
+      <div class="sample-title">אסף מורן | אימון אישי לבהירות בחיים ובעסקים</div>
+      <div class="sample-guide">לנווט בביטחון: המדריך המעשי ליציאה מאי־ודאות וקבלת החלטות בהירות</div>
+      <p class="sample-body">תהליך אימון ממוקד שהופך ערפל להחלטה ולצעדים מעשיים. פעולה אמיתית אינה פעולה עיוורת או היפראקטיבית מתוך לחץ; היא נובעת רק אחרי שמתפזר הערפל, כל האפשרויות נשקלות, ונבחר צעד ברור ובטוח קדימה. א ב ג ד ה ו ז ח ט י כ ל מ נ ס ע פ צ ק ר ש ת 0123456789</p>
+    </div>
+
+    <!-- מועמד 2: Assistant -->
+    <div class="font-sample-card font-assistant">
+      <div class="font-header">
+        <div>
+          <span class="font-name">Assistant (אסיסטנט)</span>
+          <span style="margin-right: 0.5rem; font-size:0.8rem; background:#EFEBE9; color:#4E342E; padding:2px 8px; border-radius:4px; font-weight:700;">הפונט הקיים כרגע באתר</span>
+        </div>
+        <span class="font-meta">Google Fonts · 6 משקלים</span>
+      </div>
+      <div class="sample-title">אסף מורן | אימון אישי לבהירות בחיים ובעסקים</div>
+      <div class="sample-guide">לנווט בביטחון: המדריך המעשי ליציאה מאי־ודאות וקבלת החלטות בהירות</div>
+      <p class="sample-body">תהליך אימון ממוקד שהופך ערפל להחלטה ולצעדים מעשיים. פעולה אמיתית אינה פעולה עיוורת או היפראקטיבית מתוך לחץ; היא נובעת רק אחרי שמתפזר הערפל, כל האפשרויות נשקלות, ונבחר צעד ברור ובטוח קדימה. א ב ג ד ה ו ז ח ט י כ ל מ נ ס ע פ צ ק ר ש ת 0123456789</p>
+    </div>
+
+    <!-- מועמד 3: Rubik -->
+    <div class="font-sample-card font-rubik">
+      <div class="font-header">
+        <div>
+          <span class="font-name">Rubik (רוביק)</span>
+          <span style="margin-right: 0.5rem; font-size:0.8rem; background:#E8F5E9; color:#2E7D32; padding:2px 8px; border-radius:4px; font-weight:700;">גאומטרי ומודרני, עם עיגול קל בפינות</span>
+        </div>
+        <span class="font-meta">Google Fonts · 5 משקלים</span>
+      </div>
+      <div class="sample-title">אסף מורן | אימון אישי לבהירות בחיים ובעסקים</div>
+      <div class="sample-guide">לנווט בביטחון: המדריך המעשי ליציאה מאי־ודאות וקבלת החלטות בהירות</div>
+      <p class="sample-body">תהליך אימון ממוקד שהופך ערפל להחלטה ולצעדים מעשיים. פעולה אמיתית אינה פעולה עיוורת או היפראקטיבית מתוך לחץ; היא נובעת רק אחרי שמתפזר הערפל, כל האפשרויות נשקלות, ונבחר צעד ברור ובטוח קדימה. א ב ג ד ה ו ז ח ט י כ ל מ נ ס ע פ צ ק ר ש ת 0123456789</p>
+    </div>
+
+    <div class="callout-box">
+      <strong>המלצה טיפוגרפית מקצועית:</strong><br>
+      אם המטרה היא לקבל מראה כמה שיותר זהה ל-<strong>Ploni</strong> של קנבה — <strong>Heebo (היבו)</strong> הוא הבחירה המושלמת. הוא חולק עם פלוני את אותו שלד גאומטרי, חיתוכים ישרים וקווים חדים ויוקרתיים, ומשתלב נפלא גם בכותרות נועזות וגם בטקסט רץ במדריכים ובאתר.
+    </div>
+  </section>
+
+</div>
+
+</body>
+</html>

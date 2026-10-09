@@ -1,267 +1,367 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
+<html lang="he" dir="rtl" data-certified="false">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>אסף מורן | אימון אישי לבהירות בחיים ובעסקים</title>
-<meta name="description" content="אסף מורן, מאמן אישי לבהירות בחיים ובעסקים. תהליך ממוקד שהופך ערפל להחלטה ולצעדים מעשיים. שיחת התאמה ללא עלות.">
+<script>
+  /* ==========================================================================
+     FLAG ראשי: מצב אתר (גרסת הכשרה מול גרסת מאמן מוסמך)
+     החלפה מלאה בין שתי גרסאות האתר באמצעות שורת קוד אחת בלבד:
+     false = מצב הכשרה/לימודים — הסתרת חבילות, מחירון ומסחריות
+     true  = מצב מאמן מוסמך — קליניקה פעילה, חבילות, מחירון ושיחות התאמה
+     ========================================================================== */
+  const IS_CERTIFIED = false;
+
+  // החלת המצב מיד על תגית ה-html למניעת הבהוב (FOUC)
+  document.documentElement.setAttribute('data-certified', IS_CERTIFIED ? 'true' : 'false');
+</script>
+
+<title id="site-title">אסף מורן | תובנות על חוסן, בחירה ופירוק משברים</title>
+<meta name="description" id="site-desc" content="אסף מורן. כותב ומשתף תובנות וכלים מעשיים על בחירה, התמודדות עם שינוי וחוסן אישי. לקראת פתיחת הקליניקה לאימון אישי.">
 <meta name="author" content="Asaf Moran">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://asafmoran.co.il/">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Asaf Moran">
-<meta property="og:title" content="אסף מורן | אימון אישי לבהירות בחיים ובעסקים">
-<meta property="og:description" content="תהליך אימון ממוקד שהופך ערפל להחלטה ולצעדים מעשיים. שיחת התאמה ללא עלות.">
+<meta property="og:title" id="og-title" content="אסף מורן | תובנות על חוסן, בחירה ופירוק משברים">
+<meta property="og:description" id="og-desc" content="אסף מורן. כותב ומשתף תובנות וכלים מעשיים על בחירה, התמודדות עם שינוי וחוסן אישי. לקראת פתיחת הקליניקה לאימון אישי.">
 <meta property="og:url" content="https://asafmoran.co.il/">
 <meta property="og:image" content="https://asafmoran.co.il/assets/img/og-cover.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="אסף מורן, מאמן אישי לבהירות בחיים ובעסקים">
+<meta property="og:image:alt" content="אסף מורן">
 <meta property="og:locale" content="he_IL">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#14313B">
-
-<!-- One URL, six languages, swapped client-side. These tell Google the same page
-     serves each language; they are not a substitute for separate /en/ /ar/ URLs. -->
-<link rel="alternate" hreflang="he" href="https://asafmoran.co.il/">
-<link rel="alternate" hreflang="en" href="https://asafmoran.co.il/?lang=en">
-<link rel="alternate" hreflang="ar" href="https://asafmoran.co.il/?lang=ar">
-<link rel="alternate" hreflang="fr" href="https://asafmoran.co.il/?lang=fr">
-<link rel="alternate" hreflang="es" href="https://asafmoran.co.il/?lang=es">
-<link rel="alternate" hreflang="ru" href="https://asafmoran.co.il/?lang=ru">
-<link rel="alternate" hreflang="x-default" href="https://asafmoran.co.il/">
 
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/img/favicon.svg">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&family=Noto+Sans+Arabic:wght@400;600;700;800&family=Noto+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/img/asaf-portrait.jpg" fetchpriority="high">
 <link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/accessibility.css">
 
-<script type="application/ld+json">
+<!-- Structured Data (Schema.org JSON-LD) -->
+<script id="schema-script" type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@graph": [
-    {
-      "@type": "ProfessionalService",
-      "@id": "https://asafmoran.co.il/#business",
-      "name": "אסף מורן — אימון לבהירות",
-      "alternateName": "Asaf Moran Clarity Coaching",
-      "description": "אימון אישי לבהירות בחיים ובעסקים. תהליך ממוקד שהופך ערפל להחלטה ולצעדים מעשיים.",
-      "slogan": "אימון לבהירות שממקסמת תוצאות",
-      "url": "https://asafmoran.co.il/",
-      "image": "https://asafmoran.co.il/assets/img/og-cover.jpg",
-      "logo": "https://asafmoran.co.il/assets/img/favicon.svg",
-      "telephone": "+972-54-4601984",
-      "email": "asafmoran84@gmail.com",
-      "areaServed": { "@type": "Country", "name": "IL" },
-      "availableLanguage": { "@type": "Language", "name": "Hebrew", "alternateName": "he" },
-      "priceRange": "₪700–₪3600",
-      "currenciesAccepted": "ILS",
-      "openingHoursSpecification": [
-        {
-          "@type": "OpeningHoursSpecification",
-          "dayOfWeek": ["Sunday","Monday","Tuesday","Wednesday","Thursday"],
-          "opens": "09:00",
-          "closes": "15:00"
-        }
-      ],
-      "founder": { "@id": "https://asafmoran.co.il/#asaf" },
-      "provider": { "@id": "https://asafmoran.co.il/#asaf" },
-      "hasOfferCatalog": {
-        "@type": "OfferCatalog",
-        "name": "חבילות ליווי",
-        "itemListElement": [
-          {
-            "@type": "Offer",
-            "name": "חודש התנסות — 2 מפגשים",
-            "price": "700",
-            "priceCurrency": "ILS",
-            "availability": "https://schema.org/InStock",
-            "itemOffered": {
-              "@type": "Service",
-              "name": "חודש התנסות",
-              "description": "2 מפגשי אימון אישיים אחת לשבועיים, מענה בוואטסאפ, ו-2 מתנות דיגיטליות."
-            }
-          },
-          {
-            "@type": "Offer",
-            "name": "3 חודשים — 6 מפגשים",
-            "price": "1950",
-            "priceCurrency": "ILS",
-            "availability": "https://schema.org/InStock",
-            "itemOffered": {
-              "@type": "Service",
-              "name": "חבילת 3 חודשים",
-              "description": "6 מפגשי אימון אישיים, מענה בוואטסאפ, ו-5 מתנות דיגיטליות. משולם ב-3 תשלומים של 650 ₪."
-            }
-          },
-          {
-            "@type": "Offer",
-            "name": "6 חודשים — 12 מפגשים",
-            "price": "3600",
-            "priceCurrency": "ILS",
-            "availability": "https://schema.org/InStock",
-            "itemOffered": {
-              "@type": "Service",
-              "name": "חבילת 6 חודשים — תהליך עומק",
-              "description": "12 מפגשי אימון אישיים, מענה בוואטסאפ, וערכת הבהירות המלאה. משולם ב-6 תשלומים של 600 ₪."
-            }
-          }
-        ]
-      }
-    },
     {
       "@type": "Person",
       "@id": "https://asafmoran.co.il/#asaf",
       "name": "אסף מורן",
       "alternateName": "Asaf Moran",
-      "jobTitle": "מאמן אישי",
+      "jobTitle": "כותב ויוצר תוכן בתחום החוסן האישי",
       "url": "https://asafmoran.co.il/",
       "image": "https://asafmoran.co.il/assets/img/og-cover.jpg",
-      "knowsLanguage": { "@type": "Language", "name": "Hebrew" },
-      "worksFor": { "@id": "https://asafmoran.co.il/#business" }
+      "knowsLanguage": { "@type": "Language", "name": "Hebrew" }
     },
     {
       "@type": "WebSite",
       "@id": "https://asafmoran.co.il/#website",
       "url": "https://asafmoran.co.il/",
-      "name": "אסף מורן — אימון לבהירות",
-      "inLanguage": "he",
-      "publisher": { "@id": "https://asafmoran.co.il/#business" }
+      "name": "אסף מורן — תובנות על חוסן ובחירה",
+      "inLanguage": "he"
+    },
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://asafmoran.co.il/#business",
+      "name": "אסף מורן — תובנות על חוסן ובחירה",
+      "description": "אסף מורן. כותב ומשתף תובנות וכלים מעשיים על בחירה, התמודדות עם שינוי וחוסן אישי. לקראת פתיחת הקליניקה לאימון אישי.",
+      "slogan": "מרחב של תובנות וכלים מעשיים",
+      "url": "https://asafmoran.co.il/",
+      "telephone": "+972-54-4601984",
+      "email": "asafmoran84@gmail.com"
     },
     {
       "@type": "FAQPage",
       "@id": "https://asafmoran.co.il/#faq",
-      "inLanguage": "he",
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "מה זה בעצם אימון לבהירות?",
-          "acceptedAnswer": { "@type": "Answer", "text": "תהליך שיחה ממוקד שבו מפרקים יחד את מה שמעורפל — דילמה, עומס או תחושת תקיעות — עד שנשארת תמונה ברורה והחלטה שאפשר לפעול לפיה." }
+          "name": "מה זו גישת האימון הקו-אקטיבי (Co-Active)?",
+          "acceptedAnswer": { "@type": "Answer", "text": "גישת אימון בינלאומית הרואה באדם שלם, בעל תושייה ויכולת טבעית למצוא את תשובותיו. המאמן אינו מחלק עצות מבחוץ, אלא שותף מחויב שמסייע לפרק פרשנויות מכשילות ולבנות מעקפים מעשיים סביב מכשולים." }
         },
         {
           "@type": "Question",
-          "name": "מה קורה בשיחת ההתאמה?",
-          "acceptedAnswer": { "@type": "Answer", "text": "שיחה קצרה, ללא עלות. אתה מספר מה מביא אותך, אני שואל כמה שאלות, ויחד בודקים אם התהליך מתאים ואיזו חבילה נכונה לך. אין שום התחייבות." }
+          "name": "מתי הקליניקה נפתחת רשמית לקבלת מתאמנים?",
+          "acceptedAnswer": { "@type": "Answer", "text": "הקליניקה תיפתח לקבלת מתאמנים בהמשך, עם סיום תהליך ההכשרה. עד אז המרחב כאן מוקדש לשיתוף תובנות, שאלות וכלים מעשיים." }
         },
         {
           "@type": "Question",
-          "name": "איזו חבילה מתאימה לי?",
-          "acceptedAnswer": { "@type": "Answer", "text": "להתנסות ראשונה — חודש אחד. לדילמה או מהלך שצריך להכריע ולהוציא לפועל — שלושה חודשים, וזו הבחירה של רוב האנשים. לשינוי גדול עם ליווי לאורך כל הדרך — שישה חודשים." }
+          "name": "איך אפשר להעמיק ולהיתרם מהתכנים כבר עכשיו?",
+          "acceptedAnswer": { "@type": "Answer", "text": "ניתן לקרוא ולהוריד את המדריכים הדיגיטליים במתנה (מדריך קבלת החלטות ומדריך פריקה יומית), וכן להצטרף לעדכונים בוואטסאפ שבהם אני משתף מחשבות וכלים מעשיים." }
         },
         {
           "@type": "Question",
-          "name": "מה כולל המענה בוואטסאפ?",
-          "acceptedAnswer": { "@type": "Answer", "text": "בין המפגשים אפשר לכתוב בהודעות טקסט בוואטסאפ בימים א׳–ה׳ בין 15:00 ל-20:00, לשאלה קצרה, התלבטות רגעית או עדכון. זה לא מחליף מפגש, אבל שומר על הרצף." }
+          "name": "האם התפיסה והכלים מתאימים גם לאתגרים בעסק ובקריירה?",
+          "acceptedAnswer": { "@type": "Answer", "text": "בהחלט. עקרונות פירוק הערפל, הגדרת עוגנים ובניית תוכנית פעולה מעשית חיוניים הן להתנהלות אישית והן להכרעות בעסקים ובקריירה." }
         },
         {
           "@type": "Question",
-          "name": "איך משלמים?",
-          "acceptedAnswer": { "@type": "Answer", "text": "לא באתר. אחרי שיחת ההתאמה, אם החלטנו להתחיל, סוגרים יחד את אופן התשלום. חבילות 3 ו-6 חודשים משולמות בתשלומים חודשיים שווים." }
-        },
-        {
-          "@type": "Question",
-          "name": "האם זה מתאים גם לעסק שלי?",
-          "acceptedAnswer": { "@type": "Answer", "text": "כן. חלק גדול מהמתאמנים הם עצמאים ובעלי עסקים, והדילמות שלהם ממילא מערבבות חיים ועסק." }
-        },
-        {
-          "@type": "Question",
-          "name": "באיזו שפה מתקיימים המפגשים?",
-          "acceptedAnswer": { "@type": "Answer", "text": "המפגשים מתקיימים בעברית בלבד. האתר זמין בשש שפות כדי שכל אחד יוכל להבין מה התהליך כולל, אבל האימון עצמו מתנהל בעברית. מי שמעדיף שפה אחרת מוזמן להגיע עם מתורגמן מטעמו ועל חשבונו." }
+          "name": "באיזו שפה מועברים התכנים?",
+          "acceptedAnswer": { "@type": "Answer", "text": "כל התכנים והאימונים העתידיים מתקיימים בעברית." }
         }
       ]
     }
   ]
 }
 </script>
+
+<script>
+  /* ==========================================================================
+     סנכרון דינמי של תגיות מטא, Title ו-Schema לפי IS_CERTIFIED
+     ========================================================================== */
+  (function() {
+    if (IS_CERTIFIED) {
+      document.title = "אסף מורן | אימון אישי לבהירות בחיים ובעסקים";
+      var md = document.getElementById('site-desc');
+      if (md) md.setAttribute('content', 'אסף מורן, מאמן אישי לבהירות בחיים ובעסקים. תהליך ממוקד שהופך ערפל להחלטה ולצעדים מעשיים. שיחת התאמה ללא עלות.');
+      var ot = document.getElementById('og-title');
+      if (ot) ot.setAttribute('content', 'אסף מורן | אימון אישי לבהירות בחיים ובעסקים');
+      var od = document.getElementById('og-desc');
+      if (od) od.setAttribute('content', 'תהליך אימון ממוקד שהופך ערפל להחלטה ולצעדים מעשיים. שיחת התאמה ללא עלות.');
+
+      var schemaEl = document.getElementById('schema-script');
+      if (schemaEl) {
+        schemaEl.textContent = JSON.stringify({
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "ProfessionalService",
+              "@id": "https://asafmoran.co.il/#business",
+              "name": "אסף מורן — אימון לבהירות",
+              "alternateName": "Asaf Moran Clarity Coaching",
+              "description": "אימון אישי לבהירות בחיים ובעסקים. תהליך ממוקד שהופך ערפל להחלטה ולצעדים מעשיים.",
+              "slogan": "אימון לבהירות שממקסמת תוצאות",
+              "url": "https://asafmoran.co.il/",
+              "image": "https://asafmoran.co.il/assets/img/og-cover.jpg",
+              "telephone": "+972-54-4601984",
+              "email": "asafmoran84@gmail.com",
+              "areaServed": { "@type": "Country", "name": "IL" },
+              "availableLanguage": { "@type": "Language", "name": "Hebrew", "alternateName": "he" },
+              "priceRange": "₪700–₪3600",
+              "currenciesAccepted": "ILS",
+              "founder": { "@id": "https://asafmoran.co.il/#asaf" },
+              "hasOfferCatalog": {
+                "@type": "OfferCatalog",
+                "name": "חבילות ליווי",
+                "itemListElement": [
+                  {
+                    "@type": "Offer",
+                    "name": "חודש התנסות — 2 מפגשים",
+                    "price": "700",
+                    "priceCurrency": "ILS",
+                    "itemOffered": {
+                      "@type": "Service",
+                      "name": "חודש התנסות",
+                      "description": "2 מפגשי אימון אישיים אחת לשבועיים, מענה בוואטסאפ, ו-2 מתנות דיגיטליות."
+                    }
+                  },
+                  {
+                    "@type": "Offer",
+                    "name": "3 חודשים — 6 מפגשים",
+                    "price": "1950",
+                    "priceCurrency": "ILS",
+                    "itemOffered": {
+                      "@type": "Service",
+                      "name": "חבילת 3 חודשים",
+                      "description": "6 מפגשי אימון אישיים, מענה בוואטסאפ, ו-5 מתנות דיגיטליות. משולם ב-3 תשלומים של 650 ₪."
+                    }
+                  },
+                  {
+                    "@type": "Offer",
+                    "name": "6 חודשים — 12 מפגשים",
+                    "price": "3600",
+                    "priceCurrency": "ILS",
+                    "itemOffered": {
+                      "@type": "Service",
+                      "name": "חבילת 6 חודשים — תהליך עומק",
+                      "description": "12 מפגשי אימון אישיים, מענה בוואטסאפ, וערכת הבהירות המלאה. משולם ב-6 תשלומים של 600 ₪."
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "@type": "Person",
+              "@id": "https://asafmoran.co.il/#asaf",
+              "name": "אסף מורן",
+              "jobTitle": "מאמן אישי לבהירות",
+              "url": "https://asafmoran.co.il/",
+              "image": "https://asafmoran.co.il/assets/img/og-cover.jpg",
+              "knowsLanguage": { "@type": "Language", "name": "Hebrew" }
+            },
+            {
+              "@type": "WebSite",
+              "@id": "https://asafmoran.co.il/#website",
+              "url": "https://asafmoran.co.il/",
+              "name": "אסף מורן — אימון לבהירות",
+              "inLanguage": "he"
+            },
+            {
+              "@type": "FAQPage",
+              "@id": "https://asafmoran.co.il/#faq",
+              "mainEntity": [
+                {
+                  "@type": "Question",
+                  "name": "מה זה בעצם אימון לבהירות?",
+                  "acceptedAnswer": { "@type": "Answer", "text": "תהליך שיחה ממוקד שבו מפרקים יחד את מה שמעורפל — דילמה, עומס או תחושת תקיעות — עד שנשארת תמונה ברורה והחלטה שאפשר לפעול לפיה." }
+                },
+                {
+                  "@type": "Question",
+                  "name": "מה קורה בשיחת ההתאמה?",
+                  "acceptedAnswer": { "@type": "Answer", "text": "שיחה קצרה, ללא עלות. אתה מספר מה מביא אותך, אני שואל כמה שאלות, ויחד בודקים אם התהליך מתאים ואיזו חבילה נכונה לך. אין שום התחייבות." }
+                },
+                {
+                  "@type": "Question",
+                  "name": "איזו חבילה מתאימה לי?",
+                  "acceptedAnswer": { "@type": "Answer", "text": "להתנסות ראשונה — חודש אחד. לדילמה או מהלך שצריך להכריע ולהוציא לפועל — שלושה חודשים, וזו הבחירה של רוב האנשים. לשינוי גדול עם ליווי לאורך כל הדרך — שישה חודשים." }
+                },
+                {
+                  "@type": "Question",
+                  "name": "מה כולל המענה בוואטסאפ?",
+                  "acceptedAnswer": { "@type": "Answer", "text": "בין המפגשים אפשר לכתוב בהודעות טקסט בוואטסאפ בימים א׳–ה׳ בין 15:00 ל-20:00, לשאלה קצרה, התלבטות רגעית או עדכון. זה לא מחליף מפגש, אבל שומר על הרצף." }
+                },
+                {
+                  "@type": "Question",
+                  "name": "איך משלמים?",
+                  "acceptedAnswer": { "@type": "Answer", "text": "לא באתר. אחרי שיחת ההתאמה, אם החלטנו להתחיל, סוגרים יחד את אופן התשלום. חבילות 3 ו-6 חודשים משולמות בתשלומים חודשיים שווים." }
+                },
+                {
+                  "@type": "Question",
+                  "name": "האם זה מתאים גם לעסק שלי?",
+                  "acceptedAnswer": { "@type": "Answer", "text": "כן. חלק גדול מהמתאמנים הם עצמאים ובעלי עסקים, והדילמות שלהם ממילא מערבבות חיים ועסק." }
+                },
+                {
+                  "@type": "Question",
+                  "name": "באיזו שפה מתקיימים המפגשים?",
+                  "acceptedAnswer": { "@type": "Answer", "text": "המפגשים מתקיימים בעברית בלבד." }
+                }
+              ]
+            }
+          ]
+        }, null, 2);
+      }
+    }
+  })();
+</script>
 </head>
 
 <body>
-<a class="skip-link" href="#main" data-i18n="skip">דילוג לתוכן הראשי</a>
+<a href="#main-content" class="skip-to-content">דלג לתוכן המרכזי</a>
 
+<!-- ================= HEADER ================= -->
 <header class="site-header">
   <div class="wrap header-inner">
     <a class="brand" href="index.html">
-      <img class="brand__mark" src="assets/img/logo-c2.svg" alt="" width="44" height="44">
       <span class="brand__text">
         <span class="brand__name">אסף מורן</span>
       </span>
     </a>
 
-    <nav class="nav" id="primary-nav" data-open="false" data-i18n-attr="aria-label:nav.aria" aria-label="תפריט ראשי">
+    <nav class="nav" id="primary-nav" aria-label="תפריט ראשי">
       <ul class="nav__list">
-        <li><a class="nav__link" href="#hero"      data-i18n="nav.home">בית</a></li>
-        <li><a class="nav__link" href="#about"     data-i18n="nav.about">עליי</a></li>
-        <li><a class="nav__link" href="#how"       data-i18n="nav.how">איך זה עובד</a></li>
-        <li><a class="nav__link" href="#packages"  data-i18n="nav.packages">חבילות</a></li>
-        <li><a class="nav__link" href="#faq"       data-i18n="nav.faq">שאלות נפוצות</a></li>
-        <li><a class="nav__link" href="#contact"   data-i18n="nav.contact">יצירת קשר</a></li>
+        <li><a class="nav__link" href="#hero">בית</a></li>
+        <li><a class="nav__link" href="#about">עליי</a></li>
+        <li><a class="nav__link" href="#how">איך זה עובד</a></li>
+        <li class="precert-only"><a class="nav__link" href="#guide">מדריכים</a></li>
+        <li class="certified-only"><a class="nav__link" href="#packages">חבילות</a></li>
+        <li><a class="nav__link" href="#faq">שאלות נפוצות</a></li>
+        <li><a class="nav__link" href="#contact">יצירת קשר</a></li>
       </ul>
     </nav>
 
     <div class="header-actions">
+      <!-- Language Switcher -->
       <div class="lang">
-        <button type="button" class="lang__btn" data-lang-toggle aria-expanded="false" aria-haspopup="true"
-                data-i18n-attr="aria-label:lang.aria" aria-label="בחירת שפה">
-          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.9 6h-2.6a15.6 15.6 0 0 0-1.4-3.6A8 8 0 0 1 18.9 8zM12 4c.7 1 1.3 2.4 1.7 4h-3.4c.4-1.6 1-3 1.7-4zM4.3 14a8 8 0 0 1 0-4h3a17.7 17.7 0 0 0 0 4h-3zm.8 2h2.6c.3 1.3.8 2.5 1.4 3.6A8 8 0 0 1 5.1 16zm2.6-8H5.1a8 8 0 0 1 4-3.6A15.6 15.6 0 0 0 7.7 8zM12 20c-.7-1-1.3-2.4-1.7-4h3.4c-.4 1.6-1 3-1.7 4zm2.1-6H9.9a15.6 15.6 0 0 1 0-4h4.2a15.6 15.6 0 0 1 0 4zm.8 5.6c.6-1.1 1.1-2.3 1.4-3.6h2.6a8 8 0 0 1-4 3.6zm1.8-5.6a17.7 17.7 0 0 0 0-4h3a8 8 0 0 1 0 4h-3z"/></svg>
+        <button type="button" class="lang__btn" data-lang-toggle aria-expanded="false" aria-haspopup="true" aria-label="בחירת שפה">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;fill:currentColor;"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.9 6h-2.6a15.6 15.6 0 0 0-1.4-3.6A8 8 0 0 1 18.9 8zM12 4c.7 1 1.3 2.4 1.7 4h-3.4c.4-1.6 1-3 1.7-4zM4.3 14a8 8 0 0 1 0-4h3a17.7 17.7 0 0 0 0 4h-3zm.8 2h2.6c.3 1.3.8 2.5 1.4 3.6A8 8 0 0 1 5.1 16zm2.6-8H5.1a8 8 0 0 1 4-3.6A15.6 15.6 0 0 0 7.7 8zM12 20c-.7-1-1.3-2.4-1.7-4h3.4c-.4 1.6-1 3-1.7 4zm2.1-6H9.9a15.6 15.6 0 0 1 0-4h4.2a15.6 15.6 0 0 1 0 4zm.8 5.6c.6-1.1 1.1-2.3 1.4-3.6h2.6a8 8 0 0 1-4 3.6zm1.8-5.6a17.7 17.7 0 0 0 0-4h3a8 8 0 0 1 0 4h-3z"/></svg>
           <span data-lang-current>עברית</span>
         </button>
         <div class="lang__menu" data-lang-menu data-open="false" role="menu">
           <button type="button" class="lang__opt" data-lang-opt="he" role="menuitem" lang="he"><span class="flag" aria-hidden="true">🇮🇱</span> עברית</button>
           <button type="button" class="lang__opt" data-lang-opt="en" role="menuitem" lang="en"><span class="flag" aria-hidden="true">🇬🇧</span> English</button>
+          <button type="button" class="lang__opt" data-lang-opt="ru" role="menuitem" lang="ru"><span class="flag" aria-hidden="true">🇷🇺</span> Русский</button>
           <button type="button" class="lang__opt" data-lang-opt="ar" role="menuitem" lang="ar"><span class="flag" aria-hidden="true">🇸🇦</span> العربية</button>
           <button type="button" class="lang__opt" data-lang-opt="fr" role="menuitem" lang="fr"><span class="flag" aria-hidden="true">🇫🇷</span> Français</button>
-          <button type="button" class="lang__opt" data-lang-opt="es" role="menuitem" lang="es"><span class="flag" aria-hidden="true">🇪🇸</span> Español</button>
-          <button type="button" class="lang__opt" data-lang-opt="ru" role="menuitem" lang="ru"><span class="flag" aria-hidden="true">🇷🇺</span> Русский</button>
-          <p class="lang__note" data-i18n="lang.note">שים לב: המפגשים עצמם מתקיימים בעברית בלבד.</p>
+          <p class="lang__note">שים לב: המפגשים עצמם מתקיימים בעברית בלבד.</p>
         </div>
       </div>
 
-      <a class="btn btn--nav" href="#" data-wa="general" data-i18n="header.cta">לשיחת התאמה</a>
+      <!-- Pre-Cert CTA -->
+      <a class="btn btn--nav precert-only" href="#about">הסיפור שלי</a>
 
-      <button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="primary-nav"
-              data-i18n-attr="aria-label:nav.toggle" aria-label="פתיחת תפריט">
+      <!-- Certified CTA -->
+      <a class="btn btn--nav certified-only" href="https://wa.me/972544601984?text=%D7%94%D7%99%D7%99%20%D7%90%D7%A1%D7%A3%2C%20%D7%90%D7%A0%D7%99%20%D7%A8%D7%95%D7%A6%D7%94%20%D7%9C%D7%AA%D7%90%D7%9D%20%D7%A9%D7%99%D7%97%D7%AA%20%D7%94%D7%AA%D7%90%D7%9E%D7%94%20%D7%A8%D7%90%D7%8 loan%D7%94%20%D7%9C%D7%9C%D7%90%20%D7%A2%D7%95%D7%9C%D7%AA" target="_blank" rel="noopener">לשיחת התאמה</a>
+
+      <button type="button" class="nav-toggle" id="nav-toggle-btn" aria-expanded="false" aria-controls="primary-nav" aria-label="פתיחת תפריט">
         <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
     </div>
   </div>
 </header>
 
-<main id="main">
+<main id="main-content" tabindex="-1">
 
   <!-- ================= HERO ================= -->
   <section class="hero" id="hero">
     <div class="wrap hero__grid">
       <div>
-        <span class="hero__badge"><span class="dot" aria-hidden="true"></span><span data-i18n="hero.badge">שיחת התאמה ראשונה — ללא עלות</span></span>
-        <h1 data-i18n-html="hero.title">לצאת מהערפל. <span class="hl">להחליט.</span> להתחיל לזוז.</h1>
-        <p class="hero__sub" data-i18n="hero.sub">אימון אישי לבהירות בחיים ובעסקים.</p>
+        <!-- Badge -->
+        <span class="hero__badge precert-only"><span class="dot" aria-hidden="true"></span><span>בתוכנית להכשרתי כמאמן אישי ומשתף מהמסע שלי</span></span>
+        <span class="hero__badge certified-only"><span class="dot" aria-hidden="true"></span><span>שיחת התאמה ראשונה — ללא עלות</span></span>
 
-        <div class="hero__cta">
-          <a class="btn btn--wa btn--lg" href="#" data-wa="general">
+        <h1>לצאת מהערפל. <span class="hl">להחליט.</span> ולפעול</h1>
+
+        <!-- Subtitle -->
+        <p class="hero__sub precert-only">מפגשים אישיים להתמודדות עם המקומות שבהם אתם תקועים.<br>בלי נוסחאות קסם ובלי קיצורי דרך — תהליך כן ובגובה העיניים, שמאפשר לדברים להתפרק ולהתבהר בקצב הנכון להם.</p>
+        <p class="hero__sub certified-only">אימון אישי לבהירות בחיים ובעסקים.</p>
+
+        <!-- CTA Pre-Cert -->
+        <div class="hero__cta precert-only">
+          <a class="btn btn--wa btn--lg" href="https://wa.me/972544601984?text=%D7%94%D7%99%D7%99%20%D7%90%D7%A1%D7%A3%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A7%D7%91%D7%9C%20%D7%AA%D7%9B%D7%A0%D7%99%D7%9D%20%D7%95%D7%A2%D7%93%D7%95%D7%9F%20%D7%9B%D7%A9%D7%94%D7%A7%D7%9C%D7%99%D7%A0%D7%99%D7%A7%D7%94%20%D7%AA%D7%99%D7%A4%D7%AA%D7%97" target="_blank" rel="noopener">
             <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35zM12.05 21.5h-.01a9.42 9.42 0 0 1-4.8-1.32l-.34-.2-3.57.94.95-3.48-.22-.36a9.4 9.4 0 0 1-1.44-5.02c0-5.2 4.23-9.42 9.44-9.42a9.37 9.37 0 0 1 6.67 2.77 9.34 9.34 0 0 1 2.76 6.66c0 5.2-4.24 9.43-9.44 9.43zM20.14 3.9A11.32 11.32 0 0 0 12.05.55C5.79.55.7 5.63.7 11.88c0 1.99.52 3.94 1.51 5.65L.6 23.45l6.05-1.58a11.33 11.33 0 0 0 5.4 1.37h.01c6.25 0 11.34-5.08 11.34-11.33 0-3.03-1.18-5.87-3.26-8.01z"/></svg>
-            <span data-i18n="hero.cta1">לשיחת התאמה בוואטסאפ</span>
+            <span>לחצו לקבלת תכנים ועדכונים בוואטסאפ</span>
           </a>
-          <a class="btn btn--ghost btn--lg" href="#guide" data-i18n="hero.cta2">למדריך המתנה</a>
+          <a class="btn btn--ghost btn--lg" href="#guide">לקריאת המדריכים והתכנים</a>
+          <a class="btn btn--ghost btn--lg" href="#about">הסיפור שלי</a>
         </div>
 
-        <ul class="hero__trust">
-          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span data-i18n="hero.t1">מפגשים אישיים אחד על אחד</span></li>
-          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span data-i18n="hero.t2">ליווי בוואטסאפ בין המפגשים</span></li>
-          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span data-i18n="hero.t3">בלי סיסמאות — כלים מעשיים</span></li>
+        <!-- CTA Certified -->
+        <div class="hero__cta certified-only">
+          <a class="btn btn--wa btn--lg" href="https://wa.me/972544601984?text=%D7%94%D7%99%D7%99%20%D7%90%D7%A1%D7%A3%2C%20%D7%90%D7%A0%D7%99%20%D7%A8%D7%95%D7%A6%D7%94%20%D7%9C%D7%AA%D7%90%D7%9D%20%D7%A9%D7%99%D7%97%D7%AA%20%D7%94%D7%AA%D7%90%D7%9E%D7%94%20%D7%A8%D7%90%D7%8 loan%D7%94%20%D7%9C%D7%9C%D7%90%20%D7%A2%D7%95%D7%9C%D7%AA" target="_blank" rel="noopener">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35zM12.05 21.5h-.01a9.42 9.42 0 0 1-4.8-1.32l-.34-.2-3.57.94.95-3.48-.22-.36a9.4 9.4 0 0 1-1.44-5.02c0-5.2 4.23-9.42 9.44-9.42a9.37 9.37 0 0 1 6.67 2.77 9.34 9.34 0 0 1 2.76 6.66c0 5.2-4.24 9.43-9.44 9.43zM20.14 3.9A11.32 11.32 0 0 0 12.05.55C5.79.55.7 5.63.7 11.88c0 1.99.52 3.94 1.51 5.65L.6 23.45l6.05-1.58a11.33 11.33 0 0 0 5.4 1.37h.01c6.25 0 11.34-5.08 11.34-11.33 0-3.03-1.18-5.87-3.26-8.01z"/></svg>
+            <span>לשיחת התאמה בוואטסאפ</span>
+          </a>
+          <a class="btn btn--ghost btn--lg" href="#guide">למדריך המתנה</a>
+        </div>
+
+        <!-- Trust Points Pre-Cert -->
+        <ul class="hero__trust precert-only">
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span>לומד אימון אישי בגישת co-active</span></li>
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span>כלים מעשיים ללא סיסמאות</span></li>
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span>בעל ניסיון חיים בבנייה מחדש</span></li>
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span>מפגשים בקליניקה במרכז הארץ, או בזום - לבחירתכם</span></li>
+        </ul>
+
+        <!-- Trust Points Certified -->
+        <ul class="hero__trust certified-only">
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span>מפגשים אישיים אחד על אחד</span></li>
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span>ליווי בוואטסאפ בין המפגשים</span></li>
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span>בלי סיסמאות — כלים מעשיים</span></li>
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span>מפגשים בקליניקה במרכז הארץ, או בזום - לבחירתכם</span></li>
         </ul>
       </div>
 
       <figure class="hero__figure">
-        <img class="hero__portrait" src="assets/img/asaf-portrait.jpg" width="819" height="1024" fetchpriority="high" decoding="async"
-             data-i18n-attr="alt:hero.imgAlt" alt="אסף מורן, מאמן אישי לבהירות">
+        <img class="hero__portrait" src="assets/img/asaf-portrait.jpg" width="819" height="1024" fetchpriority="high" decoding="async" alt="אסף מורן">
         <figcaption class="hero__quote">
-          <span data-i18n="hero.quote">רוב האנשים לא תקועים כי חסר להם כוח.</span>
-          <span data-i18n="hero.quoteBy">אסף מורן</span>
+          <span>רוב האנשים לא תקועים כי חסר להם ידע. הם תקועים כי חסרה להם בהירות.</span>
         </figcaption>
       </figure>
     </div>
@@ -270,60 +370,90 @@
   <!-- ================= PAIN ================= -->
   <section class="section section--tint" id="pain">
     <div class="wrap reveal">
-      <span class="eyebrow" data-i18n="pain.eyebrow">נשמע מוכר?</span>
-      <h2 data-i18n="pain.title">כשהראש עמוס, גם ההחלטות הפשוטות נתקעות</h2>
+      <span class="eyebrow">משהו מאלה נשמע מוכר?</span>
+      <h2>כשהראש עמוס, גם ההחלטות הפשוטות נתקעות</h2>
 
       <ul class="pain-grid">
-        <li class="pain"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v6M12 16.2v.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span data-i18n="pain.1">&nbsp;</span></li>
-        <li class="pain"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v6M12 16.2v.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span data-i18n="pain.2">&nbsp;</span></li>
-        <li class="pain"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v6M12 16.2v.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span data-i18n="pain.3">&nbsp;</span></li>
-        <li class="pain"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v6M12 16.2v.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span data-i18n="pain.4">&nbsp;</span></li>
-        <li class="pain"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v6M12 16.2v.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span data-i18n="pain.5">&nbsp;</span></li>
-        <li class="pain"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v6M12 16.2v.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span data-i18n="pain.6">&nbsp;</span></li>
+        <li class="pain">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v6M12 16.2v.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span>עומס מחשבתי - מרוב משימות ורצונות, קשה להחליט בין עיקר לטפל</span>
+        </li>
+        <li class="pain">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v6M12 16.2v.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span>לא מחליטים - התלבטויות ללא קץ משאירות אותכם באותו המקום</span>
+        </li>
+        <li class="pain">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v6M12 16.2v.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span>פול גז בניוטרל - אתם מרגישים שאתם פועלים, אך בלי לראות התקדמות ממשית.</span>
+        </li>
+        <li class="pain">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v6M12 16.2v.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span>ברור לכם מה לא עבד לכם - אך לא ברור לאן תמשיכו הלאה</span>
+        </li>
+        <li class="pain">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v6M12 16.2v.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span>חווים פער בין הרצוי למצוי - נבין מה בשליטתכם, ונבנה דרכים לממש אותם</span>
+        </li>
+        <li class="pain">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v6M12 16.2v.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span>פרשנות אישית שלילית - תקחו שליטה על חייכם, ותיצרו הרגלים שיתמכו בכם</span>
+        </li>
       </ul>
 
-      <p class="pain-note" data-i18n="pain.note">אם אפילו משפט אחד כאן מדויק — יש לנו על מה לעבוד.</p>
+      <!-- Pain Note Pre-Cert -->
+      <p class="pain-note precert-only">אלה בדיוק המקומות שבהם חופש הבחירה נבנה ומתחזק</p>
+
+      <!-- Pain Note Certified -->
+      <p class="pain-note certified-only">אם אפילו משפט אחד כאן מדויק — יש לנו על מה לעבוד.</p>
     </div>
   </section>
 
   <!-- ================= ABOUT ================= -->
   <section class="section" id="about">
-    <div class="wrap about__grid reveal">
-      <figure class="about__figure">
-        <img class="about__img" src="assets/img/asaf-about.jpg" width="1000" height="1000" loading="lazy" decoding="async"
-             data-i18n-attr="alt:about.imgAlt" alt="דיוקן של אסף מורן">
-      </figure>
+    <div class="wrap reveal">
+      <div class="about__body" style="max-width: 820px; margin-inline: auto;">
+        <span class="eyebrow">הסיפור שלי</span>
+        <h2>ממחלה נדירה במוח — לגלות מחדש את חופש הבחירה</h2>
 
-      <div class="about__body">
-        <span class="eyebrow" data-i18n="about.eyebrow">הסיפור שלי</span>
-        <h2 data-i18n="about.title">מהשבר הגדול — לבחירה בחיים, בבהירות ובפעולה</h2>
+        <p class="about__lead">ב-9 ביולי 2018 הייתי עורך דין צעיר בדרך לדיון שגרתי בבית משפט. כעבור שעות אחדות, המציאות נטרפה לחלוטין.</p>
+        <p>בגיל 33, ללא שום התראה מוקדמת, חטפתי עשרות אירועים מוחיים ביום אחד. האבחנה: תסמונת סוסאק (Susac syndrome) — מחלה אוטואימונית נדירה, שבה מערכת החיסון תוקפת את כלי הדם במוח. מפרקליט חד שמנהל תיקים, מצאתי את עצמי במחלקת טיפול נמרץ נוירולוגי, עובר ניתוח ביופסיה במוח כשמשפחתי מתפללת שאצא ממנו חי, מחובר לקטטר ולעירויים, ולא מסוגל לעמוד על הרגליים.</p>
 
-        <p class="about__lead" data-i18n="about.lead1">&nbsp;</p>
-        <p class="about__lead about__lead--turn" data-i18n="about.lead2">&nbsp;</p>
-        <p data-i18n="about.p1">&nbsp;</p>
+        <h3>שי-קום: המתנה שחייבה אותי להזיע</h3>
+        <p>הרופאים הסבירו לי נקודה קריטית: המחלה הזו אמנם אלימה וסוערת, אך היא תחומה בזמן — נמשכת בין שנתיים לארבע שנים, חולפת, ואינה חוזרת. הידיעה הזו הפכה למצפן שלי. הבנתי שזה מצב זמני, ושאני נלחם על החיים שלי כדי לצמוח הכי חזק שאפשר.</p>
+        <p>הרופאים הדגישו שהמוח הוא איבר גמיש להפליא — אם קשר עצבי אחד נפגע, אפשר לאמן אותו לייצר מעקפים חדשים. במקום להעביר את הזמן בעירויים, תרגלתי קריאה מהירה מספרי מתח כדי לאתגר את היכולות הקוגניטיביות. במקום לשבת מול הטלוויזיה, אימנתי את עצמי בהליכה במחלקה ובאופני כושר בכל יום.</p>
+        <p>פירקתי את המילה שיקום לשניים: ׳שי׳ (מתנה) ו-׳קום׳ (לקום ולעבוד קשה, כי אף אחד לא יעשה את זה במקומי). השיקום היה הזדמנות לבנות את עצמי מחדש. במהלך החודשים האלה הבנתי שאסף שלפני המחלה כבר לא קיים, ואין לי כוונה להחזיר אותו. השלתי את מה שלא היה חשוב, הפסקתי להתעסק באיך אני נתפס בעיני אחרים, ובניתי גרסה שקולה, ממוקדת וחזקה הרבה יותר.</p>
 
-        <h3 data-i18n="about.h2">&nbsp;</h3>
-        <p data-i18n="about.p2">&nbsp;</p>
-        <p data-i18n="about.p3">&nbsp;</p>
+        <h3>מעורך דין של תיקים — לשותף שלך</h3>
+        <p>תמיד בער בי הרצון לעזור לאנשים, וזה מה שמשך אותי במקור לעריכת דין. אבל המשבר הזה שינה את סדרי העדיפויות שלי מהיסוד. הבנתי שלעולם המשפט אני כבר לא חוזר. לא רציתי עוד לנהל מאבקים דרך ניירת מנוכרת ומסמכים משפטיים — רציתי קשר אמיתי, חי, לפגוש את האדם שמולי עין בעין.</p>
+        <p>ההחלטה לבנות את עצמך מחדש לא חייבת להגיע ממחלה או ממשבר שנכפה עליך. היא יכולה להגיע מקריירה שדורכת במקום, מעומס שמציף הכל, או פשוט מההבנה שהכיוון הנוכחי כבר לא מתאים לך.</p>
+        <p>התפקיד שלי בליווי הוא לא לתקן אף אחד — אלא להביא הסתכלות מפוכחת, לשאול את השאלות שמפרקות את הרעש בראש, ולעזור לך לבנות צעדים מעשיים קדימה, בקצב שלך.</p>
 
-        <h3 data-i18n="about.h3">&nbsp;</h3>
-        <p data-i18n="about.p4">&nbsp;</p>
+        <!-- Pre-Cert Notice -->
+        <div class="clinic-notice precert-only" style="background: rgba(20, 49, 59, 0.05); border-inline-start: 3px solid #E09A5F; padding: 1.25rem 1.5rem; border-radius: 8px; margin-block: 2rem 1.75rem;">
+          <p style="margin-bottom: 0.5rem; font-weight: 700; color: #14313B; font-size: 1.05rem;">לקראת פתיחת הקליניקה</p>
+          <p style="margin-bottom: 0.75rem; color: #4B636E; font-size: 0.98rem; line-height: 1.6;">
+            אני נמצא כרגע בתהליך ההכשרה, והיומן ייפתח לקבלת מתאמנים בהמשך.
+          </p>
+          <p style="margin-bottom: 0; color: #4B636E; font-size: 0.98rem; line-height: 1.6;">
+            אם הסיפור או הגישה כאן דיברו אליך, ותרצה שאעדכן אותך אישית כשהקליניקה תיפתח לפגישות — אפשר פשוט לכתוב לי הודעה קצרה.
+          </p>
+        </div>
 
-        <h3 data-i18n="about.h4">&nbsp;</h3>
-        <ul class="about__list">
-          <li><strong data-i18n="about.b1t">&nbsp;</strong><span data-i18n="about.b1d">&nbsp;</span></li>
-          <li><strong data-i18n="about.b2t">&nbsp;</strong><span data-i18n="about.b2d">&nbsp;</span></li>
-          <li><strong data-i18n="about.b3t">&nbsp;</strong><span data-i18n="about.b3d">&nbsp;</span></li>
-        </ul>
-
-        <h3 data-i18n="about.h5">&nbsp;</h3>
-        <p data-i18n="about.p5">&nbsp;</p>
-        <p data-i18n="about.p6">&nbsp;</p>
-
-        <p class="about__close" data-i18n="about.close">&nbsp;</p>
-        <a class="btn btn--wa" href="#" data-wa="general">
+        <!-- Pre-Cert CTA -->
+        <a class="btn btn--wa precert-only" href="https://wa.me/972544601984?text=%D7%94%D7%99%D7%99%20%D7%90%D7%A1%D7%A3%2C%20%D7%A7%D7%A8%D7%90%D7%AA%D7%99%20%D7%90%D7%AA%20%D7%94%D7%A1%D7%99%D7%A4%D7%95%D7%A8%20%D7%A9%D7%9C%D7%9A%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%A9%D7%AA%D7%A2%D7%93%D7%95%D7%9F%20%D7%90%D7%95%D7%AA%D7%99%20%D7%9B%D7%A9%D7%94%D7%A7%D7%9C%D7%99%D7%A0%D7%99%D7%A7%D7%94%20%D7%AA%D7%99%D7%A4%D7%AA%D7%97%20%D7%9C%D7%A4%D7%92%D7%99%D7%A9%D7%95%D7%AA" target="_blank" rel="noopener">
           <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35zM12.05 21.5h-.01a9.42 9.42 0 0 1-4.8-1.32l-.34-.2-3.57.94.95-3.48-.22-.36a9.4 9.4 0 0 1-1.44-5.02c0-5.2 4.23-9.42 9.44-9.42a9.37 9.37 0 0 1 6.67 2.77 9.34 9.34 0 0 1 2.76 6.66c0 5.2-4.24 9.43-9.44 9.43zM20.14 3.9A11.32 11.32 0 0 0 12.05.55C5.79.55.7 5.63.7 11.88c0 1.99.52 3.94 1.51 5.65L.6 23.45l6.05-1.58a11.33 11.33 0 0 0 5.4 1.37h.01c6.25 0 11.34-5.08 11.34-11.33 0-3.03-1.18-5.87-3.26-8.01z"/></svg>
-          <span data-i18n="hero.cta1">לשיחת התאמה בוואטסאפ</span>
+          <span>הודעה ישירה בוואטסאפ</span>
+        </a>
+
+        <!-- Certified Notice & CTA -->
+        <div class="clinic-active-notice certified-only" style="background: rgba(20, 49, 59, 0.05); border-inline-start: 3px solid #E09A5F; padding: 1.15rem 1.35rem; border-radius: 8px; margin-block: 2rem 1.75rem;">
+          <p style="margin-bottom: 0.45rem; font-weight: 700; color: #14313B; font-size: 1.02rem;">הקליניקה פעילה ומקבלת מתאמנים.</p>
+          <p style="margin-bottom: 0; color: #4B636E; font-size: 0.98rem; line-height: 1.6;">מפגשים אישיים להתמודדות עם המקומות שבהם אתם תקועים. בקליניקה במרכז הארץ או בזום.</p>
+        </div>
+
+        <a class="btn btn--wa certified-only" href="https://wa.me/972544601984?text=%D7%94%D7%99%D7%99%20%D7%90%D7%A1%D7%A3%2C%20%D7%90%D7%A0%D7%99%20%D7%A8%D7%95%D7%A6%D7%94%20%D7%9C%D7%AA%D7%90%D7%9D%20%D7%A9%D7%99%D7%97%D7%AA%20%D7%94%D7%AA%D7%90%D7%9E%D7%94%20%D7%A8%D7%90%D7%8 loan%D7%94%20%D7%9C%D7%9C%D7%90%20%D7%A2%D7%95%D7%9C%D7%AA" target="_blank" rel="noopener">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35zM12.05 21.5h-.01a9.42 9.42 0 0 1-4.8-1.32l-.34-.2-3.57.94.95-3.48-.22-.36a9.4 9.4 0 0 1-1.44-5.02c0-5.2 4.23-9.42 9.44-9.42a9.37 9.37 0 0 1 6.67 2.77 9.34 9.34 0 0 1 2.76 6.66c0 5.2-4.24 9.43-9.44 9.43zM20.14 3.9A11.32 11.32 0 0 0 12.05.55C5.79.55.7 5.63.7 11.88c0 1.99.52 3.94 1.51 5.65L.6 23.45l6.05-1.58a11.33 11.33 0 0 0 5.4 1.37h.01c6.25 0 11.34-5.08 11.34-11.33 0-3.03-1.18-5.87-3.26-8.01z"/></svg>
+          <span>לתיאום שיחת התאמה ראשונה ללא עלות</span>
         </a>
       </div>
     </div>
@@ -332,202 +462,383 @@
   <!-- ================= HOW ================= -->
   <section class="section section--tint" id="how">
     <div class="wrap center reveal">
-      <span class="eyebrow" data-i18n="how.eyebrow">התהליך</span>
-      <h2 data-i18n="how.title">איך זה עובד</h2>
-      <p class="lead" data-i18n="how.sub">&nbsp;</p>
+      <span class="eyebrow">התהליך</span>
+      <h2>איך זה עובד</h2>
+
+      <p class="lead">תהליך מובנה שלב אחרי שלב, בקצב שמתאים לך:</p>
 
       <div class="steps" style="text-align:start">
-        <article class="step"><h3 data-i18n="how.s1t">&nbsp;</h3><p data-i18n="how.s1d">&nbsp;</p></article>
-        <article class="step"><h3 data-i18n="how.s2t">&nbsp;</h3><p data-i18n="how.s2d">&nbsp;</p></article>
-        <article class="step"><h3 data-i18n="how.s3t">&nbsp;</h3><p data-i18n="how.s3d">&nbsp;</p></article>
-        <article class="step"><h3 data-i18n="how.s4t">&nbsp;</h3><p data-i18n="how.s4d">&nbsp;</p></article>
+        <article class="step">
+          <h3>1. שיחת היכרות ותיאום ציפיות</h3>
+          <p>מבינים איפה הדברים עומדים כרגע, בודקים שיש חיבור טוב בינינו, ומגדירים יחד על מה בדיוק עובדים.</p>
+        </article>
+        <article class="step">
+          <h3>2. מזהים מה מעכב אותך</h3>
+          <p>עוצרים להסתכל על דפוסי החשיבה והרעש שמנהלים את המצב, ומפרידים בין מה שבידיים שלך לבין מה שלא.</p>
+        </article>
+        <article class="step">
+          <h3>3. בוחרים כיוון</h3>
+          <p>מתוך בהירות וחופש בחירה אמיתיים, יוצאים מהלופ של ההתלבטויות ומקבלים החלטות שמרגישות נכון עבורך.</p>
+        </article>
+        <article class="step">
+          <h3>4. יוצאים לפעולה ושומרים על עקביות</h3>
+          <p>מתרגמים את ההחלטות לצעדים יומיומיים פשוטים. בודקים יחד לאורך הדרך מה עובד, שנקבע אותם כהרגלים חדשים.</p>
+        </article>
       </div>
     </div>
   </section>
 
-  <!-- ================= PACKAGES ================= -->
-  <section class="section" id="packages">
+  <!-- ================= PACKAGES (Certified Mode Only) ================= -->
+  <section class="section certified-only" id="packages">
     <div class="wrap center reveal">
-      <span class="eyebrow" data-i18n="pkg.eyebrow">חבילות ליווי</span>
-      <h2 data-i18n="pkg.title">בחר את הקצב שמתאים לך</h2>
-      <p class="lead" data-i18n="pkg.sub">&nbsp;</p>
+      <span class="eyebrow">חבילות ליווי</span>
+      <h2>בחר את הקצב שמתאים לך</h2>
+      <p class="lead">שלושה מסלולי ליווי ממוקדים שמתאימים לשלבים שונים של החלטה ושינוי.</p>
 
       <div class="pkgs" style="text-align:start">
 
         <!-- Package 1 -->
         <article class="pkg">
-          <h3 class="pkg__name" data-i18n="pkg1.name">&nbsp;</h3>
-          <p class="pkg__tag" data-i18n="pkg1.tag">&nbsp;</p>
+          <h3 class="pkg__name">חודש התנסות — 2 מפגשים</h3>
+          <p class="pkg__tag">בדיקת התאמה ויצירת מיקוד ראשוני</p>
           <p class="pkg__price">
-            <span class="pkg__amount" data-i18n="pkg1.amount">700 ₪</span>
-            <span class="pkg__per" data-i18n="pkg1.per">לחודש</span>
+            <span class="pkg__amount">700 ₪</span>
+            <span class="pkg__per">לחודש</span>
           </p>
-          <p class="pkg__terms" data-i18n="pkg1.terms">&nbsp;</p>
+          <p class="pkg__terms">תשלום אחד · 350 ₪ למפגש</p>
           <ul class="pkg__list">
-            <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span data-i18n="pkg1.f1">&nbsp;</span></li>
-            <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span data-i18n="pkg1.f2">&nbsp;</span></li>
-            <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span data-i18n="pkg1.f3">&nbsp;</span></li>
+            <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span>2 מפגשי אימון אישיים אחת לשבועיים</span></li>
+            <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span>מענה בוואטסאפ בין המפגשים (א׳–ה׳)</span></li>
+            <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span>2 מתנות דיגיטליות ודפי עבודה</span></li>
           </ul>
-          <a class="btn btn--ghost btn--block" href="#" data-wa="pkg1" data-i18n="pkg.cta">לשיחת התאמה בוואטסאפ</a>
+          <a class="btn btn--ghost btn--block" href="https://wa.me/972544601984?text=%D7%94%D7%99%D7%99%20%D7%90%D7%A1%D7%A3%2C%20%D7%90%D7%A0%D7%99%20%D7%9E%D7%AA%D7%A2%D7%A0%D7%99%D7%99%D7%9F%20%D7%91%D7%97%D7%95%D7%93%D7%A9%20%D7%94%D7%AA%D7%A0%D7%A1%D7%95%D7%AA" target="_blank" rel="noopener">לשיחת התאמה בוואטסאפ</a>
         </article>
 
         <!-- Package 2 - featured -->
         <article class="pkg pkg--featured">
-          <span class="pkg__ribbon" data-i18n="pkg2.ribbon">המשתלמת ביותר</span>
-          <h3 class="pkg__name" data-i18n="pkg2.name">&nbsp;</h3>
-          <p class="pkg__tag" data-i18n="pkg2.tag">&nbsp;</p>
+          <span class="pkg__ribbon">המשתלמת ביותר</span>
+          <h3 class="pkg__name">3 חודשים — 6 מפגשים</h3>
+          <p class="pkg__tag">הכרעה בדילמה והוצאה לפועל</p>
           <p class="pkg__price">
-            <span class="pkg__amount" data-i18n="pkg2.amount">1,950 ₪</span>
-            <span class="pkg__per" data-i18n="pkg2.per">סה״כ</span>
-            <span class="pkg__was" data-i18n="pkg2.was">2,100 ₪</span>
+            <span class="pkg__amount">1,950 ₪</span>
+            <span class="pkg__per">סה״כ</span>
+            <span class="pkg__was">2,100 ₪</span>
           </p>
-          <p class="pkg__terms" data-i18n="pkg2.terms">&nbsp;</p>
-          <p><span class="pkg__save" data-i18n="pkg2.save">&nbsp;</span></p>
+          <p class="pkg__terms">3 תשלומים שווים של 650 ₪ · 325 ₪ למפגש</p>
+          <p><span class="pkg__save">חיסכון של 150 ₪</span></p>
           <ul class="pkg__list">
-            <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span data-i18n="pkg2.f1">&nbsp;</span></li>
-            <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span data-i18n="pkg2.f2">&nbsp;</span></li>
-            <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span data-i18n="pkg2.f3">&nbsp;</span></li>
+            <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span>6 מפגשי אימון אישיים אחת לשבועיים</span></li>
+            <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span>ליווי שוטף בוואטסאפ בין המפגשים</span></li>
+            <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span>5 מתנות דיגיטליות וערכות עבודה</span></li>
           </ul>
-          <p class="pkg__why"><strong data-i18n="pkg2.whyT">&nbsp;</strong><span data-i18n="pkg2.why">&nbsp;</span></p>
-          <a class="btn btn--block" href="#" data-wa="pkg2" data-i18n="pkg.cta">לשיחת התאמה בוואטסאפ</a>
+          <p class="pkg__why"><strong>למה זו הבחירה המועדפת?</strong> <span>מאפשרת זמן אמיתי להטמעה, התגברות על מכשולים ראשונים וראיית תוצאות ממשיות בשטח.</span></p>
+          <a class="btn btn--block" href="https://wa.me/972544601984?text=%D7%94%D7%99%D7%99%20%D7%90%D7%A1%D7%A3%2C%20%D7%90%D7%A0%D7%99%20%D7%9E%D7%AA%D7%A2%D7%A0%D7%99%D7%99%D7%9F%20%D7%91%D7%97%D7%91%D7%99%D7%9C%D7%AA%203%20%D7%97%D7%95%D7%93%D7%A9%D7%99%D7%9D" target="_blank" rel="noopener">לשיחת התאמה בוואטסאפ</a>
         </article>
 
         <!-- Package 3 -->
         <article class="pkg">
-          <h3 class="pkg__name" data-i18n="pkg3.name">&nbsp;</h3>
-          <p class="pkg__tag" data-i18n="pkg3.tag">&nbsp;</p>
+          <h3 class="pkg__name">6 חודשים — 12 מפגשים</h3>
+          <p class="pkg__tag">תהליך עומק וטרנספורמציה</p>
           <p class="pkg__price">
-            <span class="pkg__amount" data-i18n="pkg3.amount">3,600 ₪</span>
-            <span class="pkg__per" data-i18n="pkg3.per">סה״כ</span>
-            <span class="pkg__was" data-i18n="pkg3.was">4,200 ₪</span>
+            <span class="pkg__amount">3,600 ₪</span>
+            <span class="pkg__per">סה״כ</span>
+            <span class="pkg__was">4,200 ₪</span>
           </p>
-          <p class="pkg__terms" data-i18n="pkg3.terms">&nbsp;</p>
-          <p><span class="pkg__save" data-i18n="pkg3.save">&nbsp;</span></p>
+          <p class="pkg__terms">6 תשלומים שווים של 600 ₪ · 300 ₪ למפגש</p>
+          <p><span class="pkg__save">חיסכון של 600 ₪</span></p>
           <ul class="pkg__list">
-            <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span data-i18n="pkg3.f1">&nbsp;</span></li>
-            <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span data-i18n="pkg3.f2">&nbsp;</span></li>
-            <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span data-i18n="pkg3.f3">&nbsp;</span></li>
+            <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span>12 מפגשי אימון אישיים אחת לשבועיים</span></li>
+            <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span>ליווי שוטף ומענה מורחב בוואטסאפ</span></li>
+            <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span>ערכת הבהירות המלאה וכל כלי העבודה</span></li>
           </ul>
-          <a class="btn btn--ghost btn--block" href="#" data-wa="pkg3" data-i18n="pkg.cta">לשיחת התאמה בוואטסאפ</a>
+          <a class="btn btn--ghost btn--block" href="https://wa.me/972544601984?text=%D7%94%D7%99%D7%99%20%D7%90%D7%A1%D7%A3%2C%20%D7%90%D7%A0%D7%99%20%D7%9E%D7%AA%D7%A2%D7%A0%D7%99%D7%99%D7%9F%20%D7%91%D7%97%D7%91%D7%99%D7%9C%D7%AA%206%20%D7%97%D7%95%D7%93%D7%A9%D7%99%D7%9D" target="_blank" rel="noopener">לשיחת התאמה בוואטסאפ</a>
         </article>
       </div>
 
-      <p class="pkgs-note" data-i18n="pkg.note">&nbsp;</p>
+      <p class="pkgs-note">התשלום מוסדר ישירות מול אסף לאחר שיחת ההתאמה (לא באתר). אין התחייבות מראש.</p>
     </div>
   </section>
 
   <!-- ================= GUIDE ================= -->
   <section class="section section--tint" id="guide">
     <div class="wrap reveal">
-      <div class="guide">
-        <div>
-          <span class="eyebrow" data-i18n="guide.eyebrow">מתנה בלי תמורה</span>
-          <h2 data-i18n="guide.title">מדריך איזנהאואר</h2>
-          <p class="lead" style="margin-block-start:.8rem" data-i18n="guide.p">&nbsp;</p>
 
-          <!-- The guide is not captured by an e-mail form. It is sent by the
-               WhatsApp Business greeting the moment someone opens a conversation. -->
+      <!-- Pre-Cert Guides View -->
+      <div class="precert-only">
+        <div class="center" style="max-width: 760px; margin-inline: auto; margin-bottom: 2.5rem;">
+          <span class="eyebrow">מדריכים לעבודה עצמית</span>
+          <h2>כלים לבהירות ולעשיית סדר בראש</h2>
+          <p class="lead" style="margin-block-start:.8rem">
+            דפי עבודה ותרגילים קצרים שיעזרו לך לנקות רעשי רקע ולבחון דברים בנחת. פתוחים לקריאה ולהורדה ישירה:
+          </p>
+        </div>
+
+        <div class="guide-cards-grid">
+          <!-- Guide 1 -->
+          <article class="guide-card">
+            <div>
+              <span class="guide-card__badge">מדריך + דף עבודה</span>
+              <h3 class="guide-card__title">יציאה מאי-ודאות: מדריך לקבלת החלטות</h3>
+              <p class="guide-card__desc">
+                מיפוי אפשרויות, ניקוי רעשים סביבתיים וקבלת החלטות מתוך בהירות וחופש בחירה. כולל דף עבודה אינטראקטיבי שנוח למלא ולשמור.
+              </p>
+            </div>
+            <a class="btn btn--block" href="decision-guide.html" target="_blank">פתיחת המדריך</a>
+          </article>
+
+          <!-- Guide 2 -->
+          <article class="guide-card">
+            <div>
+              <span class="guide-card__badge">תרגיל כתיבה + טיימר</span>
+              <h3 class="guide-card__title">פריקה יומית (Brain Dump): לעשות סדר בראש</h3>
+              <p class="guide-card__desc">
+                תרגיל פשוט של 10 דקות להורדת העומס מהראש ישירות אל הדף, כדי להבין מה באמת דורש התייחסות כרגע. כולל טיימר כתיבה מובנה.
+              </p>
+            </div>
+            <a class="btn btn--block" href="brain-dump-guide.html" target="_blank">פתיחת המדריך</a>
+          </article>
+
+          <!-- Guide 3 -->
+          <article class="guide-card">
+            <div>
+              <span class="guide-card__badge">כלי אינטראקטיבי לניהול משימות</span>
+              <h3 class="guide-card__title">מטריצת אייזנהאוור: תעדוף משימות ועשיית סדר</h3>
+              <p class="guide-card__desc">
+                מיון משימות לפי דחיפות וחשיבות, כדי להפסיק לכבות שריפות ולהתמקד במה שבאמת מקדם. כולל לוח עבודה אינטראקטיבי למיון משימות בזמן אמת.
+              </p>
+            </div>
+            <a class="btn btn--block" href="eisenhower-matrix.html" target="_blank">פתיחת הכלי</a>
+          </article>
+        </div>
+      </div>
+
+      <!-- Certified Guide View (Eisenhower Matrix) -->
+      <div class="guide certified-only">
+        <div>
+          <span class="eyebrow">מתנה בלי תמורה</span>
+          <h2>מדריך איזנהאואר</h2>
+          <p class="lead" style="margin-block-start:.8rem">
+            מטריצת הניהול שמפרידה אחת ולתמיד בין מה שדחוף לבין מה שבאמת חשוב בחיים ובעסק. נשלח אליך ישירות בוואטסאפ ללא עלות.
+          </p>
+
           <div class="guide__cta">
-            <a class="btn btn--wa btn--lg" href="#" data-wa="general">
+            <a class="btn btn--wa btn--lg" href="https://wa.me/972544601984?text=%D7%94%D7%99%D7%99%20%D7%90%D7%A1%D7%A3%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A7%D7%91%D7%9C%20%D7%90%D7%AA%20%D7%9E%D7%93%D7%A8%D7%99%D7%9A%20%D7%90%D7%99%D7%96%D7%A0%D7%94%D7%90%D7%95%D7%95%D7%A8%20%D7%91%D7%9E%D7%AA%D7%A0%D7%94" target="_blank" rel="noopener">
               <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35zM12.05 21.5h-.01a9.42 9.42 0 0 1-4.8-1.32l-.34-.2-3.57.94.95-3.48-.22-.36a9.4 9.4 0 0 1-1.44-5.02c0-5.2 4.23-9.42 9.44-9.42a9.37 9.37 0 0 1 6.67 2.77 9.34 9.34 0 0 1 2.76 6.66c0 5.2-4.24 9.43-9.44 9.43zM20.14 3.9A11.32 11.32 0 0 0 12.05.55C5.79.55.7 5.63.7 11.88c0 1.99.52 3.94 1.51 5.65L.6 23.45l6.05-1.58a11.33 11.33 0 0 0 5.4 1.37h.01c6.25 0 11.34-5.08 11.34-11.33 0-3.03-1.18-5.87-3.26-8.01z"/></svg>
-              <span data-i18n="guide.cta">לתיאום שיחה וקבלת המדריך</span>
+              <span>לתיאום שיחה וקבלת המדריך</span>
             </a>
           </div>
         </div>
 
         <div class="guide__matrix" aria-hidden="true">
-          <div class="guide__cell q1"><b data-i18n="guide.q1t">&nbsp;</b><span data-i18n="guide.q1d">&nbsp;</span></div>
-          <div class="guide__cell q2"><b data-i18n="guide.q2t">&nbsp;</b><span data-i18n="guide.q2d">&nbsp;</span></div>
-          <div class="guide__cell q3"><b data-i18n="guide.q3t">&nbsp;</b><span data-i18n="guide.q3d">&nbsp;</span></div>
-          <div class="guide__cell q4"><b data-i18n="guide.q4t">&nbsp;</b><span data-i18n="guide.q4d">&nbsp;</span></div>
+          <div class="guide__cell q1"><b>1. דחוף וחשוב</b><span>משברים, בעיות דוחקות, פרויקטים עם תאריך יעד קרוב. לטפל מיד!</span></div>
+          <div class="guide__cell q2"><b>2. לא דחוף אך חשוב</b><span>תכנון, צמיחה אישית, בריאות, בניית חוסן. לתזמן ביומן!</span></div>
+          <div class="guide__cell q3"><b>3. דחוף אך לא חשוב</b><span>הפרעות, בקשות דחופות של אחרים, מיילים. להאציל או לצמצם.</span></div>
+          <div class="guide__cell q4"><b>4. לא דחוף ולא חשוב</b><span>בזבוזי זמן, בריחה למסכים, פעולות סרק. למחוק מהלו״ז!</span></div>
         </div>
       </div>
+
     </div>
   </section>
 
   <!-- ================= FAQ ================= -->
   <section class="section" id="faq">
     <div class="wrap center reveal">
-      <span class="eyebrow" data-i18n="faq.eyebrow">לפני שמתחילים</span>
-      <h2 data-i18n="faq.title">שאלות שחוזרות אצל רוב האנשים</h2>
+      <span class="eyebrow">לפני שמתחילים</span>
+      <h2>שאלות שחוזרות אצל רוב האנשים</h2>
 
-      <div class="faq" style="text-align:start">
-        <details><summary><span data-i18n="faq.q1">&nbsp;</span></summary><p class="faq__a" data-i18n="faq.a1">&nbsp;</p></details>
-        <details><summary><span data-i18n="faq.q2">&nbsp;</span></summary><p class="faq__a" data-i18n="faq.a2">&nbsp;</p></details>
-        <details><summary><span data-i18n="faq.q3">&nbsp;</span></summary><p class="faq__a" data-i18n="faq.a3">&nbsp;</p></details>
-        <details><summary><span data-i18n="faq.q4">&nbsp;</span></summary><p class="faq__a" data-i18n="faq.a4">&nbsp;</p></details>
-        <details><summary><span data-i18n="faq.q5">&nbsp;</span></summary><p class="faq__a" data-i18n="faq.a5">&nbsp;</p></details>
-        <details><summary><span data-i18n="faq.q6">&nbsp;</span></summary><p class="faq__a" data-i18n="faq.a6">&nbsp;</p></details>
-        <details><summary><span data-i18n="faq.q7">&nbsp;</span></summary><p class="faq__a" data-i18n="faq.a7">&nbsp;</p></details>
+      <!-- Pre-Cert FAQs -->
+      <div class="faq precert-only" style="text-align:start">
+        <details>
+          <summary><span>מה זו גישת האימון הקו-אקטיבי (Co-Active)?</span></summary>
+          <p class="faq__a">גישת אימון בינלאומית מובילה הרואה באדם שלם, בעל תושייה ויכולת טבעית למצוא את תשובותיו. המאמן אינו "יועץ שמחלק הוראות", אלא שותף מחויב שמאתגר, מאיר נקודות עיוורות, ומסייע לבנות מעקפים מעשיים סביב מכשולים ופחדים.</p>
+        </details>
+        <details>
+          <summary><span>מתי הקליניקה נפתחת רשמית לקבלת מתאמנים?</span></summary>
+          <p class="faq__a">הקליניקה תיפתח לקבלת מתאמנים בהמשך, עם סיום תהליך ההכשרה. עד אז, אני מקדיש את הזמן ללימוד מעמיק, כתיבה, ושיתוף תובנות וכלים מעשיים כאן באתר.</p>
+        </details>
+        <details>
+          <summary><span>איך אפשר להעמיק ולהיתרם מהתכנים כבר עכשיו?</span></summary>
+          <p class="faq__a">ניתן לקרוא ולהוריד את המדריכים הדיגיטליים במתנה (מדריך קבלת החלטות ומדריך פריקה יומית), וכן להצטרף לעדכונים בוואטסאפ שבהם אני משתף שאלות למחשבה, תובנות על חוסן אישי, ועדכון ראשוני עם פתיחת יומן הקליניקה.</p>
+        </details>
+        <details>
+          <summary><span>האם התפיסה והכלים מתאימים גם לאתגרים בעסק ובקריירה?</span></summary>
+          <p class="faq__a">בהחלט. כעורך דין לשעבר וכעצמאי, הדילמות העסקיות והאישיות שלובות זו בזו. פירוק רעשים, התמודדות עם שינויים פתאומיים ובניית תוכנית פעולה מעשית הם עקרונות חיוניים לכל בעל עסק או מנהל.</p>
+        </details>
+        <details>
+          <summary><span>באיזו שפה מועברים התכנים?</span></summary>
+          <p class="faq__a">כל התכנים והאימונים העתידיים מתקיימים בעברית בלבד.</p>
+        </details>
       </div>
+
+      <!-- Certified FAQs -->
+      <div class="faq certified-only" style="text-align:start">
+        <details>
+          <summary><span>מה זה בעצם אימון לבהירות?</span></summary>
+          <p class="faq__a">תהליך שיחה ממוקד שבו מפרקים יחד את מה שמעורפל — דילמה, עומס או תחושת תקיעות — עד שנשארת תמונה ברורה והחלטה שאפשר לפעול לפיה.</p>
+        </details>
+        <details>
+          <summary><span>מה קורה בשיחת ההתאמה?</span></summary>
+          <p class="faq__a">שיחה קצרה, ללא עלות. אתה מספר מה מביא אותך, אני שואל כמה שאלות, ויחד בודקים אם התהליך מתאים ואיזו חבילה נכונה לך. אין שום התחייבות.</p>
+        </details>
+        <details>
+          <summary><span>איזו חבילה מתאימה לי?</span></summary>
+          <p class="faq__a">להתנסות ראשונה — חודש אחד. לדילמה או מהלך שצריך להכריע ולהוציא לפועל — שלושה חודשים, וזו הבחירה של רוב האנשים. לשינוי גדול עם ליווי לאורך כל הדרך — שישה חודשים.</p>
+        </details>
+        <details>
+          <summary><span>מה כולל המענה בוואטסאפ?</span></summary>
+          <p class="faq__a">בין המפגשים אפשר לכתוב בהודעות טקסט בוואטסאפ בימים א׳–ה׳ בין 15:00 ל-20:00, לשאלה קצרה, התלבטות רגעית או עדכון. זה לא מחליף מפגש, אבל שומר על הרצף.</p>
+        </details>
+        <details>
+          <summary><span>איך משלמים?</span></summary>
+          <p class="faq__a">לא באתר. אחרי שיחת ההתאמה, אם החלטנו להתחיל, סוגרים יחד את אופן התשלום. חבילות 3 ו-6 חודשים משולמות בתשלומים חודשיים שווים.</p>
+        </details>
+        <details>
+          <summary><span>האם זה מתאים גם לעסק שלי?</span></summary>
+          <p class="faq__a">כן. חלק גדול מהמתאמנים הם עצמאים ובעלי עסקים, והדילמות שלהם ממילא מערבבות חיים ועסק.</p>
+        </details>
+        <details>
+          <summary><span>באיזו שפה מתקיימים המפגשים?</span></summary>
+          <p class="faq__a">המפגשים מתקיימים בעברית בלבד. האתר זמין בשש שפות כדי שכל אחד יוכל להבין מה התהליך כולל, אך האימון עצמו מתנהל בעברית.</p>
+        </details>
+      </div>
+
     </div>
   </section>
 
-  <!-- ================= CTA ================= -->
+  <!-- ================= CONTACT / CTA ================= -->
   <section class="section section--deep" id="contact">
     <div class="wrap cta-box reveal">
-      <span class="eyebrow" data-i18n="nav.contact">יצירת קשר</span>
-      <h2 data-i18n="cta.title">הצעד הראשון הוא שיחה אחת</h2>
-      <p class="lead" style="margin-block-start:1rem" data-i18n="cta.p">&nbsp;</p>
-      <a class="btn btn--light btn--lg" href="#" data-wa="general">
-        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35zM12.05 21.5h-.01a9.42 9.42 0 0 1-4.8-1.32l-.34-.2-3.57.94.95-3.48-.22-.36a9.4 9.4 0 0 1-1.44-5.02c0-5.2 4.23-9.42 9.44-9.42a9.37 9.37 0 0 1 6.67 2.77 9.34 9.34 0 0 1 2.76 6.66c0 5.2-4.24 9.43-9.44 9.43zM20.14 3.9A11.32 11.32 0 0 0 12.05.55C5.79.55.7 5.63.7 11.88c0 1.99.52 3.94 1.51 5.65L.6 23.45l6.05-1.58a11.33 11.33 0 0 0 5.4 1.37h.01c6.25 0 11.34-5.08 11.34-11.33 0-3.03-1.18-5.87-3.26-8.01z"/></svg>
-        <span data-i18n="cta.btn">שלחו לי הודעה בוואטסאפ</span>
-      </a>
-      <p class="cta-sub" data-i18n="cta.sub">&nbsp;</p>
+      <span class="eyebrow">יצירת קשר</span>
+
+      <!-- Pre-Cert Contact -->
+      <div class="precert-only">
+        <h2>מוזמנים להיות בקשר</h2>
+        <p class="lead" style="margin-block-start:1rem">
+          לשאלות, מחשבות, תגובות על המדריכים או הצטרפות לקריאת התכנים השוטפים וקבלת עדכון עם פתיחת יומן הקליניקה — מוזמנים לכתוב לי ישירות.
+        </p>
+        <a class="btn btn--light btn--lg" href="https://wa.me/972544601984?text=%D7%94%D7%99%D7%99%20%D7%90%D7%A1%D7%A3%2C%20%D7%A7%D7%A8%D7%90%D7%AA%D7%99%20%D7%91%D7%90%D7%AA%D7%A8%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%99%D7%95%D7%AA%20%D7%91%D7%A7%D7%A9%D7%A8" target="_blank" rel="noopener">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35zM12.05 21.5h-.01a9.42 9.42 0 0 1-4.8-1.32l-.34-.2-3.57.94.95-3.48-.22-.36a9.4 9.4 0 0 1-1.44-5.02c0-5.2 4.23-9.42 9.44-9.42a9.37 9.37 0 0 1 6.67 2.77 9.34 9.34 0 0 1 2.76 6.66c0 5.2-4.24 9.43-9.44 9.43zM20.14 3.9A11.32 11.32 0 0 0 12.05.55C5.79.55.7 5.63.7 11.88c0 1.99.52 3.94 1.51 5.65L.6 23.45l6.05-1.58a11.33 11.33 0 0 0 5.4 1.37h.01c6.25 0 11.34-5.08 11.34-11.33 0-3.03-1.18-5.87-3.26-8.01z"/></svg>
+          <span>שליחת הודעה ישירה בוואטסאפ</span>
+        </a>
+      </div>
+
+      <!-- Certified Contact -->
+      <div class="certified-only">
+        <h2>הצעד הראשון הוא שיחה אחת</h2>
+        <p class="lead" style="margin-block-start:1rem">
+          20 דקות בטלפון, בלי לחץ ובלי מכירות. אתה מביא את הדילמה, אני מקשיב ושואל — ובסוף השיחה תדע בדיוק אם התהליך נכון לך.
+        </p>
+        <a class="btn btn--light btn--lg" href="https://wa.me/972544601984?text=%D7%94%D7%99%D7%99%20%D7%90%D7%A1%D7%A3%2C%20%D7%90%D7%A0%D7%99%20%D7%A8%D7%95%D7%A6%D7%94%20%D7%9C%D7%AA%D7%90%D7%9D%20%D7%A9%D7%99%D7%97%D7%AA%20%D7%94%D7%AA%D7%90%D7%9E%D7%94%20%D7%A8%D7%90%D7%8 loan%D7%94%20%D7%9C%D7%9C%D7%90%20%D7%A2%D7%95%D7%9C%D7%AA" target="_blank" rel="noopener">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35zM12.05 21.5h-.01a9.42 9.42 0 0 1-4.8-1.32l-.34-.2-3.57.94.95-3.48-.22-.36a9.4 9.4 0 0 1-1.44-5.02c0-5.2 4.23-9.42 9.44-9.42a9.37 9.37 0 0 1 6.67 2.77 9.34 9.34 0 0 1 2.76 6.66c0 5.2-4.24 9.43-9.44 9.43zM20.14 3.9A11.32 11.32 0 0 0 12.05.55C5.79.55.7 5.63.7 11.88c0 1.99.52 3.94 1.51 5.65L.6 23.45l6.05-1.58a11.33 11.33 0 0 0 5.4 1.37h.01c6.25 0 11.34-5.08 11.34-11.33 0-3.03-1.18-5.87-3.26-8.01z"/></svg>
+          <span>שלחו לי הודעה בוואטסאפ</span>
+        </a>
+      </div>
+
+      <p class="cta-sub">מענה אישי בימים א׳–ה׳ · זמינות בהודעות וואטסאפ</p>
     </div>
   </section>
 
 </main>
 
+<!-- ================= FOOTER ================= -->
 <footer class="site-footer">
   <div class="wrap">
     <div class="footer-grid">
       <div class="footer-brand">
         <h3>אסף מורן</h3>
-        <!-- The tagline lives here rather than in the header: same keyword value,
-             no long line squeezed next to the logo on mobile. -->
-        <p class="footer-brand__tagline" data-i18n="brand.role">אימון לבהירות שממקסמת תוצאות</p>
-        <p data-i18n="foot.tag">אימון אישי לבהירות בחיים ובעסקים.</p>
-        <p style="margin-block-start:1rem;font-size:.85rem" data-i18n="foot.disc">&nbsp;</p>
+        <p class="footer-brand__tagline">אימון לבהירות שממקסמת תוצאות</p>
+        
+        <!-- Footer Description Pre-Cert -->
+        <p class="precert-only">תובנות וכלים מעשיים על בחירה, התמודדות עם שינוי וחוסן אישי. לקראת פתיחת הקליניקה לאימון אישי.</p>
+        
+        <!-- Footer Description Certified -->
+        <p class="certified-only">אימון אישי לבהירות בחיים ובעסקים.</p>
+        
+        <p style="margin-block-start:1rem;font-size:.85rem;color:rgba(255,255,255,0.6);">
+          האימון אינו מהווה טיפול פסיכולוגי, פסיכיאטרי או ייעוץ רפואי, ואינו תחליף לייעוץ מקצועי כזה.
+        </p>
       </div>
 
       <nav aria-labelledby="foot-nav-title">
-        <h3 id="foot-nav-title" data-i18n="foot.nav">ניווט</h3>
+        <h3 id="foot-nav-title">ניווט</h3>
         <div class="footer-links">
-          <a href="#about" data-i18n="nav.about">עליי</a>
-          <a href="#packages" data-i18n="nav.packages">חבילות</a>
-          <a href="#faq" data-i18n="nav.faq">שאלות נפוצות</a>
+          <a href="#about">עליי</a>
+          <a href="#guide" class="precert-only">מדריכים</a>
+          <a href="#packages" class="certified-only">חבילות</a>
+          <a href="#faq">שאלות נפוצות</a>
         </div>
       </nav>
 
       <div>
-        <h3 data-i18n="foot.contact">יצירת קשר</h3>
+        <h3>יצירת קשר</h3>
         <div class="footer-links">
-          <a href="#" data-wa="general" data-i18n="foot.wa">וואטסאפ</a>
-          <a href="#" data-mailto data-i18n="foot.mail">אימייל</a>
-          <a href="privacy.html" data-i18n="foot.privacy">מדיניות פרטיות</a>
-          <a href="accessibility.html" data-i18n="foot.a11y">הצהרת נגישות</a>
+          <a href="https://wa.me/972544601984" target="_blank" rel="noopener">וואטסאפ: 054-4601984</a>
+          <a href="mailto:asafmoran84@gmail.com">asafmoran84@gmail.com</a>
+          <a href="privacy.html">מדיניות פרטיות</a>
+          <a href="accessibility.html">הצהרת נגישות</a>
         </div>
       </div>
     </div>
 
     <div class="footer-bottom">
-      <span>&copy; <span data-year>2026</span> Asaf Moran &middot; <span data-i18n="foot.rights">כל הזכויות שמורות.</span></span>
+      <span>&copy; <span id="cur-year">2026</span> Asaf Moran &middot; כל הזכויות שמורות.</span>
       <span>asafmoran.co.il</span>
     </div>
   </div>
 </footer>
 
-<script src="assets/js/config.js"></script>
-<script src="assets/js/lang/he.js"></script>
-<script src="assets/js/lang/en.js"></script>
-<script src="assets/js/lang/ar.js"></script>
-<script src="assets/js/lang/fr.js"></script>
-<script src="assets/js/lang/es.js"></script>
-<script src="assets/js/lang/ru.js"></script>
-<script src="assets/js/widgets.js"></script>
-<script src="assets/js/a11y.js"></script>
+<!-- Interactive Scripts -->
+<script>
+  (function() {
+    // Current year in footer
+    var yrEl = document.getElementById('cur-year');
+    if (yrEl) yrEl.textContent = new Date().getFullYear();
+
+    // Mobile nav toggle
+    var toggleBtn = document.getElementById('nav-toggle-btn');
+    var nav = document.getElementById('primary-nav');
+    if (toggleBtn && nav) {
+      toggleBtn.addEventListener('click', function() {
+        var isOpen = nav.getAttribute('data-open') === 'true';
+        nav.setAttribute('data-open', !isOpen ? 'true' : 'false');
+        toggleBtn.setAttribute('aria-expanded', !isOpen ? 'true' : 'false');
+      });
+
+      // Close mobile nav on nav link click
+      var navLinks = nav.querySelectorAll('.nav__link');
+      for (var i = 0; i < navLinks.length; i++) {
+        navLinks[i].addEventListener('click', function() {
+          nav.setAttribute('data-open', 'false');
+          toggleBtn.setAttribute('aria-expanded', 'false');
+        });
+      }
+    }
+
+    // Scroll reveal observer
+    if ('IntersectionObserver' in window) {
+      var revealEls = document.querySelectorAll('.reveal');
+      var observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+
+      revealEls.forEach(function(el) {
+        observer.observe(el);
+      });
+    } else {
+      // Fallback for older browsers
+      var els = document.querySelectorAll('.reveal');
+      for (var j = 0; j < els.length; j++) {
+        els[j].classList.add('visible');
+      }
+    }
+  })();
+</script>
+<script src="assets/js/accessibility.js"></script>
 <script src="assets/js/i18n.js"></script>
-<script src="assets/js/main.js"></script>
 </body>
 </html>

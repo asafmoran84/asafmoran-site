@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>השוואת גופנים: Heebo (התחליף לפלוני) מול Assistant ו-Rubik | אסף מורן</title>
+
+  <!-- Google Fonts: Heebo, Assistant, Rubik -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700;800&family=Heebo:wght@300;400;500;600;700;800;900&family=Rubik:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --night: #14313B;
+      --night-deep: #0B1B21;
+      --night-light: #20505E;
+      --gold: #B88E3E;
+      --gold-light: #E09A5F;
+      --gold-wash: #FAF4E6;
+      --bg: #FBF9F6;
+      --surface: #FFFFFF;
+      --border: #E8E2D8;
+      --text: #1E293B;
+      --text-muted: #585F6D;
+      --heebo-color: #0D6EFD;
+      --assistant-color: #6F42C1;
+      --rubik-color: #198754;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Assistant', sans-serif;
+      line-height: 1.6;
+      padding: 2.5rem 1.25rem 5rem;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    /* Top banner */
+    .top-bar {
+      background: var(--night);
+      color: #fff;
+      padding: 1.5rem 2rem;
+      border-radius: 18px;
+      margin-bottom: 2.5rem;
+      box-shadow: 0 8px 30px rgba(20, 49, 59, 0.15);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .top-bar h1 {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: #FFFFFF;
+    }
+
+    .top-bar p {
+      color: #CBD8DC;
+      font-size: 0.95rem;
+      margin-top: 0.3rem;
+    }
+
+    .tag-canva {
+      background: linear-gradient(135deg, #00C4CC, #7D2AE8);
+      color: white;
+      padding: 0.4rem 1rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* Interactive controls */
+    .control-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.5rem 2rem;
+      margin-bottom: 2.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      box-shadow: 0 4px 15px rgba(20, 49, 59, 0.04);
+    }
+
+    .control-group {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .control-label {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--night);
+    }
+
+    .weight-btn-group {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .weight-btn {
+      background: #F1ECE3;
+      border: 1px solid var(--border);
+      color: var(--night);
+      padding: 0.4rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .weight-btn.active, .weight-btn:hover {
+      background: var(--night);
+      color: #FFFFFF;
+      border-color: var(--night);
+    }
+
+    .size-slider {
+      width: 140px;
+      cursor: pointer;
+    }
+
+    /* Comparison Table / Grid */
+    .grid-specimen {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      margin-bottom: 3rem;
+    }
+
+    .card-specimen {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      padding: 2.2rem;
+      box-shadow: 0 4px 20px rgba(20, 49, 59, 0.04);
+      transition: border-color 0.2s;
+    }
+
+    .card-specimen.highlight {
+      border-color: var(--gold);
+      position: relative;
+    }
+
+    .card-specimen.highlight::before {
+      content: "★ הבחירה המומלצת · התאום המושלם ל-Ploni של קנבה";
+      position: absolute;
+      top: -14px;
+      right: 24px;
+      background: var(--gold);
+      color: white;
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 0.2rem 0.9rem;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+    }
+
+    .specimen-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 1rem;
+      margin-bottom: 1.5rem;
+      border-bottom: 1px solid #F0EAE1;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .font-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .font-badge {
+      padding: 0.25rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .badge-heebo { background: #E7F1FF; color: var(--heebo-color); }
+    .badge-assistant { background: #F3E8FF; color: var(--assistant-color); }
+    .badge-rubik { background: #E8F5E9; color: var(--rubik-color); }
+
+    .font-real-name {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--night);
+    }
+
+    .font-source {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Target text areas */
+    .sample-brand-title {
+      font-size: 2rem;
+      line-height: 1.25;
+      color: var(--night);
+      margin-bottom: 0.6rem;
+    }
+
+    .sample-guide-name {
+      font-size: 1.4rem;
+      line-height: 1.35;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+
+    .sample-alphabet {
+      font-size: 1.15rem;
+      letter-spacing: 0.08em;
+      color: var(--night-light);
+      background: #FBF9F6;
+      border: 1px solid #EFEAE2;
+      padding: 0.75rem 1.25rem;
+      border-radius: 10px;
+      margin-bottom: 1.25rem;
+      direction: rtl;
+    }
+
+    .sample-paragraph {
+      font-size: 1.05rem;
+      line-height: 1.7;
+      color: var(--text);
+      margin-bottom: 1.25rem;
+    }
+
+    .sample-ui-row {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 1rem;
+    }
+
+    .btn-sample {
+      padding: 0.65rem 1.5rem;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-primary-sample { background: var(--night); color: white; }
+    .btn-gold-sample { background: var(--gold); color: white; }
+    .btn-ghost-sample { background: transparent; border: 1.5px solid var(--night); color: var(--night); }
+
+    /* Anatomy Breakdown */
+    .anatomy-section {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 2.2rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .anatomy-title {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--night);
+      margin-bottom: 1rem;
+    }
+
+    .anatomy-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .anatomy-card {
+      background: #FAF8F5;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+    }
+
+    .anatomy-card h4 {
+      font-size: 1.1rem;
+      color: var(--night);
+      margin-bottom: 0.4rem;
+    }
+
+    .anatomy-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* Font Family classes */
+    .ff-heebo { font-family: 'Heebo', sans-serif; }
+    .ff-assistant { font-family: 'Assistant', sans-serif; }
+    .ff-rubik { font-family: 'Rubik', sans-serif; }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- Top bar -->
+  <div class="top-bar">
+    <div>
+      <h1>השוואת גופנים: למצוא את התחליף המושלם ל-Ploni של קנבה</h1>
+      <p>השוואה ראש בראש של Heebo, Assistant ו-Rubik עם כותרות האתר ושם המדריך החדש שנבחר</p>
+    </div>
+    <div class="tag-canva">
+      <span>Canva & אאא</span>
+      <span>←</span>
+      <span>Google Fonts לאתר</span>
+    </div>
+  </div>
+
+  <!-- Interactive Controls -->
+  <div class="control-panel">
+    <div class="control-group">
+      <span class="control-label">משקל (Weight):</span>
+      <div class="weight-btn-group">
+        <button class="weight-btn" onclick="setWeight(400)">רגיל (400)</button>
+        <button class="weight-btn" onclick="setWeight(500)">בינוני (500)</button>
+        <button class="weight-btn active" onclick="setWeight(700)">מודגש (700)</button>
+        <button class="weight-btn" onclick="setWeight(800)">שחור (800)</button>
+      </div>
+    </div>
+
+    <div class="control-group">
+      <span class="control-label">גודל כותרת:</span>
+      <input type="range" class="size-slider" min="24" max="48" value="32" oninput="setSize(this.value)">
+      <span id="sizeVal" style="font-size:0.9rem; font-weight:700; color:var(--night);">32px</span>
+    </div>
+  </div>
+
+  <!-- Cards -->
+  <div class="grid-specimen">
+
+    <!-- 1. Heebo (The winner) -->
+    <div class="card-specimen highlight ff-heebo">
+      <div class="specimen-header">
+        <div class="font-title-wrap">
+          <span class="font-badge badge-heebo">הכי קרוב לפלוני</span>
+          <span class="font-real-name">1. Heebo (היבו)</span>
+        </div>
+        <span class="font-source">Google Fonts · עוצב ע״י עודד עזר · 9 משקלים פתוחים</span>
+      </div>
+
+      <div class="sample-brand-title dynamic-title">אסף מורן | אימון אישי לבהירות בחיים ובעסקים</div>
+      <div class="sample-guide-name">לנווט בביטחון: המדריך המעשי להחלטות בהירות</div>
+      
+      <div class="sample-alphabet">
+        א ב ג ד ה ו ז ח ט י כ ל מ נ ס ע פ צ ק ר ש ת ץ ף ן ם ך · 0123456789
+      </div>
+
+      <p class="sample-paragraph">
+        אימון לבהירות שממקסמת תוצאות. תהליך ממוקד שהופך ערפל להחלטה ולצעדים מעשיים. פעולה אמיתית אינה פעולה עיוורת או היפראקטיבית מתוך לחץ; היא נובעת רק אחרי שמתפזר הערפל, כל האפשרויות נשקלות, ונבחר צעד ברור ובטוח קדימה.
+      </p>
+
+      <div class="sample-ui-row">
+        <button class="btn-sample btn-primary-sample">שיחת התאמה ללא עלות</button>
+        <button class="btn-sample btn-gold-sample">למדריך החינמי</button>
+        <button class="btn-sample btn-ghost-sample">איך זה עובד?</button>
+      </div>
+    </div>
+
+    <!-- 2. Assistant (Current) -->
+    <div class="card-specimen ff-assistant">
+      <div class="specimen-header">
+        <div class="font-title-wrap">
+          <span class="font-badge badge-assistant">הפונט הנוכחי באתר</span>
+          <span class="font-real-name">2. Assistant (אסיסטנט)</span>
+        </div>
+        <span class="font-source">Google Fonts · עוצב ע״י ינק יונטף · 6 משקלים</span>
+      </div>
+
+      <div class="sample-brand-title dynamic-title">אסף מורן | אימון אישי לבהירות בחיים ובעסקים</div>
+      <div class="sample-guide-name">לנווט בביטחון: המדריך המעשי להחלטות בהירות</div>
+      
+      <div class="sample-alphabet">
+        א ב ג ד ה ו ז ח ט י כ ל מ נ ס ע פ צ ק ר ש ת ץ ף ן ם ך · 0123456789
+      </div>
+
+      <p class="sample-paragraph">
+        אימון לבהירות שממקסמת תוצאות. תהליך ממוקד שהופך ערפל להחלטה ולצעדים מעשיים. פעולה אמיתית אינה פעולה עיוורת או היפראקטיבית מתוך לחץ; היא נובעת רק אחרי שמתפזר הערפל, כל האפשרויות נשקלות, ונבחר צעד ברור ובטוח קדימה.
+      </p>
+
+      <div class="sample-ui-row">
+        <button class="btn-sample btn-primary-sample">שיחת התאמה ללא עלות</button>
+        <button class="btn-sample btn-gold-sample">למדריך החינמי</button>
+        <button class="btn-sample btn-ghost-sample">איך זה עובד?</button>
+      </div>
+    </div>
+
+    <!-- 3. Rubik -->
+    <div class="card-specimen ff-rubik">
+      <div class="specimen-header">
+        <div class="font-title-wrap">
+          <span class="font-badge badge-rubik">גאומטרי מעוגל</span>
+          <span class="font-real-name">3. Rubik (רוביק)</span>
+        </div>
+        <span class="font-source">Google Fonts · עוצב ע״י מאיר סדן · 5 משקלים</span>
+      </div>
+
+      <div class="sample-brand-title dynamic-title">אסף מורן | אימון אישי לבהירות בחיים ובעסקים</div>
+      <div class="sample-guide-name">לנווט בביטחון: המדריך המעשי להחלטות בהירות</div>
+      
+      <div class="sample-alphabet">
+        א ב ג ד ה ו ז ח ט י כ ל מ נ ס ע פ צ ק ר ש ת ץ ף ן ם ך · 0123456789
+      </div>
+
+      <p class="sample-paragraph">
+        אימון לבהירות שממקסמת תוצאות. תהליך ממוקד שהופך ערפל להחלטה ולצעדים מעשיים. פעולה אמיתית אינה פעולה עיוורת או היפראקטיבית מתוך לחץ; היא נובעת רק אחרי שמתפזר הערפל, כל האפשרויות נשקלות, ונבחר צעד ברור ובטוח קדימה.
+      </p>
+
+      <div class="sample-ui-row">
+        <button class="btn-sample btn-primary-sample">שיחת התאמה ללא עלות</button>
+        <button class="btn-sample btn-gold-sample">למדריך החינמי</button>
+        <button class="btn-sample btn-ghost-sample">איך זה עובד?</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Anatomy Analysis: Why Heebo is the twin of Ploni -->
+  <div class="anatomy-section">
+    <h3 class="anatomy-title">למה Heebo הוא התאום הכמעט-זהה של Ploni מקנבה?</h3>
+    <div class="anatomy-grid">
+      <div class="anatomy-card">
+        <h4>1. חיתוכים ישרים ושטוחים (Straight Terminals)</h4>
+        <p>גם בפלוני וגם בהיבו, קצות האותיות (כמו באותיות ר, ל, ב, מ) נחתכים בזווית ישרה לחלוטין (אופקית או אנכית), ללא עיקולים מיותרים. זה מה שיוצר את המראה המודרני והיוקרתי.</p>
+      </div>
+
+      <div class="anatomy-card">
+        <h4>2. שלד אותיות פתוח ונושם (Open Apertures)</h4>
+        <p>באותיות כמו ש, מ, ע, פ – החללים הפנימיים רחבים ומרווחים, בדיוק כמו בפלוני. זה מבטיח שהטקסט לא ייסתם או יימרח גם במסכים קטנים ובטקסט רץ של המדריך.</p>
+      </div>
+
+      <div class="anatomy-card">
+        <h4>3. התאמה עיצובית 1:1 לקנבה</h4>
+        <p>אם תעצב פוסטים, סטוריז או עטיפות בקנבה באמצעות Ploni, והאתר שלך ישתמש ב-Heebo – המבקר לא ירגיש בשום הבדל. השפה הטיפוגרפית תהיה אחידה, יציבה והרמונית לחלוטין.</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  function setWeight(weight) {
+    document.querySelectorAll('.dynamic-title').forEach(el => el.style.fontWeight = weight);
+    document.querySelectorAll('.weight-btn').forEach(btn => btn.classList.remove('active'));
+    event.target.classList.add('active');
+  }
+
+  function setSize(size) {
+    document.querySelectorAll('.dynamic-title').forEach(el => el.style.fontSize = size + 'px');
+    document.getElementById('sizeVal').innerText = size + 'px';
+  }
+</script>
+
+</body>
+</html>

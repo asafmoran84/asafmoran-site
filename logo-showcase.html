@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>סמלי מצפן מחודשים: ברורים ממבט חטוף | אסף מורן</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --night: #14313B;
+      --night-deep: #0B1D23;
+      --gold: #B88E3E;
+      --gold-bright: #E09A5F;
+      --gold-glow: #F5A623;
+      --bg: #F7F5F0;
+      --surface: #FFFFFF;
+      --border: #E2DBD0;
+      --text: #19232D;
+      --text-muted: #5A6472;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Heebo', sans-serif;
+      line-height: 1.6;
+      padding: 3rem 1.25rem 6rem;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 3.5rem;
+    }
+
+    .pill {
+      display: inline-block;
+      background: #FAF0E4;
+      color: #92531E;
+      font-size: 0.85rem;
+      font-weight: 800;
+      padding: 0.35rem 1.1rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      font-size: 2.3rem;
+      color: var(--night);
+      font-weight: 900;
+      margin-bottom: 0.5rem;
+    }
+
+    .header-desc {
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    /* Comparison Row of New Options */
+    .hero-compare {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-bottom: 3.5rem;
+    }
+
+    @media (max-width: 768px) {
+      .hero-compare { grid-template-columns: 1fr; }
+    }
+
+    .option-box {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 6px 25px rgba(20, 49, 59, 0.05);
+      transition: all 0.2s ease;
+    }
+
+    .option-box:hover {
+      border-color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    .option-header {
+      padding: 1.25rem 1.5rem;
+      background: #FAF8F5;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .option-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--night);
+    }
+
+    .tag-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+      background: #EAE3D5;
+      color: var(--night);
+    }
+
+    .option-visual-dark {
+      background: var(--night);
+      padding: 3rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1.25rem;
+    }
+
+    .option-visual-light {
+      background: #FAF8F5;
+      padding: 3rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border-top: 1px solid var(--border);
+      gap: 1.25rem;
+    }
+
+    .option-body {
+      padding: 1.75rem;
+    }
+
+    .option-desc {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 1.25rem;
+    }
+
+    .key-features {
+      list-style-type: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+      color: var(--night);
+      font-weight: 600;
+    }
+
+    .key-features li::before {
+      content: "✓ ";
+      color: var(--gold-bright);
+      font-weight: 800;
+    }
+
+    /* States & Mockup Sections */
+    .states-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .section-title {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--night);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-sub {
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+      font-size: 0.95rem;
+    }
+
+    /* IG Profiles Row */
+    .ig-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+
+    .ig-card {
+      background: #FAF8F5;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 1rem;
+    }
+
+    .ig-avatar-ring {
+      width: 104px;
+      height: 104px;
+      border-radius: 50%;
+      background: linear-gradient(45deg, #F09433, #E6683C, #DC2743, #CC2366, #BC1888);
+      padding: 3.5px;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 6px 20px rgba(220, 39, 67, 0.2);
+    }
+
+    .ig-avatar-inner {
+      width: 100%;
+      height: 100%;
+      background: var(--night);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      border: 2.5px solid #FFFFFF;
+    }
+
+    .ig-name {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--night);
+    }
+
+    .ig-bio {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    /* Favicon sizes test */
+    .fav-test-row {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 2rem;
+      padding: 2rem 1rem;
+      background: #FAF8F5;
+      border-radius: 14px;
+    }
+
+    .fav-unit {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .fav-box {
+      background: var(--night);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 12px rgba(20, 49, 59, 0.15);
+    }
+
+    .fav-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <header>
+    <span class="pill">סמלי מצפן מחודשים</span>
+    <h1>מצפן פעולה ובהירות: ברור ממבט ראשון</h1>
+    <p class="header-desc">
+      במקום רדאר או קווים דקיקים — הנה שני כיוונים חדים, מובהקים ובעלי קונטרסט גבוה, שאי אפשר לטעות בהם:
+      במבט של חלקיק שנייה מבינים מיד שזה <strong>מצפן</strong> המכוון קדימה ולמעלה.
+    </p>
+  </header>
+
+  <!-- Hero Comparison of the 2 Clear Designs -->
+  <div class="hero-compare">
+
+    <!-- אופציה 1: המצפן הנועז עם 4 נקודות ציון ומחוג מלוטש -->
+    <div class="option-box">
+      <div class="option-header">
+        <span class="option-title">אופציה 1: המצפן הקלאסי המודרני</span>
+        <span class="tag-badge">הכי ברור ומובהק</span>
+      </div>
+
+      <!-- על כהה -->
+      <div class="option-visual-dark">
+        <!-- SVG Compass 1 (Dark) -->
+        <svg viewBox="0 0 100 100" width="120" height="120">
+          <!-- Outer Dial / Bezel -->
+          <circle cx="50" cy="50" r="44" stroke="#FFFFFF" stroke-width="2.5" fill="none" opacity="0.35" />
+          <circle cx="50" cy="50" r="37" stroke="#E09A5F" stroke-width="1.5" fill="none" opacity="0.4" />
+          
+          <!-- 4 Cardinal Direction Notches (N, S, E, W) -->
+          <!-- North -->
+          <polygon points="50,8 46,18 54,18" fill="#E09A5F" />
+          <!-- South -->
+          <polygon points="50,92 46,82 54,82" fill="#FFFFFF" opacity="0.6" />
+          <!-- East -->
+          <polygon points="92,50 82,46 82,54" fill="#FFFFFF" opacity="0.6" />
+          <!-- West -->
+          <polygon points="8,50 18,46 18,54" fill="#FFFFFF" opacity="0.6" />
+
+          <!-- Bold Dynamic Needle pointing 45 deg (Up-Right) -->
+          <!-- Forward Needle (Glowing Amber-Gold) -->
+          <polygon points="76,24 47,43 50,50" fill="#E09A5F" />
+          <polygon points="76,24 50,50 57,47" fill="#F5A623" />
+          
+          <!-- Tail Needle (Crisp White / Silver) -->
+          <polygon points="24,76 43,53 50,50" fill="#FFFFFF" />
+          <polygon points="24,76 50,50 53,47" fill="#E2E8F0" />
+          
+          <!-- Center Pivot Pivot -->
+          <circle cx="50" cy="50" r="4.5" fill="#FFFFFF" />
+          <circle cx="50" cy="50" r="2.5" fill="#14313B" />
+        </svg>
+
+        <span style="color:#FFFFFF; font-size:0.85rem; font-weight:700; opacity:0.85;">מראה על רקע כהה (הדר / אינסטגרם)</span>
+      </div>
+
+      <!-- על בהיר -->
+      <div class="option-visual-light">
+        <svg viewBox="0 0 100 100" width="100" height="100">
+          <circle cx="50" cy="50" r="44" stroke="#14313B" stroke-width="2.5" fill="none" opacity="0.8" />
+          <circle cx="50" cy="50" r="37" stroke="#B88E3E" stroke-width="1.5" fill="none" opacity="0.5" />
+          
+          <polygon points="50,8 46,18 54,18" fill="#B88E3E" />
+          <polygon points="50,92 46,82 54,82" fill="#14313B" opacity="0.5" />
+          <polygon points="92,50 82,46 82,54" fill="#14313B" opacity="0.5" />
+          <polygon points="8,50 18,46 18,54" fill="#14313B" opacity="0.5" />
+
+          <!-- Needle -->
+          <polygon points="76,24 47,43 50,50" fill="#B88E3E" />
+          <polygon points="76,24 50,50 57,47" fill="#966C22" />
+          <polygon points="24,76 43,53 50,50" fill="#14313B" />
+          <polygon points="24,76 50,50 53,47" fill="#20505E" />
+          
+          <circle cx="50" cy="50" r="4.5" fill="#14313B" />
+          <circle cx="50" cy="50" r="2.5" fill="#FFFFFF" />
+        </svg>
+
+        <div style="font-weight:800; font-size:1.4rem; color:var(--night); display:flex; align-items:center; gap:0.5rem;">
+          <span>אסף מורן</span>
+          <span style="font-weight:400; font-size:1rem; color:var(--gold);">| אימון אישי לבהירות</span>
+        </div>
+      </div>
+
+      <div class="option-body">
+        <p class="option-desc">
+          <strong>למה זה ברור מיד?</strong> יש לו את כל הסימנים המזהים של מצפן: מסגרת היקפית, 4 חצי כיוון קרדינליים (צפון-דרום-מזרח-מערב), ומחוג חצוי דו-גווני עם נפח. שום עומס טכני, שום ספק.
+        </p>
+        <ul class="key-features">
+          <li>זיהוי מיידי תוך 0.1 שניות</li>
+          <li>מחוג אלכסוני (45°) מסמל תנועה, פעולה והתקדמות</li>
+          <li>עובד מושלם הן ברשתות והן על נייר בהיר</li>
+        </ul>
+      </div>
+    </div>
+
+
+    <!-- אופציה 2: מצפן וקטורי מינימליסטי וחד -->
+    <div class="option-box">
+      <div class="option-header">
+        <span class="option-title">אופציה 2: מצפן וקטורי מינימליסטי</span>
+        <span class="tag-badge">נקי, מודרני והייטקי</span>
+      </div>
+
+      <!-- על כהה -->
+      <div class="option-visual-dark">
+        <!-- SVG Compass 2 (Dark) -->
+        <svg viewBox="0 0 100 100" width="120" height="120">
+          <!-- Clean Bezel with V-notches -->
+          <circle cx="50" cy="50" r="44" stroke="#E09A5F" stroke-width="2.5" fill="none" />
+          <circle cx="50" cy="50" r="38" stroke="#FFFFFF" stroke-width="1.5" fill="none" opacity="0.3" />
+          
+          <!-- Cardinal Notch Marks -->
+          <line x1="50" y1="12" x2="50" y2="18" stroke="#E09A5F" stroke-width="3" stroke-linecap="round" />
+          <line x1="50" y1="82" x2="50" y2="88" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" opacity="0.5" />
+          <line x1="82" y1="50" x2="88" y2="50" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" opacity="0.5" />
+          <line x1="12" y1="50" x2="18" y2="50" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" opacity="0.5" />
+
+          <!-- Dynamic Razor Arrow Needle -->
+          <polygon points="74,26 48,46 54,52" fill="#E09A5F" />
+          <polygon points="26,74 46,48 52,54" fill="#FFFFFF" />
+          
+          <!-- Center Dot -->
+          <circle cx="50" cy="50" r="4.5" fill="#E09A5F" />
+        </svg>
+
+        <span style="color:#FFFFFF; font-size:0.85rem; font-weight:700; opacity:0.85;">מראה על רקע כהה (הדר / אינסטגרם)</span>
+      </div>
+
+      <!-- על בהיר -->
+      <div class="option-visual-light">
+        <svg viewBox="0 0 100 100" width="100" height="100">
+          <circle cx="50" cy="50" r="44" stroke="#14313B" stroke-width="2.5" fill="none" />
+          <circle cx="50" cy="50" r="38" stroke="#B88E3E" stroke-width="1.5" fill="none" opacity="0.5" />
+          
+          <line x1="50" y1="12" x2="50" y2="18" stroke="#B88E3E" stroke-width="3" stroke-linecap="round" />
+          <line x1="50" y1="82" x2="50" y2="88" stroke="#14313B" stroke-width="2.5" stroke-linecap="round" opacity="0.4" />
+          <line x1="82" y1="50" x2="88" y2="50" stroke="#14313B" stroke-width="2.5" stroke-linecap="round" opacity="0.4" />
+          <line x1="12" y1="50" x2="18" y2="50" stroke="#14313B" stroke-width="2.5" stroke-linecap="round" opacity="0.4" />
+
+          <polygon points="74,26 48,46 54,52" fill="#B88E3E" />
+          <polygon points="26,74 46,48 52,54" fill="#14313B" />
+          
+          <circle cx="50" cy="50" r="4.5" fill="#B88E3E" />
+        </svg>
+
+        <div style="font-weight:800; font-size:1.4rem; color:var(--night); display:flex; align-items:center; gap:0.5rem;">
+          <span>אסף מורן</span>
+          <span style="font-weight:400; font-size:1rem; color:var(--gold);">| אימון אישי לבהירות</span>
+        </div>
+      </div>
+
+      <div class="option-body">
+        <p class="option-desc">
+          <strong>למה זה ברור מיד?</strong> קווים גיאומטריים מינימליסטיים, ללא חצאי-גוונים. חץ מצפן ישר, מדויק ויוקרתי. מתאים במיוחד לסגנון הפונט Heebo והקווים הנקיים.
+        </p>
+        <ul class="key-features">
+          <li>סגנון גיאומטרי טהור ויוקרתי</li>
+          <li>קריאות פנומנלית באייקונים קטנים (16px ו-32px)</li>
+          <li>מתחבר לשפה של Ploni / Heebo</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- תצוגת אינסטגרם של שני הסמלים ראש בראש -->
+  <div class="states-section">
+    <h2 class="section-title">איך זה ייראה בפרופיל האינסטגרם שלך?</h2>
+    <p class="section-sub">הדמיה בתוך עיגול הפרופיל (104px) עם טבעת הסטוריז הזוהרת:</p>
+
+    <div class="ig-grid">
+      <!-- אופציה 1 באינסטגרם -->
+      <div class="ig-card">
+        <div class="ig-avatar-ring">
+          <div class="ig-avatar-inner">
+            <svg viewBox="0 0 100 100" width="70" height="70">
+              <circle cx="50" cy="50" r="44" stroke="#FFFFFF" stroke-width="2.5" fill="none" opacity="0.35" />
+              <polygon points="50,8 46,18 54,18" fill="#E09A5F" />
+              <polygon points="50,92 46,82 54,82" fill="#FFFFFF" opacity="0.6" />
+              <polygon points="92,50 82,46 82,54" fill="#FFFFFF" opacity="0.6" />
+              <polygon points="8,50 18,46 18,54" fill="#FFFFFF" opacity="0.6" />
+              <polygon points="76,24 47,43 50,50" fill="#E09A5F" />
+              <polygon points="76,24 50,50 57,47" fill="#F5A623" />
+              <polygon points="24,76 43,53 50,50" fill="#FFFFFF" />
+              <polygon points="24,76 50,50 53,47" fill="#E2E8F0" />
+              <circle cx="50" cy="50" r="4.5" fill="#FFFFFF" />
+            </svg>
+          </div>
+        </div>
+        <div class="ig-name">אופציה 1 באינסטגרם</div>
+        <div class="ig-bio">בולט, חי, בעל עומק תלת-ממדי קל בזכות המחוג הדו-גווני. נראה כמו מותג פרימיום בינלאומי.</div>
+      </div>
+
+      <!-- אופציה 2 באינסטגרם -->
+      <div class="ig-card">
+        <div class="ig-avatar-ring">
+          <div class="ig-avatar-inner">
+            <svg viewBox="0 0 100 100" width="70" height="70">
+              <circle cx="50" cy="50" r="44" stroke="#E09A5F" stroke-width="2.5" fill="none" />
+              <line x1="50" y1="12" x2="50" y2="18" stroke="#E09A5F" stroke-width="3" stroke-linecap="round" />
+              <line x1="50" y1="82" x2="50" y2="88" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" opacity="0.5" />
+              <line x1="82" y1="50" x2="88" y2="50" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" opacity="0.5" />
+              <line x1="12" y1="50" x2="18" y2="50" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" opacity="0.5" />
+              <polygon points="74,26 48,46 54,52" fill="#E09A5F" />
+              <polygon points="26,74 46,48 52,54" fill="#FFFFFF" />
+              <circle cx="50" cy="50" r="4.5" fill="#E09A5F" />
+            </svg>
+          </div>
+        </div>
+        <div class="ig-name">אופציה 2 באינסטגרם</div>
+        <div class="ig-bio">חד, נקי, גיאומטרי. אפס רעשי רקע, קווים ישרים ומינימליזם מוחלט.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- מבחן פאביקון זעיר בלשונית -->
+  <div class="states-section">
+    <h2 class="section-title">בדיקת קריאות בגדלים זעירים (Favicon)</h2>
+    <p class="section-sub">סמל טוב נמדד ביכולת שלו להישאר מזוהה ב-32 פיקסל וב-16 פיקסל בלשונית הדפדפן:</p>
+
+    <div class="fav-test-row">
+      <!-- 64px -->
+      <div class="fav-unit">
+        <div class="fav-box" style="width:64px; height:64px; border-radius:14px;">
+          <svg viewBox="0 0 100 100" width="48" height="48">
+            <circle cx="50" cy="50" r="44" stroke="#FFFFFF" stroke-width="3.5" fill="none" opacity="0.4" />
+            <polygon points="76,24 47,43 50,50" fill="#E09A5F" />
+            <polygon points="76,24 50,50 57,47" fill="#F5A623" />
+            <polygon points="24,76 43,53 50,50" fill="#FFFFFF" />
+            <circle cx="50" cy="50" r="6" fill="#FFFFFF" />
+          </svg>
+        </div>
+        <span class="fav-label">64px (Retina)</span>
+      </div>
+
+      <!-- 32px -->
+      <div class="fav-unit">
+        <div class="fav-box" style="width:40px; height:40px; border-radius:10px;">
+          <svg viewBox="0 0 100 100" width="30" height="30">
+            <circle cx="50" cy="50" r="44" stroke="#FFFFFF" stroke-width="4.5" fill="none" opacity="0.4" />
+            <polygon points="76,24 47,43 50,50" fill="#E09A5F" />
+            <polygon points="24,76 43,53 50,50" fill="#FFFFFF" />
+            <circle cx="50" cy="50" r="7" fill="#FFFFFF" />
+          </svg>
+        </div>
+        <span class="fav-label">32px (Favicon)</span>
+      </div>
+
+      <!-- 16px -->
+      <div class="fav-unit">
+        <div class="fav-box" style="width:26px; height:26px; border-radius:6px;">
+          <svg viewBox="0 0 100 100" width="18" height="18">
+            <polygon points="78,22 46,45 50,50" fill="#E09A5F" />
+            <polygon points="22,78 44,52 50,50" fill="#FFFFFF" />
+            <circle cx="50" cy="50" r="8" fill="#FFFFFF" />
+          </svg>
+        </div>
+        <span class="fav-label">16px (לשונית כרום)</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>

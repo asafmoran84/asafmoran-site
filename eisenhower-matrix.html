@@ -1,0 +1,1720 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>מטריצת אייזנהאוור: תעדוף משימות ועשיית סדר בראש | אסף מורן</title>
+  <meta name="description" content="כלי אינטראקטיבי ומדריך מעשי מבית אסף מורן לתעדוף משימות לפי מטריצת אייזנהאוור: הפרדה בין דחוף לחשוב, שמירה אוטומטית מקומית והדפסה נקייה.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&family=Frank+Ruhl+Libre:wght@500;700;800;900&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/accessibility.css">
+  <style>
+    /* ==========================================================================
+       DESIGN SYSTEM: לילה ופליז על רקע בהיר (LIGHT EDITION: NIGHT & BRASS)
+       שילוב צבעי נייר פרימיום, דיו לילה עמוק, ופליז מוזהב בהתאמה מלאה לאתר
+       ========================================================================== */
+    :root {
+      /* Backgrounds & Surfaces */
+      --bg-base: #FBF9F5;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F5F1E8;
+      --bg-brass-wash: #FAF4E6;
+      --bg-quote: #F8F5EE;
+
+      /* Night Tones */
+      --night-primary: #0F172A;
+      --night-body: #1E293B;
+      --night-secondary: #475569;
+      --night-muted: #64748B;
+      --night-chip: #152238;
+
+      /* Brass Palette */
+      --brass-dark: #785415;
+      --brass-core: #9E7428;
+      --brass-rich: #B88E3E;
+      --brass-light: #D4AF37;
+      --brass-pale: #EED79D;
+      --brass-border: #DECFAA;
+      --brass-border-subtle: rgba(184, 142, 62, 0.22);
+      --brass-glow: rgba(184, 142, 62, 0.12);
+
+      /* Quadrants Palette (Tasteful, Harmonious Editorial) */
+      --q1-accent: #C2410C;
+      --q1-bg: #FFF7ED;
+      --q1-border: #FED7AA;
+      --q1-badge: #FFEDD5;
+      --q1-text: #9A3412;
+
+      --q2-accent: #9E7428;
+      --q2-bg: #FAF6ED;
+      --q2-border: #E8DCC4;
+      --q2-badge: #F4EBD8;
+      --q2-text: #785415;
+
+      --q3-accent: #0284C7;
+      --q3-bg: #F0F9FF;
+      --q3-border: #BAE6FD;
+      --q3-badge: #E0F2FE;
+      --q3-text: #0369A1;
+
+      --q4-accent: #64748B;
+      --q4-bg: #F8FAFC;
+      --q4-border: #E2E8F0;
+      --q4-badge: #EDF2F7;
+      --q4-text: #475569;
+
+      /* Gradients */
+      --grad-brass: linear-gradient(135deg, #7A5716 0%, #B88E3E 50%, #9E7428 100%);
+      --grad-brass-badge: linear-gradient(135deg, #FAF4E6 0%, #F5EBCE 100%);
+
+      /* UI Dimensions & Shadows */
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-xl: 26px;
+      --radius-pill: 9999px;
+      --shadow-soft: 0 4px 20px -2px rgba(15, 23, 42, 0.05), 0 2px 6px rgba(184, 142, 62, 0.06);
+      --shadow-card: 0 10px 30px -4px rgba(15, 23, 42, 0.06), 0 2px 8px rgba(184, 142, 62, 0.08);
+      --shadow-hover: 0 14px 34px -4px rgba(15, 23, 42, 0.1), 0 4px 12px rgba(184, 142, 62, 0.14);
+    }
+
+    /* Reset & Base */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+      background-color: var(--bg-base);
+      color: var(--night-body);
+    }
+
+    body {
+      font-family: "Heebo", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      line-height: 1.75;
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse 90% 50% at 50% -5%, #F5EEE1 0%, transparent 70%),
+        radial-gradient(circle at 10% 40%, rgba(184, 142, 62, 0.04) 0%, transparent 40%),
+        var(--bg-base);
+      padding: 2.5rem 1.25rem 5rem;
+      position: relative;
+    }
+
+    /* Paper Feel Background */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image: radial-gradient(rgba(184, 142, 62, 0.12) 1px, transparent 1px);
+      background-size: 32px 32px;
+      opacity: 0.45;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 960px;
+      margin-inline: auto;
+    }
+
+    /* Top Bar */
+    .top-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--night-secondary);
+      text-decoration: none;
+      padding: 0.4rem 0.85rem;
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface);
+      border: 1px solid var(--brass-border);
+      box-shadow: var(--shadow-soft);
+      transition: all 0.2s ease;
+    }
+
+    .back-link:hover {
+      color: var(--brass-dark);
+      background: var(--bg-brass-wash);
+      transform: translateX(2px);
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.4rem 0.95rem;
+      border-radius: var(--radius-pill);
+      background: var(--bg-surface);
+      border: 1px solid var(--brass-border);
+      box-shadow: var(--shadow-soft);
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--night-primary);
+    }
+
+    .swatch-pair {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+    }
+    .swatch.night { background: var(--night-primary); }
+    .swatch.brass { background: var(--brass-rich); box-shadow: 0 0 5px rgba(184, 142, 62, 0.4); }
+
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--brass-border);
+      color: var(--brass-dark);
+      padding: 0.45rem 1rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--shadow-soft);
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .action-btn:hover {
+      background: var(--bg-brass-wash);
+      border-color: var(--brass-rich);
+      transform: translateY(-1px);
+    }
+
+    /* Header Card */
+    .guide-header {
+      text-align: center;
+      padding: 3rem 2rem 2.5rem;
+      border-radius: var(--radius-xl);
+      background: var(--bg-surface);
+      border: 1px solid var(--brass-border);
+      box-shadow: var(--shadow-card);
+      margin-bottom: 2.25rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .guide-header::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 15%;
+      left: 15%;
+      height: 3px;
+      background: var(--grad-brass);
+    }
+
+    .header-sub-tag {
+      display: inline-block;
+      font-size: 0.84rem;
+      letter-spacing: 0.04em;
+      color: var(--brass-dark);
+      font-weight: 800;
+      margin-bottom: 0.75rem;
+      padding: 0.25rem 0.9rem;
+      border-radius: var(--radius-pill);
+      background: var(--bg-brass-wash);
+      border: 1px solid var(--brass-border);
+    }
+
+    .guide-title {
+      font-family: "Frank Ruhl Libre", Georgia, serif;
+      font-size: clamp(2rem, 4.5vw, 2.75rem);
+      font-weight: 900;
+      line-height: 1.25;
+      color: var(--night-primary);
+      margin-bottom: 1.25rem;
+      letter-spacing: -0.01em;
+    }
+
+    .guide-title span {
+      background: var(--grad-brass);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .lead-manifesto {
+      font-size: 1.12rem;
+      line-height: 1.85;
+      color: var(--night-body);
+      max-width: 720px;
+      margin-inline: auto;
+      font-weight: 400;
+    }
+
+    .lead-manifesto strong {
+      color: var(--brass-dark);
+      font-weight: 800;
+    }
+
+    /* Section Cards */
+    .section-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--brass-border);
+      border-radius: var(--radius-lg);
+      padding: 2.25rem;
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow-card);
+      position: relative;
+    }
+
+    .section-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      margin-bottom: 1.65rem;
+      border-bottom: 2px solid var(--bg-subtle);
+      padding-bottom: 0.85rem;
+    }
+
+    .section-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--bg-brass-wash);
+      border: 1px solid var(--brass-border);
+      display: grid;
+      place-items: center;
+      color: var(--brass-dark);
+      flex-shrink: 0;
+    }
+
+    .section-title {
+      font-family: "Frank Ruhl Libre", Georgia, serif;
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--night-primary);
+    }
+
+    .text-p {
+      font-size: 1.02rem;
+      line-height: 1.8;
+      color: var(--night-body);
+      margin-bottom: 1.2rem;
+    }
+
+    /* Quadrants Explanatory Grid */
+    .quadrant-explainer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+      margin-top: 1.5rem;
+    }
+
+    @media (min-width: 640px) {
+      .quadrant-explainer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .quad-explain-card {
+      padding: 1.4rem;
+      border-radius: var(--radius-md);
+      border: 1.5px solid;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      transition: all 0.2s ease;
+    }
+
+    .quad-explain-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .quad-explain-card.q1 {
+      background: var(--q1-bg);
+      border-color: var(--q1-border);
+    }
+    .quad-explain-card.q2 {
+      background: var(--q2-bg);
+      border-color: var(--q2-border);
+    }
+    .quad-explain-card.q3 {
+      background: var(--q3-bg);
+      border-color: var(--q3-border);
+    }
+    .quad-explain-card.q4 {
+      background: var(--q4-bg);
+      border-color: var(--q4-border);
+    }
+
+    .quad-explain-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .quad-explain-title {
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: var(--night-primary);
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .quad-badge {
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 0.2rem 0.65rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid transparent;
+    }
+
+    .q1 .quad-badge { background: var(--q1-badge); color: var(--q1-text); border-color: var(--q1-border); }
+    .q2 .quad-badge { background: var(--q2-badge); color: var(--q2-text); border-color: var(--q2-border); }
+    .q3 .quad-badge { background: var(--q3-badge); color: var(--q3-text); border-color: var(--q3-border); }
+    .q4 .quad-badge { background: var(--q4-badge); color: var(--q4-text); border-color: var(--q4-border); }
+
+    .quad-explain-desc {
+      font-size: 0.94rem;
+      line-height: 1.65;
+      color: var(--night-body);
+    }
+
+    .quad-explain-rule {
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-top: 0.25rem;
+    }
+    .q1 .quad-explain-rule { color: var(--q1-text); }
+    .q2 .quad-explain-rule { color: var(--q2-text); }
+    .q3 .quad-explain-rule { color: var(--q3-text); }
+    .q4 .quad-explain-rule { color: var(--q4-text); }
+
+    /* Quote Box */
+    .quote-box {
+      background: linear-gradient(135deg, #FFFDF8 0%, #FAF4E5 100%);
+      border: 1.5px solid var(--brass-border);
+      border-right: 4px solid var(--brass-rich);
+      border-radius: var(--radius-md);
+      padding: 1.35rem 1.75rem;
+      margin: 1.75rem 0;
+      font-size: 1.05rem;
+      line-height: 1.75;
+      color: var(--night-primary);
+    }
+
+    .quote-box strong {
+      color: var(--brass-dark);
+      font-weight: 800;
+    }
+
+    /* ==========================================================================
+       INTERACTIVE MATRIX TOOL
+       ========================================================================== */
+    .matrix-app {
+      background: var(--bg-surface);
+      border: 2px solid var(--brass-border);
+      border-radius: var(--radius-xl);
+      padding: 2.25rem;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 2.5rem;
+      position: relative;
+    }
+
+    .matrix-app-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.75rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 2px solid var(--bg-subtle);
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .app-title-group h2 {
+      font-family: "Frank Ruhl Libre", Georgia, serif;
+      font-size: 1.75rem;
+      font-weight: 900;
+      color: var(--night-primary);
+    }
+
+    .app-title-group p {
+      font-size: 0.92rem;
+      color: var(--night-muted);
+    }
+
+    .autosave-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #15803D;
+      background: #F0FDF4;
+      border: 1px solid #BBF7D0;
+      padding: 0.35rem 0.8rem;
+      border-radius: var(--radius-pill);
+    }
+
+    /* Task Input Form */
+    .task-input-card {
+      background: var(--bg-base);
+      border: 1.5px solid var(--brass-border);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .input-row {
+      display: flex;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .task-text-input {
+      flex: 1;
+      min-width: 260px;
+      padding: 0.85rem 1.15rem;
+      border: 1.5px solid var(--brass-border);
+      border-radius: var(--radius-md);
+      font-size: 1rem;
+      font-family: inherit;
+      color: var(--night-primary);
+      background: var(--bg-surface);
+      outline: none;
+      transition: all 0.2s ease;
+    }
+
+    .task-text-input:focus {
+      border-color: var(--brass-rich);
+      box-shadow: 0 0 0 3px var(--brass-glow);
+    }
+
+    .btn-add-task {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      background: var(--night-primary);
+      color: #FAF4E6;
+      border: 1.5px solid var(--brass-rich);
+      border-radius: var(--radius-md);
+      padding: 0.85rem 1.75rem;
+      font-size: 1rem;
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn-add-task:hover {
+      background: #1E293B;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.2);
+    }
+
+    /* Quadrant Selection Radio Pills */
+    .quad-selector-group {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .quad-selector-label {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--night-secondary);
+      margin-inline-end: 0.25rem;
+    }
+
+    .quad-choice {
+      position: relative;
+    }
+
+    .quad-choice input[type="radio"] {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .quad-choice label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.4rem 0.85rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1.5px solid var(--color-border, #E2E8F0);
+      background: var(--bg-surface);
+      color: var(--night-secondary);
+      transition: all 0.15s ease;
+    }
+
+    .quad-choice input[type="radio"]:checked + label {
+      font-weight: 800;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+      transform: translateY(-1px);
+    }
+
+    .quad-choice.choice-q1 input[type="radio"]:checked + label {
+      background: var(--q1-badge);
+      border-color: var(--q1-accent);
+      color: var(--q1-text);
+    }
+    .quad-choice.choice-q2 input[type="radio"]:checked + label {
+      background: var(--q2-badge);
+      border-color: var(--q2-accent);
+      color: var(--q2-text);
+    }
+    .quad-choice.choice-q3 input[type="radio"]:checked + label {
+      background: var(--q3-badge);
+      border-color: var(--q3-accent);
+      color: var(--q3-text);
+    }
+    .quad-choice.choice-q4 input[type="radio"]:checked + label {
+      background: var(--q4-badge);
+      border-color: var(--q4-accent);
+      color: var(--q4-text);
+    }
+
+    /* 2x2 Interactive Matrix Grid */
+    .matrix-grid-2x2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+      margin-bottom: 1.75rem;
+    }
+
+    @media (min-width: 720px) {
+      .matrix-grid-2x2 {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .matrix-quadrant {
+      background: var(--bg-surface);
+      border: 2px solid;
+      border-radius: var(--radius-lg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      min-height: 280px;
+      box-shadow: var(--shadow-soft);
+      transition: all 0.2s ease;
+    }
+
+    .matrix-quadrant.q1 { border-color: var(--q1-border); }
+    .matrix-quadrant.q2 { border-color: var(--q2-border); }
+    .matrix-quadrant.q3 { border-color: var(--q3-border); }
+    .matrix-quadrant.q4 { border-color: var(--q4-border); }
+
+    .quadrant-top-bar {
+      padding: 1rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      border-bottom: 1.5px solid;
+    }
+
+    .q1 .quadrant-top-bar { background: var(--q1-bg); border-color: var(--q1-border); }
+    .q2 .quadrant-top-bar { background: var(--q2-bg); border-color: var(--q2-border); }
+    .q3 .quadrant-top-bar { background: var(--q3-bg); border-color: var(--q3-border); }
+    .q4 .quadrant-top-bar { background: var(--q4-bg); border-color: var(--q4-border); }
+
+    .quadrant-heading {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .quadrant-heading h3 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--night-primary);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .quadrant-heading span {
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .q1 .quadrant-heading span { color: var(--q1-text); }
+    .q2 .quadrant-heading span { color: var(--q2-text); }
+    .q3 .quadrant-heading span { color: var(--q3-text); }
+    .q4 .quadrant-heading span { color: var(--q4-text); }
+
+    .quadrant-counter {
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 0.2rem 0.6rem;
+      border-radius: var(--radius-pill);
+      background: var(--bg-surface);
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      color: var(--night-primary);
+    }
+
+    .tasks-container {
+      padding: 1rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      overflow-y: auto;
+      max-height: 420px;
+    }
+
+    /* Task Item Card */
+    .task-item {
+      background: var(--bg-surface);
+      border: 1px solid var(--brass-border-subtle);
+      border-radius: var(--radius-md);
+      padding: 0.75rem 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+      transition: all 0.15s ease;
+    }
+
+    .task-item:hover {
+      border-color: var(--brass-rich);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    }
+
+    .task-item.completed {
+      opacity: 0.65;
+      background: #F8FAFC;
+    }
+
+    .task-item.completed .task-text {
+      text-decoration: line-through;
+      color: var(--night-muted);
+    }
+
+    .task-left {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .task-check-btn {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      border: 1.5px solid var(--brass-rich);
+      background: var(--bg-surface);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      color: transparent;
+      transition: all 0.15s ease;
+    }
+
+    .task-check-btn:hover {
+      border-color: #16A34A;
+      background: #F0FDF4;
+    }
+
+    .task-item.completed .task-check-btn {
+      background: #16A34A;
+      border-color: #16A34A;
+      color: #FFFFFF;
+    }
+
+    .task-text {
+      font-size: 0.94rem;
+      color: var(--night-primary);
+      word-break: break-word;
+      line-height: 1.5;
+    }
+
+    .task-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      flex-shrink: 0;
+    }
+
+    .move-select {
+      font-size: 0.75rem;
+      font-weight: 700;
+      font-family: inherit;
+      padding: 0.2rem 0.35rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--brass-border);
+      background: var(--bg-surface);
+      color: var(--night-secondary);
+      cursor: pointer;
+      outline: none;
+    }
+
+    .btn-delete-task {
+      width: 26px;
+      height: 26px;
+      border-radius: var(--radius-sm);
+      border: none;
+      background: transparent;
+      color: var(--night-muted);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: all 0.15s ease;
+    }
+
+    .btn-delete-task:hover {
+      background: #FEE2E2;
+      color: #DC2626;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 2.5rem 1rem;
+      color: var(--night-muted);
+      font-size: 0.88rem;
+      font-style: italic;
+      margin: auto 0;
+    }
+
+    /* Print lines placeholder for empty quadrants */
+    .print-lines-group {
+      display: none;
+    }
+
+    /* Bottom Control Bar */
+    .matrix-bottom-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      padding-top: 1rem;
+      border-top: 1.5px solid var(--bg-subtle);
+      font-size: 0.9rem;
+    }
+
+    .stats-info {
+      color: var(--night-secondary);
+      font-weight: 600;
+    }
+
+    .stats-info strong {
+      color: var(--brass-dark);
+    }
+
+    .matrix-btns-group {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-matrix-action {
+      background: var(--bg-surface);
+      border: 1px solid var(--brass-border);
+      color: var(--night-secondary);
+      padding: 0.35rem 0.8rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+
+    .btn-matrix-action:hover {
+      background: var(--bg-brass-wash);
+      color: var(--brass-dark);
+      border-color: var(--brass-rich);
+    }
+
+    /* Practical Rules Card */
+    .golden-rules-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+
+    @media (min-width: 640px) {
+      .golden-rules-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .rule-card {
+      background: var(--bg-base);
+      border: 1px solid var(--brass-border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1.35rem 1.4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      transition: all 0.2s ease;
+    }
+
+    .rule-card:hover {
+      background: #FFFFFF;
+      border-color: var(--brass-rich);
+      box-shadow: var(--shadow-soft);
+      transform: translateY(-2px);
+    }
+
+    .rule-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--night-primary);
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .rule-desc {
+      font-size: 0.94rem;
+      line-height: 1.65;
+      color: var(--night-secondary);
+    }
+
+    /* Footer */
+    .guide-footer {
+      text-align: center;
+      margin-top: 3.5rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--brass-border);
+      color: var(--night-muted);
+      font-size: 0.92rem;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      margin-top: 0.8rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: var(--brass-dark);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .footer-links a:hover {
+      text-decoration: underline;
+    }
+
+    /* ==========================================================================
+       PRINT STYLES (Clean, Professional, A4 Print-Ready)
+       ========================================================================== */
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        padding: 0 !important;
+        color: #000000 !important;
+      }
+
+      body::before {
+        display: none !important;
+      }
+
+      .top-actions,
+      .task-input-card,
+      .matrix-bottom-bar,
+      .guide-footer,
+      .section-card,
+      .move-select,
+      .btn-delete-task,
+      .autosave-pill {
+        display: none !important;
+      }
+
+      .container {
+        max-width: 100% !important;
+        margin: 0 !important;
+      }
+
+      .guide-header {
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0.5rem 0 1rem 0 !important;
+        margin-bottom: 1rem !important;
+      }
+
+      .guide-title {
+        font-size: 1.8rem !important;
+        color: #000000 !important;
+      }
+
+      .guide-title span {
+        color: #000000 !important;
+        -webkit-text-fill-color: #000000 !important;
+      }
+
+      .matrix-app {
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+      }
+
+      .matrix-app-header {
+        border-bottom: 2px solid #000000 !important;
+        padding-bottom: 0.5rem !important;
+        margin-bottom: 1rem !important;
+      }
+
+      .matrix-grid-2x2 {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        gap: 12px !important;
+        page-break-inside: avoid !important;
+      }
+
+      .matrix-quadrant {
+        border: 1.5px solid #000000 !important;
+        box-shadow: none !important;
+        min-height: 380px !important;
+        background: #FFFFFF !important;
+      }
+
+      .quadrant-top-bar {
+        border-bottom: 1.5px solid #000000 !important;
+        background: #F8F8F8 !important;
+        padding: 0.5rem 0.75rem !important;
+      }
+
+      .quadrant-heading h3 {
+        color: #000000 !important;
+        font-size: 0.95rem !important;
+      }
+
+      .tasks-container {
+        max-height: none !important;
+        padding: 0.5rem !important;
+      }
+
+      .task-item {
+        border: 1px solid #D0D0D0 !important;
+        box-shadow: none !important;
+        padding: 0.4rem 0.5rem !important;
+      }
+
+      .task-check-btn {
+        border: 1.5px solid #000000 !important;
+      }
+
+      .empty-state {
+        display: none !important;
+      }
+
+      /* Dotted lines for hand-writing on printed paper */
+      .print-lines-group {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 20px !important;
+        padding: 15px 5px !important;
+      }
+
+      .print-line {
+        border-bottom: 1px dashed #A0A0A0 !important;
+        height: 1px !important;
+        width: 100% !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-to-content">דלג לתוכן המרכזי</a>
+
+  <main id="main-content" class="container" tabindex="-1">
+    <!-- Top Bar -->
+    <header class="top-actions">
+      <a href="index.html" class="back-link">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="19" y1="12" x2="5" y2="12"></line>
+          <polyline points="12 19 19 12 12 5"></polyline>
+        </svg>
+        <span>חזרה לאתר הראשי</span>
+      </a>
+
+      <div class="brand-badge">
+        <div class="swatch-pair" aria-hidden="true">
+          <div class="swatch night"></div>
+          <div class="swatch brass"></div>
+        </div>
+        <span>אסף מורן &middot; כלי עבודה אינטראקטיבי</span>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:0.65rem;">
+        <!-- Language Switcher -->
+        <div class="lang">
+          <button type="button" class="lang__btn" data-lang-toggle aria-expanded="false" aria-haspopup="true" aria-label="בחירת שפה">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;fill:currentColor;"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.9 6h-2.6a15.6 15.6 0 0 0-1.4-3.6A8 8 0 0 1 18.9 8zM12 4c.7 1 1.3 2.4 1.7 4h-3.4c.4-1.6 1-3 1.7-4zM4.3 14a8 8 0 0 1 0-4h3a17.7 17.7 0 0 0 0 4h-3zm.8 2h2.6c.3 1.3.8 2.5 1.4 3.6A8 8 0 0 1 5.1 16zm2.6-8H5.1a8 8 0 0 1 4-3.6A15.6 15.6 0 0 0 7.7 8zM12 20c-.7-1-1.3-2.4-1.7-4h3.4c-.4 1.6-1 3-1.7 4zm2.1-6H9.9a15.6 15.6 0 0 1 0-4h4.2a15.6 15.6 0 0 1 0 4zm.8 5.6c.6-1.1 1.1-2.3 1.4-3.6h2.6a8 8 0 0 1-4 3.6zm1.8-5.6a17.7 17.7 0 0 0 0-4h3a8 8 0 0 1 0 4h-3z"/></svg>
+            <span data-lang-current>עברית</span>
+          </button>
+          <div class="lang__menu" data-lang-menu data-open="false" role="menu">
+            <button type="button" class="lang__opt" data-lang-opt="he" role="menuitem" lang="he"><span class="flag" aria-hidden="true">🇮🇱</span> עברית</button>
+            <button type="button" class="lang__opt" data-lang-opt="en" role="menuitem" lang="en"><span class="flag" aria-hidden="true">🇬🇧</span> English</button>
+            <button type="button" class="lang__opt" data-lang-opt="ru" role="menuitem" lang="ru"><span class="flag" aria-hidden="true">🇷🇺</span> Русский</button>
+            <button type="button" class="lang__opt" data-lang-opt="ar" role="menuitem" lang="ar"><span class="flag" aria-hidden="true">🇸🇦</span> العربية</button>
+            <button type="button" class="lang__opt" data-lang-opt="fr" role="menuitem" lang="fr"><span class="flag" aria-hidden="true">🇫🇷</span> Français</button>
+            <p class="lang__note">שים לב: המפגשים עצמם מתקיימים בעברית בלבד.</p>
+          </div>
+        </div>
+
+        <button class="action-btn" onclick="window.print()" title="הדפסת הלוח כמסמך PDF או על דף פיזי">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect x="6" y="14" width="12" height="8"></rect>
+          </svg>
+          <span>הדפסת לוח עבודה / PDF</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Header Card -->
+    <div class="guide-header">
+      <span class="header-sub-tag">כלי אינטראקטיבי &middot; ניהול זמן ותשומת לב</span>
+      <h1 class="guide-title">
+        מטריצת אייזנהאוור: <span>תעדוף משימות ועשיית סדר בראש</span>
+      </h1>
+      <p class="lead-manifesto">
+        דרך פשוטה להפריד בין מה שבאמת דורש טיפול לבין מה שסתם מלחיץ.<br>
+        ממיינים את המשימות לפי דחיפות וחשיבות, כדי להפסיק לכבות שריפות ולהתמקד במה שמקדם אותך.
+      </p>
+    </div>
+
+    <!-- Section 1: Explanatory Content -->
+    <section class="section-card">
+      <div class="section-title-wrap">
+        <div class="section-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="12 6 12 12 16 14"></polyline>
+          </svg>
+        </div>
+        <h2 class="section-title">למה אנחנו נשאבים לדחוף במקום לחשוב?</h2>
+      </div>
+
+      <p class="text-p">קל להתבלבל בין מה שדחוף לבין מה שחשוב. הודעה שמצפצפת או בקשה של הרגע מרגישות דחופות, אבל ברוב המקרים הן לא מקדמות אותנו לשום מקום.</p>
+      <p class="text-p">המטריצה עוזרת לעצור את התגובה האוטומטית ולחלק כל משימה לארבעה חלקים פשוטים:</p>
+
+      <!-- 4 Quadrants Detailed -->
+      <h3 style="font-size: 1.25rem; font-weight: 800; color: var(--night-primary); margin-top: 1.75rem; margin-bottom: 0.5rem;">
+        ארבעת הרביעים
+      </h3>
+
+      <div class="quadrant-explainer-grid">
+        <div class="quad-explain-card q1">
+          <div class="quad-explain-header">
+            <h4 class="quad-explain-title">
+              <span>🔥</span> רביע 1: דחוף וחשוב
+            </h4>
+            <span class="quad-badge">לעשות עכשיו</span>
+          </div>
+          <p class="quad-explain-desc">
+            תקלות בוערות ומשימות עם תאריך יעד קריטי להיום.
+          </p>
+          <div class="quad-explain-rule">
+            לטפל מיד, ולשאוף לצמצם אותו דרך תכנון מוקדם.
+          </div>
+        </div>
+
+        <div class="quad-explain-card q2">
+          <div class="quad-explain-header">
+            <h4 class="quad-explain-title">
+              <span>⭐</span> רביע 2: חשוב אך לא דחוף
+            </h4>
+            <span class="quad-badge">לשריין ביומן</span>
+          </div>
+          <p class="quad-explain-desc">
+            המשימות שבאמת מקדמות אותנו (בריאות, תכנון, למידה). אף אחד לא לוחץ עליך לעשות אותן, ולכן קל לדחות אותן.
+          </p>
+          <div class="quad-explain-rule">
+            לקבוע לזה זמן קבוע ומוגן ביומן.
+          </div>
+        </div>
+
+        <div class="quad-explain-card q3">
+          <div class="quad-explain-header">
+            <h4 class="quad-explain-title">
+              <span>⚡</span> רביע 3: דחוף אך לא חשוב
+            </h4>
+            <span class="quad-badge">להאציל הלאה</span>
+          </div>
+          <p class="quad-explain-desc">
+            משימות שגוזלות זמן, הפרעות ובקשות של הרגע שלא דורשות בהכרח אותך.
+          </p>
+          <div class="quad-explain-rule">
+            להאציל למי שיכול להחליף אותך, או להיעזר בכלי AI לביצוע המשימה.
+          </div>
+        </div>
+
+        <div class="quad-explain-card q4">
+          <div class="quad-explain-header">
+            <h4 class="quad-explain-title">
+              <span>🗑️</span> רביע 4: לא דחוף ולא חשוב
+            </h4>
+            <span class="quad-badge">לוותר ולמחוק</span>
+          </div>
+          <p class="quad-explain-desc">
+            הסחות דעת וגלילה פסיבית במסכים מתוך עייפות.
+          </p>
+          <div class="quad-explain-rule">
+            למחוק בלי ייסורי מצפון.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: The Interactive Tool -->
+    <main class="matrix-app" id="interactive-tool">
+      <div class="matrix-app-header">
+        <div class="app-title-group">
+          <h2>לוח משימות</h2>
+          <p>מוסיפים משימה, משבצים לרביע המתאים ומנקים את הראש.</p>
+        </div>
+
+        <div class="autosave-pill" id="autosaveStatus">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+          <span>נשמר מקומית במכשירך</span>
+        </div>
+      </div>
+
+      <!-- Add Task Form -->
+      <div class="task-input-card">
+        <form id="addTaskForm" onsubmit="handleAddTask(event)">
+          <div class="input-row">
+            <input 
+              type="text" 
+              id="taskInput" 
+              class="task-text-input" 
+              placeholder="מה המשימה שעומדת על הפרק? (לדוגמה: לשריין שעה ביומן לאימון כושר)" 
+              autocomplete="off"
+              required
+            >
+            <button type="submit" class="btn-add-task">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+              <span>הוסף למטריצה</span>
+            </button>
+          </div>
+
+          <div class="quad-selector-group">
+            <span class="quad-selector-label">בחר לאיזה רביע לשבץ:</span>
+
+            <div class="quad-choice choice-q1">
+              <input type="radio" name="quadChoice" id="choice-q1" value="q1">
+              <label for="choice-q1">🔥 1. דחוף וחשוב (עכשיו)</label>
+            </div>
+
+            <div class="quad-choice choice-q2">
+              <input type="radio" name="quadChoice" id="choice-q2" value="q2" checked>
+              <label for="choice-q2">⭐ 2. חשוב אך לא דחוף (ביומן)</label>
+            </div>
+
+            <div class="quad-choice choice-q3">
+              <input type="radio" name="quadChoice" id="choice-q3" value="q3">
+              <label for="choice-q3">⚡ 3. דחוף אך לא חשוב (להאציל)</label>
+            </div>
+
+            <div class="quad-choice choice-q4">
+              <input type="radio" name="quadChoice" id="choice-q4" value="q4">
+              <label for="choice-q4">🗑️ 4. לא דחוף ולא חשוב (למחוק)</label>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <!-- 2x2 Matrix Display -->
+      <div class="matrix-grid-2x2">
+        <!-- Q1 -->
+        <div class="matrix-quadrant q1" id="quadrant-q1">
+          <div class="quadrant-top-bar">
+            <div class="quadrant-heading">
+              <h3><span>🔥</span> 1. דחוף וחשוב</h3>
+              <span>לעשות עכשיו</span>
+            </div>
+            <span class="quadrant-counter" id="count-q1">0 משימות</span>
+          </div>
+          <div class="tasks-container" id="list-q1">
+            <!-- Populated via JS -->
+          </div>
+          <div class="print-lines-group">
+            <div class="print-line"></div>
+            <div class="print-line"></div>
+            <div class="print-line"></div>
+            <div class="print-line"></div>
+          </div>
+        </div>
+
+        <!-- Q2 -->
+        <div class="matrix-quadrant q2" id="quadrant-q2">
+          <div class="quadrant-top-bar">
+            <div class="quadrant-heading">
+              <h3><span>⭐</span> 2. חשוב אך לא דחוף</h3>
+              <span>לתזמן ביומן ולהתמקד</span>
+            </div>
+            <span class="quadrant-counter" id="count-q2">0 משימות</span>
+          </div>
+          <div class="tasks-container" id="list-q2">
+            <!-- Populated via JS -->
+          </div>
+          <div class="print-lines-group">
+            <div class="print-line"></div>
+            <div class="print-line"></div>
+            <div class="print-line"></div>
+            <div class="print-line"></div>
+          </div>
+        </div>
+
+        <!-- Q3 -->
+        <div class="matrix-quadrant q3" id="quadrant-q3">
+          <div class="quadrant-top-bar">
+            <div class="quadrant-heading">
+              <h3><span>⚡</span> 3. דחוף אך לא חשוב</h3>
+              <span>להאציל הלאה</span>
+            </div>
+            <span class="quadrant-counter" id="count-q3">0 משימות</span>
+          </div>
+          <div class="tasks-container" id="list-q3">
+            <!-- Populated via JS -->
+          </div>
+          <div class="print-lines-group">
+            <div class="print-line"></div>
+            <div class="print-line"></div>
+            <div class="print-line"></div>
+            <div class="print-line"></div>
+          </div>
+        </div>
+
+        <!-- Q4 -->
+        <div class="matrix-quadrant q4" id="quadrant-q4">
+          <div class="quadrant-top-bar">
+            <div class="quadrant-heading">
+              <h3><span>🗑️</span> 4. לא דחוף ולא חשוב</h3>
+              <span>למחוק או לוותר</span>
+            </div>
+            <span class="quadrant-counter" id="count-q4">0 משימות</span>
+          </div>
+          <div class="tasks-container" id="list-q4">
+            <!-- Populated via JS -->
+          </div>
+          <div class="print-lines-group">
+            <div class="print-line"></div>
+            <div class="print-line"></div>
+            <div class="print-line"></div>
+            <div class="print-line"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Control Bar -->
+      <div class="matrix-bottom-bar">
+        <div class="stats-info" id="matrixStats">
+          סה״כ בלוח: <strong id="totalTasks">0</strong> משימות &middot; הושלמו: <strong id="completedTasks">0</strong>
+        </div>
+
+        <div class="matrix-btns-group">
+          <button type="button" class="btn-matrix-action" onclick="loadSampleTasks()">
+            טען משימות לדוגמה
+          </button>
+          <button type="button" class="btn-matrix-action" onclick="clearCompletedTasks()">
+            נקה משימות שהושלמו
+          </button>
+          <button type="button" class="btn-matrix-action" onclick="resetMatrix()" style="color: #DC2626;">
+            איפוס לוח
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Section 3: Guidelines -->
+    <section class="section-card">
+      <div class="section-title-wrap">
+        <div class="section-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path>
+          </svg>
+        </div>
+        <h2 class="section-title">כמה דגשים לעבודה עם הלוח</h2>
+      </div>
+
+      <div class="golden-rules-grid">
+        <div class="rule-card">
+          <h4 class="rule-title">1. לשריין זמן לרביע 2</h4>
+          <p class="rule-desc">
+            אם לא תקבע זמן מוגדר ביומן לדברים שחשובים לך, השוטף תמיד יבלע אותם.
+          </p>
+        </div>
+
+        <div class="rule-card">
+          <h4 class="rule-title">2. עד 3 משימות ברביע 1</h4>
+          <p class="rule-desc">
+            אם הלוח ברביע 1 מלא, לא הכל באמת קריטי. דייק את ההגדרה כדי לא לייצר עומס מיותר.
+          </p>
+        </div>
+
+        <div class="rule-card">
+          <h4 class="rule-title">3. להאציל את רביע 3</h4>
+          <p class="rule-desc">
+            לא הכל חייב להתבצע ישירות על ידך. אפשר להעביר משימות הלאה או להשתמש בכלי AI כדי לפנות לעצמך זמן לדברים שחשובים באמת.
+          </p>
+        </div>
+
+        <div class="rule-card">
+          <h4 class="rule-title">4. לוותר על רביע 4</h4>
+          <p class="rule-desc">
+            לוותר על פעולה שלא מקדמת אותך זה לא הפסד — זה שקט נפשי ופחות רעש.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="guide-footer">
+      <p>&copy; <span id="curYear">2026</span> אסף מורן &middot; כל הזכויות שמורות &middot; asafmoran.co.il</p>
+      <div class="footer-links">
+        <a href="index.html">עמוד הבית</a>
+        <a href="decision-guide.html">מדריך לקבלת החלטות</a>
+        <a href="brain-dump-guide.html">מדריך פריקה יומית (Brain Dump)</a>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Interactive Matrix JavaScript -->
+  <script>
+    (function() {
+      // Set current year
+      var yr = document.getElementById('curYear');
+      if (yr) yr.textContent = new Date().getFullYear();
+
+      var STORAGE_KEY = 'am_eisenhower_tasks';
+
+      // State: Array of { id, text, quad ('q1'|'q2'|'q3'|'q4'), completed (boolean), createdAt }
+      var tasks = [];
+
+      // Initialize
+      function init() {
+        loadTasks();
+        render();
+      }
+
+      function loadTasks() {
+        try {
+          var saved = localStorage.getItem(STORAGE_KEY);
+          if (saved) {
+            tasks = JSON.parse(saved);
+          } else {
+            // Default initial tasks if user visits for first time
+            tasks = [
+              { id: 't1', text: 'מענה למייל דחוף מלקוח עם תאריך יעד להיום ב-16:00', quad: 'q1', completed: false, createdAt: Date.now() - 4000 },
+              { id: 't2', text: 'לשריין ביומן 45 דקות להליכה ולתכנון השבוע הבא', quad: 'q2', completed: false, createdAt: Date.now() - 3000 },
+              { id: 't3', text: 'בירור טלפוני שגרתי (לבקש משותף/עוזר לבדוק במקומי)', quad: 'q3', completed: false, createdAt: Date.now() - 2000 },
+              { id: 't4', text: 'גלילה של שעה בפיד של פייסבוק/אינסטגרם באמצע יום עבודה', quad: 'q4', completed: true, createdAt: Date.now() - 1000 }
+            ];
+            saveTasks();
+          }
+        } catch (e) {
+          tasks = [];
+        }
+      }
+
+      function saveTasks() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+        } catch (e) {}
+      }
+
+      function render() {
+        var quads = ['q1', 'q2', 'q3', 'q4'];
+        var counts = { q1: 0, q2: 0, q3: 0, q4: 0 };
+        var completedCount = 0;
+
+        quads.forEach(function(q) {
+          var container = document.getElementById('list-' + q);
+          if (!container) return;
+
+          container.innerHTML = '';
+          var quadTasks = tasks.filter(function(t) { return t.quad === q; });
+          counts[q] = quadTasks.length;
+
+          if (quadTasks.length === 0) {
+            var empty = document.createElement('div');
+            empty.className = 'empty-state';
+            empty.textContent = 'אין משימות ברביע זה עדיין';
+            container.appendChild(empty);
+          } else {
+            quadTasks.forEach(function(task) {
+              if (task.completed) completedCount++;
+
+              var item = document.createElement('div');
+              item.className = 'task-item' + (task.completed ? ' completed' : '');
+              item.setAttribute('data-id', task.id);
+
+              // Left side: checkbox + text
+              var left = document.createElement('div');
+              left.className = 'task-left';
+
+              var checkBtn = document.createElement('button');
+              checkBtn.type = 'button';
+              checkBtn.className = 'task-check-btn';
+              checkBtn.title = task.completed ? 'סמן כלא הושלם' : 'סמן כהושלם (V)';
+              checkBtn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+              checkBtn.onclick = function() { toggleTask(task.id); };
+
+              var textSpan = document.createElement('span');
+              textSpan.className = 'task-text';
+              textSpan.textContent = task.text;
+
+              left.appendChild(checkBtn);
+              left.appendChild(textSpan);
+
+              // Right side: move dropdown + delete button
+              var actions = document.createElement('div');
+              actions.className = 'task-actions';
+
+              var select = document.createElement('select');
+              select.className = 'move-select';
+              select.title = 'העבר לרביע אחר';
+              select.innerHTML = 
+                '<option value="q1"' + (task.quad === 'q1' ? ' selected' : '') + '>ל-1: דחוף וחשוב</option>' +
+                '<option value="q2"' + (task.quad === 'q2' ? ' selected' : '') + '>ל-2: חשוב אך לא דחוף</option>' +
+                '<option value="q3"' + (task.quad === 'q3' ? ' selected' : '') + '>ל-3: דחוף אך לא חשוב</option>' +
+                '<option value="q4"' + (task.quad === 'q4' ? ' selected' : '') + '>ל-4: לא דחוף ולא חשוב</option>';
+              select.onchange = function(e) {
+                moveTask(task.id, e.target.value);
+              };
+
+              var delBtn = document.createElement('button');
+              delBtn.type = 'button';
+              delBtn.className = 'btn-delete-task';
+              delBtn.title = 'מחיקת משימה';
+              delBtn.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>';
+              delBtn.onclick = function() { deleteTask(task.id); };
+
+              actions.appendChild(select);
+              actions.appendChild(delBtn);
+
+              item.appendChild(left);
+              item.appendChild(actions);
+
+              container.appendChild(item);
+            });
+          }
+
+          // Update quadrant count badge
+          var badge = document.getElementById('count-' + q);
+          if (badge) {
+            badge.textContent = counts[q] + ' ' + (counts[q] === 1 ? 'משימה' : 'משימות');
+          }
+        });
+
+        // Update overall stats
+        var totalEl = document.getElementById('totalTasks');
+        if (totalEl) totalEl.textContent = tasks.length;
+        var compEl = document.getElementById('completedTasks');
+        if (compEl) compEl.textContent = completedCount;
+      }
+
+      // Add task
+      window.handleAddTask = function(e) {
+        e.preventDefault();
+        var input = document.getElementById('taskInput');
+        var text = input ? input.value.trim() : '';
+        if (!text) return;
+
+        var selectedQuad = 'q2';
+        var radios = document.getElementsByName('quadChoice');
+        for (var i = 0; i < radios.length; i++) {
+          if (radios[i].checked) {
+            selectedQuad = radios[i].value;
+            break;
+          }
+        }
+
+        var newTask = {
+          id: 'task_' + Date.now() + '_' + Math.random().toString(36).substr(2, 4),
+          text: text,
+          quad: selectedQuad,
+          completed: false,
+          createdAt: Date.now()
+        };
+
+        tasks.unshift(newTask);
+        saveTasks();
+        render();
+
+        input.value = '';
+        input.focus();
+      };
+
+      // Toggle task completed
+      function toggleTask(id) {
+        for (var i = 0; i < tasks.length; i++) {
+          if (tasks[i].id === id) {
+            tasks[i].completed = !tasks[i].completed;
+            break;
+          }
+        }
+        saveTasks();
+        render();
+      }
+
+      // Move task to another quadrant
+      function moveTask(id, targetQuad) {
+        for (var i = 0; i < tasks.length; i++) {
+          if (tasks[i].id === id) {
+            tasks[i].quad = targetQuad;
+            break;
+          }
+        }
+        saveTasks();
+        render();
+      }
+
+      // Delete task
+      function deleteTask(id) {
+        tasks = tasks.filter(function(t) { return t.id !== id; });
+        saveTasks();
+        render();
+      }
+
+      // Clear completed tasks
+      window.clearCompletedTasks = function() {
+        var before = tasks.length;
+        tasks = tasks.filter(function(t) { return !t.completed; });
+        if (tasks.length !== before) {
+          saveTasks();
+          render();
+        }
+      };
+
+      // Load sample tasks
+      window.loadSampleTasks = function() {
+        tasks = [
+          { id: 's1', text: 'מענה להצעת מחיר דחופה מלקוח מפתח (דד-ליין היום ב-14:00)', quad: 'q1', completed: false, createdAt: Date.now() },
+          { id: 's2', text: 'לשריין ביומן 45 דקות לאימון כושר ותכנון היעדים לשבוע הבא', quad: 'q2', completed: false, createdAt: Date.now() },
+          { id: 's3', text: 'קריאת פרק בספר מקצועי לבניית חוסן קוגניטיבי והרגלים', quad: 'q2', completed: false, createdAt: Date.now() },
+          { id: 's4', text: 'מענה על שיחות והודעות טלפוניות שאינן דחופות (לרכז ל-16:30)', quad: 'q3', completed: false, createdAt: Date.now() },
+          { id: 's5', text: 'גלילה אקראית ברשתות חברתיות מתוך עייפות באמצע העבודה', quad: 'q4', completed: true, createdAt: Date.now() }
+        ];
+        saveTasks();
+        render();
+      };
+
+      // Reset matrix completely
+      window.resetMatrix = function() {
+        if (confirm('האם אתה בטוח שברצונך לאפס את הלוח ולמחוק את כל המשימות?')) {
+          tasks = [];
+          saveTasks();
+          render();
+        }
+      };
+
+      // Copy Watermark Steganography (Consistent across all guides)
+      (function() {
+        function getWatermarkId() {
+          var params = new URLSearchParams(window.location.search);
+          var customId = params.get("u") || params.get("lead") || params.get("id");
+          if (customId) return customId.trim();
+
+          var storedId = null;
+          try {
+            storedId = localStorage.getItem("am_copy_uid");
+          } catch (err) {}
+
+          if (!storedId) {
+            storedId = "UID_" + Math.random().toString(36).substring(2, 7) + "_" + Date.now().toString(36);
+            try {
+              localStorage.setItem("am_copy_uid", storedId);
+            } catch (err) {}
+          }
+          return storedId;
+        }
+
+        function textToBinary(str) {
+          var bin = "";
+          for (var i = 0; i < str.length; i++) {
+            var code = str.charCodeAt(i);
+            if (code > 255) code = 63;
+            var b = code.toString(2);
+            while (b.length < 8) b = "0" + b;
+            bin += b;
+          }
+          return bin;
+        }
+
+        function binaryToZeroWidth(bin) {
+          var payload = "";
+          for (var i = 0; i < bin.length; i++) {
+            payload += bin.charAt(i) === "0" ? "\u200b" : "\u200c";
+          }
+          return payload;
+        }
+
+        document.addEventListener("copy", function(e) {
+          var selectedText = window.getSelection().toString();
+          if (!selectedText || selectedText.trim().length < 15) return;
+
+          var markId = getWatermarkId();
+          var binary = textToBinary(markId);
+          var invisibleMark = binaryToZeroWidth(binary);
+          var finalCopiedText = selectedText + invisibleMark;
+
+          if (e.clipboardData) {
+            e.clipboardData.setData("text/plain", finalCopiedText);
+            e.preventDefault();
+          } else if (window.clipboardData) {
+            window.clipboardData.setData("Text", finalCopiedText);
+            e.preventDefault();
+          }
+        });
+      })();
+
+      // Start on load
+      init();
+    })();
+  </script>
+  <script src="assets/js/accessibility.js"></script>
+  <script src="assets/js/i18n.js"></script>
+</body>
+</html>
