@@ -1208,6 +1208,24 @@ body.mode-certified .precert-only {
   flex-grow: 1;
 }
 
+.guide-card .btn {
+  background: var(--color-primary);
+  color: #FFFFFF;
+  border-color: var(--color-primary);
+  box-shadow: var(--shadow-sm);
+  white-space: normal;
+  line-height: 1.4;
+}
+
+.guide-card .btn:hover,
+.guide-card .btn:focus-visible {
+  background: var(--color-accent);
+  color: var(--color-primary-dark);
+  border-color: var(--color-accent);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-glow);
+}
+
 /* ==========================================================================
    MENTOR STICKER, TRACK SWITCHER & SOCIALS
    ========================================================================== */
