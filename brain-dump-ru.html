@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="ru" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Руководство по ежедневной выгрузке мыслей (Brain Dump) | Асаф Моран</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/accessibility.css">
+  <style>
+    /* ==========================================================================
+       DESIGN SYSTEM: LIGHT EDITION: NIGHT & BRASS
+       ========================================================================== */
+    :root {
+      --bg-base: #FBF9F5;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F5F1E8;
+      --bg-brass-wash: #FAF4E6;
+      --bg-quote: #F8F5EE;
+
+      --night-primary: #0F172A;
+      --night-body: #1E293B;
+      --night-secondary: #475569;
+      --night-muted: #64748B;
+      --night-chip: #152238;
+
+      --brass-dark: #785415;
+      --brass-core: #9E7428;
+      --brass-rich: #B88E3E;
+      --brass-light: #D4AF37;
+      --brass-pale: #EED79D;
+      --brass-border: #DECFAA;
+      --brass-border-subtle: rgba(184, 142, 62, 0.22);
+      --brass-glow: rgba(184, 142, 62, 0.12);
+
+      --grad-brass: linear-gradient(135deg, #7A5716 0%, #B88E3E 50%, #9E7428 100%);
+      --grad-brass-badge: linear-gradient(135deg, #FAF4E6 0%, #F5EBCE 100%);
+      --grad-night-badge: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-xl: 26px;
+      --shadow-soft: 0 4px 20px -2px rgba(15, 23, 42, 0.05), 0 2px 6px rgba(184, 142, 62, 0.06);
+      --shadow-card: 0 10px 30px -4px rgba(15, 23, 42, 0.06), 0 2px 8px rgba(184, 142, 62, 0.08);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+      background-color: var(--bg-base);
+      color: var(--night-body);
+    }
+
+    body {
+      font-family: "Heebo", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.75;
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse 90% 50% at 50% -5%, #F5EEE1 0%, transparent 70%),
+        radial-gradient(circle at 10% 40%, rgba(184, 142, 62, 0.04) 0%, transparent 40%),
+        var(--bg-base);
+      padding: 2.5rem 1.25rem 5rem;
+      position: relative;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image: radial-gradient(rgba(184, 142, 62, 0.12) 1px, transparent 1px);
+      background-size: 32px 32px;
+      opacity: 0.45;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 800px;
+      margin-inline: auto;
+    }
+
+    .top-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--brass-border);
+      color: var(--brass-dark);
+      padding: 0.45rem 1rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--shadow-soft);
+      transition: all 0.2s ease;
+      font-family: inherit;
+      text-decoration: none;
+    }
+
+    .action-btn:hover {
+      background: var(--bg-brass-wash);
+      border-color: var(--brass-rich);
+      transform: translateY(-1px);
+    }
+
+    .action-btn.btn-outline {
+      color: var(--night-secondary);
+      border-color: #CBD5E1;
+    }
+    .action-btn.btn-outline:hover {
+      background: #F1F5F9;
+      color: var(--night-primary);
+      border-color: #94A3B8;
+    }
+
+    .physical-notice {
+      background: linear-gradient(135deg, #FFFDF8 0%, #FAF4E5 100%);
+      border: 1.5px solid var(--brass-rich);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.4rem;
+      margin-bottom: 2rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      box-shadow: 0 4px 15px rgba(184, 142, 62, 0.1);
+    }
+
+    .notice-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: var(--night-primary);
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.2);
+    }
+
+    .notice-text {
+      font-size: 0.96rem;
+      color: var(--night-primary);
+      line-height: 1.55;
+    }
+
+    .guide-header {
+      text-align: center;
+      margin-bottom: 2.75rem;
+    }
+
+    .header-sub-tag {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--brass-dark);
+      margin-bottom: 0.6rem;
+    }
+
+    .guide-title {
+      font-family: "Heebo", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: clamp(2.1rem, 5vw, 2.9rem);
+      font-weight: 900;
+      line-height: 1.2;
+      color: var(--night-primary);
+      margin-bottom: 1.25rem;
+      letter-spacing: -0.01em;
+    }
+
+    .guide-title span {
+      background: var(--grad-brass);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: inline-block;
+    }
+
+    .lead-manifesto {
+      font-size: 1.15rem;
+      line-height: 1.8;
+      color: var(--night-secondary);
+      max-width: 700px;
+      margin-inline: auto;
+      font-weight: 400;
+    }
+
+    .lead-manifesto strong {
+      color: var(--night-primary);
+      font-weight: 700;
+    }
+
+    .section-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--brass-border);
+      border-radius: var(--radius-lg);
+      padding: 2.2rem;
+      margin-bottom: 2.2rem;
+      box-shadow: var(--shadow-card);
+      position: relative;
+    }
+
+    .section-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      margin-bottom: 1.5rem;
+      padding-bottom: 0.9rem;
+      border-bottom: 1px solid var(--brass-border-subtle);
+    }
+
+    .section-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: var(--bg-brass-wash);
+      border: 1px solid var(--brass-border);
+      color: var(--brass-dark);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .section-title {
+      font-family: "Heebo", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--night-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .principles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.4rem;
+    }
+
+    .principle-item {
+      background: var(--bg-base);
+      border: 1px solid var(--brass-border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1.3rem;
+      transition: all 0.25s ease;
+    }
+
+    .principle-item:hover {
+      border-color: var(--brass-rich);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .principle-header {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .brass-bullet {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--brass-rich);
+      box-shadow: 0 0 6px rgba(184, 142, 62, 0.5);
+      flex-shrink: 0;
+    }
+
+    .principle-name {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--night-primary);
+    }
+
+    .principle-desc {
+      font-size: 0.95rem;
+      color: var(--night-secondary);
+      line-height: 1.6;
+    }
+
+    .tip-card {
+      background: var(--bg-brass-wash);
+      border: 1.5px dashed var(--brass-rich);
+      border-radius: var(--radius-md);
+      padding: 1.4rem 1.6rem;
+      margin-bottom: 2.2rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 1.25rem;
+    }
+
+    .tip-label {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--brass-dark);
+      margin-bottom: 0.35rem;
+    }
+
+    .tip-content {
+      font-size: 0.95rem;
+      color: var(--night-body);
+      line-height: 1.65;
+    }
+
+    .protocol-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .step-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.2rem;
+      background: var(--bg-base);
+      border: 1px solid var(--brass-border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1.25rem 1.4rem;
+    }
+
+    .step-medallion {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--grad-brass);
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+      box-shadow: 0 3px 10px rgba(184, 142, 62, 0.3);
+    }
+
+    .step-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--night-primary);
+      margin-bottom: 0.25rem;
+    }
+
+    .step-text {
+      font-size: 0.95rem;
+      color: var(--night-secondary);
+      line-height: 1.6;
+    }
+
+    .timer-widget {
+      background: linear-gradient(180deg, #FFFFFF 0%, #FAF6EE 100%);
+      border: 2px solid var(--brass-rich);
+      border-radius: var(--radius-lg);
+      padding: 2.2rem 1.5rem;
+      text-align: center;
+      box-shadow: 0 8px 30px rgba(184, 142, 62, 0.12);
+      margin-top: 1.5rem;
+    }
+
+    .timer-header-note {
+      font-size: 0.92rem;
+      color: var(--night-muted);
+      margin-bottom: 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      font-weight: 600;
+    }
+
+    .timer-presets {
+      display: flex;
+      justify-content: center;
+      gap: 0.6rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .preset-chip {
+      padding: 0.35rem 0.95rem;
+      border-radius: 99px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      background: var(--bg-surface);
+      border: 1px solid var(--brass-border);
+      color: var(--night-secondary);
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .preset-chip.active {
+      background: var(--night-primary);
+      color: #FFFFFF;
+      border-color: var(--night-primary);
+    }
+
+    .timer-display {
+      font-family: "Heebo", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: clamp(3.2rem, 7vw, 4.2rem);
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      color: var(--night-primary);
+      margin-bottom: 1.15rem;
+      line-height: 1;
+    }
+
+    .timer-controls {
+      display: flex;
+      justify-content: center;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .timer-btn {
+      padding: 0.6rem 1.6rem;
+      border-radius: 99px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .timer-btn.primary {
+      background: var(--grad-brass);
+      border: none;
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(184, 142, 62, 0.3);
+    }
+
+    .timer-btn.primary:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .timer-btn.secondary {
+      background: var(--bg-surface);
+      border: 1px solid var(--brass-border);
+      color: var(--night-primary);
+    }
+
+    .example-box {
+      background: var(--bg-quote);
+      border-left: 3px solid var(--brass-rich);
+      border-radius: var(--radius-sm);
+      padding: 1.25rem 1.4rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .example-label {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--brass-dark);
+      margin-bottom: 0.45rem;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .example-quote {
+      font-size: 0.96rem;
+      color: var(--night-body);
+      line-height: 1.7;
+      font-style: italic;
+    }
+
+    .psych-points {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.3rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .psych-card {
+      background: var(--bg-base);
+      border: 1px solid var(--brass-border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1.35rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .psych-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--bg-surface);
+      border: 1px solid var(--brass-border);
+      color: var(--brass-rich);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .psych-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--night-primary);
+      margin-bottom: 0.3rem;
+    }
+
+    .psych-text {
+      font-size: 0.92rem;
+      color: var(--night-secondary);
+      line-height: 1.6;
+    }
+
+    .closing-box {
+      background: linear-gradient(135deg, #FAF4E5 0%, #F5E8C7 100%);
+      border: 1px solid var(--brass-rich);
+      border-radius: var(--radius-md);
+      padding: 1.15rem 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .closing-text {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--brass-dark);
+      line-height: 1.5;
+    }
+
+    .site-footer {
+      margin-top: 3.5rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--brass-border-subtle);
+      text-align: center;
+    }
+
+    .copyright-box {
+      max-width: 650px;
+      margin-inline: auto;
+      font-size: 0.88rem;
+      color: var(--night-muted);
+      line-height: 1.65;
+    }
+
+    .copyright-head {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      font-weight: 700;
+      color: var(--night-primary);
+      margin-bottom: 0.4rem;
+    }
+
+    .copyright-legal {
+      font-size: 0.82rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .copyright-legal a {
+      color: var(--brass-dark);
+      text-decoration: underline;
+    }
+
+    .disclaimer-note {
+      font-size: 0.78rem;
+      color: var(--night-muted);
+    }
+
+    /* Print Styles */
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        padding: 0 !important;
+        color: #000000 !important;
+      }
+      body::before, .top-actions, .timer-widget, .lang {
+        display: none !important;
+      }
+      .section-card {
+        border: 1px solid #CCCCCC !important;
+        box-shadow: none !important;
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+  <script src="assets/js/guide-guard.js"></script>
+</head>
+
+<body>
+  <main class="container">
+    <div class="top-actions">
+      <div style="display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap;">
+        <a href="index.html#guide" class="action-btn btn-outline back-guides-link">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+          <span data-i18n="back.guides">К руководствам</span>
+        </a>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:0.65rem;">
+        <!-- Language Switcher -->
+        <div class="lang">
+          <button type="button" class="lang__btn" data-lang-toggle aria-expanded="false" aria-haspopup="true" aria-label="Выбор языка">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;fill:currentColor;"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.9 6h-2.6a15.6 15.6 0 0 0-1.4-3.6A8 8 0 0 1 18.9 8zM12 4c.7 1 1.3 2.4 1.7 4h-3.4c.4-1.6 1-3 1.7-4zM4.3 14a8 8 0 0 1 0-4h3a17.7 17.7 0 0 0 0 4h-3zm.8 2h2.6c.3 1.3.8 2.5 1.4 3.6A8 8 0 0 1 5.1 16zm2.6-8H5.1a8 8 0 0 1 4-3.6A15.6 15.6 0 0 0 7.7 8zM12 20c-.7-1-1.3-2.4-1.7-4h3.4c-.4 1.6-1 3-1.7 4zm2.1-6H9.9a15.6 15.6 0 0 1 0-4h4.2a15.6 15.6 0 0 1 0 4zm.8 5.6c.6-1.1 1.1-2.3 1.4-3.6h2.6a8 8 0 0 1-4 3.6zm1.8-5.6a17.7 17.7 0 0 0 0-4h3a8 8 0 0 1 0 4h-3z"/></svg>
+            <span data-lang-current>Русский</span>
+          </button>
+          <div class="lang__menu" data-lang-menu data-open="false" role="menu">
+            <button type="button" class="lang__opt" data-lang-opt="he" role="menuitem" lang="he"><span class="flag" aria-hidden="true">🇮🇱</span> עברית</button>
+            <button type="button" class="lang__opt" data-lang-opt="en" role="menuitem" lang="en"><span class="flag" aria-hidden="true">🇬🇧</span> English</button>
+            <button type="button" class="lang__opt" data-lang-opt="ru" role="menuitem" lang="ru"><span class="flag" aria-hidden="true">🇷🇺</span> Русский</button>
+            <button type="button" class="lang__opt" data-lang-opt="ar" role="menuitem" lang="ar"><span class="flag" aria-hidden="true">🇸🇦</span> العربية</button>
+            <button type="button" class="lang__opt" data-lang-opt="fr" role="menuitem" lang="fr"><span class="flag" aria-hidden="true">🇫🇷</span> Français</button>
+            <p class="lang__note" data-i18n="lang.note">Обратите внимание: индивидуальные коучинг-сессии проводятся только на иврите.</p>
+          </div>
+        </div>
+
+        <button class="action-btn" onclick="window.print()" title="Распечатать или сохранить в PDF">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect x="6" y="14" width="12" height="8"></rect>
+          </svg>
+          <span data-i18n="print.btn">Печать / PDF</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mandatory Physical Paper Notice -->
+    <div class="physical-notice">
+      <div class="notice-icon" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
+          <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
+          <path d="M2 2l7.586 7.586"></path>
+          <circle cx="11" cy="11" r="2"></circle>
+        </svg>
+      </div>
+      <div class="notice-text">
+        <strong data-i18n="bd.notice_strong">Золотое правило: выгрузка мыслей выполняется исключительно от руки на настоящей бумаге.</strong>
+        <span data-i18n="bd.notice_body">Никаких экранов, клавиатур или заметок в телефоне. Физический контакт руки, ручки, волокон бумаги и последующее выбрасывание в корзину - это суть данного протокола.</span>
+      </div>
+    </div>
+
+    <!-- Header / Hero -->
+    <header class="guide-header">
+      <span class="header-sub-tag">Протокол ментальной гигиены</span>
+      <h1 class="guide-title">Ежедневная выгрузка мыслей <span>(Brain Dump)</span></h1>
+      <p class="lead-manifesto">
+        Ежедневная выгрузка мыслей (Brain Dump) - это <strong>протокол ментальной гигиены</strong> с единственной целью: 
+        <strong>механический, односторонний сброс</strong> когнитивной нагрузки из мозга прямо на бумагу, 
+        при абсолютной уверенности, что этот лист будет немедленно уничтожен, и никто - включая вас самих - больше никогда его не прочтет.
+      </p>
+    </header>
+
+    <!-- Core Principles -->
+    <section class="section-card">
+      <div class="section-title-wrap">
+        <div class="section-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+          </svg>
+        </div>
+        <h2 class="section-title">Базовые принципы выгрузки</h2>
+      </div>
+
+      <div class="principles-grid">
+        <article class="principle-item">
+          <div class="principle-header">
+            <span class="brass-bullet"></span>
+            <h3 class="principle-name">Механическое письмо без фильтров</h3>
+          </div>
+          <p class="principle-desc">
+            Выплескивайте на бумагу любую мысль, суждение, раздражение, тревогу или чепуху, проносящуюся в голове, именно в том сыром виде, в каком она возникает.
+          </p>
+        </article>
+
+        <article class="principle-item">
+          <div class="principle-header">
+            <span class="brass-bullet"></span>
+            <h3 class="principle-name">Ноль критики и редактирования</h3>
+          </div>
+          <p class="principle-desc">
+            Не нужно ставить знаки препинания, исправлять ошибки, красиво формулировать или соблюдать логику. Это не литература и не личный дневник.
+          </p>
+        </article>
+
+        <article class="principle-item">
+          <div class="principle-header">
+            <span class="brass-bullet"></span>
+            <h3 class="principle-name">Строгий запрет перечитывания</h3>
+          </div>
+          <p class="principle-desc">
+            Взгляд не возвращается назад, чтобы прочесть написанное. Цель - выгрузить наружу, а не перерабатывать или анализировать.
+          </p>
+        </article>
+
+        <article class="principle-item">
+          <div class="principle-header">
+            <span class="brass-bullet"></span>
+            <h3 class="principle-name">Полное уничтожение</h3>
+          </div>
+          <p class="principle-desc">
+            Как только ручка отрывается от бумаги, лист вырывается, сминается или рвется и летит прямо в корзину для мусора. Сам жест выбрасывания посылает нервной системе сигнал: петля закрыта.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Spiral Notebook Tip -->
+    <aside class="tip-card">
+      <div class="tip-body">
+        <h3 class="tip-label">Практический совет: тетрадь на пружине</h3>
+        <p class="tip-content">
+          Рекомендуется завести простую тетрадь на спирали. Металлическая пружина позволяет легко и быстро вырывать страницы одним движением, не разрушая блок, делая ритуал выбрасывания автоматическим и освобождающим.
+        </p>
+      </div>
+    </aside>
+
+    <!-- Step-by-Step Protocol -->
+    <section class="section-card">
+      <div class="section-title-wrap">
+        <div class="section-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="10" y1="6" x2="21" y2="6"></line>
+            <line x1="10" y1="12" x2="21" y2="12"></line>
+            <line x1="10" y1="18" x2="21" y2="18"></line>
+            <polyline points="3 6 4 7 6 5"></polyline>
+            <polyline points="3 12 4 13 6 11"></polyline>
+            <polyline points="3 18 4 19 6 17"></polyline>
+          </svg>
+        </div>
+        <h2 class="section-title">Пошаговый протокол выполнения</h2>
+      </div>
+
+      <div class="protocol-steps">
+        <div class="step-card">
+          <div class="step-medallion">1</div>
+          <div class="step-body">
+            <h3 class="step-title">Четко заданное время</h3>
+            <p class="step-text">
+              Поставьте таймер на 5-10 минут (утром, чтобы разгрузить голову перед началом работы, или вечером, чтобы успокоить ум).
+            </p>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-medallion">2</div>
+          <div class="step-body">
+            <h3 class="step-title">Непрерывное движение руки</h3>
+            <p class="step-text">
+              Пишите непрерывно, не отрывая ручки от листа. Если мысль застопорилась, пишите снова и снова: <code>Мне нечего писать, мне нечего писать</code>, пока следующая мысль не всплывет сама.
+            </p>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-medallion">3</div>
+          <div class="step-body">
+            <h3 class="step-title">Вырывание и уничтожение</h3>
+            <p class="step-text">
+              По сигналу таймера вырвите лист из пружины, сомните или разорвите его и отправьте прямо в корзину для мусора.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Desk Writing Timer Widget -->
+      <div class="timer-widget">
+        <div class="timer-header-note">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="var(--brass-dark)">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="12 6 12 12 16 14"></polyline>
+          </svg>
+          <span>Настольный таймер для письма - установите время, отложите экран и пишите ручкой на бумаге:</span>
+        </div>
+
+        <div class="timer-presets">
+          <button class="preset-chip active" id="chip5" onclick="setTimerDuration(5)">5 минут</button>
+          <button class="preset-chip" id="chip7" onclick="setTimerDuration(7)">7 минут</button>
+          <button class="preset-chip" id="chip10" onclick="setTimerDuration(10)">10 минут</button>
+        </div>
+
+        <div class="timer-display" id="timerDisplay">05:00</div>
+
+        <div class="timer-controls">
+          <button class="timer-btn primary" id="timerToggle" onclick="toggleTimer()">Начать сессию письма</button>
+          <button class="timer-btn secondary" onclick="resetTimer()">Сброс</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Examples -->
+    <section class="section-card">
+      <div class="section-title-wrap">
+        <div class="section-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+            <polyline points="10 9 9 9 8 9"></polyline>
+          </svg>
+        </div>
+        <h2 class="section-title">Примеры того, как выглядит выгрузка на бумаге</h2>
+      </div>
+
+      <div class="example-box">
+        <h3 class="example-label">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" color="var(--brass-dark)">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+          Пример 1: Операционная перегрузка и давящие задачи
+        </h3>
+        <blockquote class="example-quote">
+          Как же надоели эти бесконечные звонки, почему всем нужно всё одновременно. Надо позвонить бухгалтеру, но у меня нет сил его слушать. Когда я успею закончить презентацию? Это висит надо мной как бетонная плита. В голове каша, кофе уже не спасает. Забыл купить молоко. Почему я вечно откладываю всё на последний момент? Оставьте меня в покое хотя бы сегодня.
+        </blockquote>
+      </div>
+
+      <div class="example-box">
+        <h3 class="example-label">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" color="var(--brass-dark)">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+          Пример 2: Сброс гнева, внутренней критики и раздражения
+        </h3>
+        <blockquote class="example-quote">
+          Я так зол на то, как закончилась эта встреча. Я выглядел жалко, просто промолчал и не сказал то, что думал на самом деле. Ненавижу в себе эту реакцию. Вечно доходит задним умом, как надо было ответить. Чувствую дикое бессилие. Всё бесит, даже гудение кондиционера. Отпусти это уже, отпусти, отпусти. Нет сил притворяться, что всё отлично.
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- Psychology of the Wastebasket -->
+    <section class="section-card">
+      <div class="section-title-wrap">
+        <div class="section-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          </svg>
+        </div>
+        <h2 class="section-title">Психологический механизм мусорной корзины</h2>
+      </div>
+
+      <p style="margin-bottom: 1.25rem; font-size: 1.05rem; color: var(--night-primary); font-weight: 600;">
+        Когда подсознание твердо знает, что лист будет уничтожен через несколько минут:
+      </p>
+
+      <div class="psych-points">
+        <div class="psych-card">
+          <div class="psych-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+          </div>
+          <div>
+            <h3 class="psych-title">Снимается защитный барьер</h3>
+            <p class="psych-text">
+              Нет страха, что кто-то найдет записи или осудит их. Это открывает доступ к <strong>радикальной честности</strong>, недостижимой ни в каком другом формате.
+            </p>
+          </div>
+        </div>
+
+        <div class="psych-card">
+          <div class="psych-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
+            </svg>
+          </div>
+          <div>
+            <h3 class="psych-title">Разгружается оперативная память (Working Memory)</h3>
+            <p class="psych-text">
+              Мозг перестает удерживать мысли в открытых петлях, боясь их забыть. Физическая фиксация успокаивает внутреннюю тревожность и дарит моментальную ясность.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="closing-box">
+        <span class="closing-icon" role="img" aria-label="sparkles">✨</span>
+        <p class="closing-text">
+          Выделите себе 10 минут в конце каждого дня с таймером и позвольте мозгу сбросить напряжение. Вы скажете мне спасибо 😊
+        </p>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="copyright-box">
+        <div class="copyright-head">
+          <span class="copyright-badge" aria-label="copyright">&copy;</span>
+          <span class="copyright-holder">Все права защищены: Асаф Моран &middot; <a href="index.html">asafmoran.co.il</a></span>
+        </div>
+        <p class="copyright-legal">
+          Запрещается копировать, распространять, публиковать или передавать любые материалы без предварительного письменного согласия Асафа Морана через <a href="index.html#contact">страницу контактов на сайте</a>.
+        </p>
+        <p class="disclaimer-note">
+          Данное руководство является инструментом личной ментальной гигиены и не заменяет медицинскую или психологическую помощь.
+        </p>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    var totalSeconds = 5 * 60;
+    var remainingSeconds = totalSeconds;
+    var timerInterval = null;
+    var isRunning = false;
+
+    var displayEl = document.getElementById("timerDisplay");
+    var toggleBtn = document.getElementById("timerToggle");
+
+    function updateDisplay() {
+      var mins = Math.floor(remainingSeconds / 60);
+      var secs = remainingSeconds % 60;
+      displayEl.textContent = 
+        (mins < 10 ? "0" : "") + mins + ":" + 
+        (secs < 10 ? "0" : "") + secs;
+    }
+
+    function setTimerDuration(mins) {
+      if (isRunning) toggleTimer();
+      totalSeconds = mins * 60;
+      remainingSeconds = totalSeconds;
+      updateDisplay();
+
+      document.getElementById("chip5").classList.remove("active");
+      document.getElementById("chip7").classList.remove("active");
+      document.getElementById("chip10").classList.remove("active");
+
+      var currentChip = document.getElementById("chip" + mins);
+      if (currentChip) currentChip.classList.add("active");
+    }
+
+    function toggleTimer() {
+      if (isRunning) {
+        clearInterval(timerInterval);
+        isRunning = false;
+        toggleBtn.textContent = "Продолжить";
+      } else {
+        if (remainingSeconds <= 0) remainingSeconds = totalSeconds;
+        isRunning = true;
+        toggleBtn.textContent = "Пауза";
+        timerInterval = setInterval(function () {
+          remainingSeconds--;
+          updateDisplay();
+          if (remainingSeconds <= 0) {
+            clearInterval(timerInterval);
+            isRunning = false;
+            toggleBtn.textContent = "Готово! Вырвите лист и выбросьте";
+          }
+        }, 1000);
+      }
+    }
+
+    function resetTimer() {
+      clearInterval(timerInterval);
+      isRunning = false;
+      remainingSeconds = totalSeconds;
+      updateDisplay();
+      toggleBtn.textContent = "Начать сессию письма";
+    }
+  </script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/accessibility.js"></script>
+  <script src="assets/js/i18n.js"></script>
+</body>
+</html>

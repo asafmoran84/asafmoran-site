@@ -1,5 +1,5 @@
 /**
- * asafmoran.co.il — Accessible Toolbar Script (ת"י 5568 / WCAG 2.1 AA)
+ * asafmoran.co.il - Accessible Toolbar Script (ת"י 5568 / WCAG 2.1 AA)
  * Fully modular, keyboard accessible, persistent, and multilingual (HE, EN, RU, AR, FR).
  */
 
@@ -151,6 +151,7 @@
         }
       }
     } catch (e) {}
+    state.lang = 'he';
   }
 
   function savePrefs() {
@@ -218,12 +219,9 @@
     setBtnActive('a11y-btn-cursor-white', state.cursor === 'white');
 
     // Update strings based on current toolbar language
-    var t = I18N[state.lang] || I18N.he;
-    var langSelect = document.getElementById('a11y-lang-select');
-    if (langSelect) langSelect.value = state.lang;
+    var t = I18N.he;
 
     setText('a11y-text-title', t.toolbarTitle);
-    setText('a11y-text-lang-label', t.langLabel);
     setText('a11y-text-text-size', t.textSize);
     setText('a11y-text-contrast', t.contrastTitle);
     setText('a11y-text-display', t.displayTitle);
@@ -294,17 +292,6 @@
       '  <button type="button" class="a11y-close-btn" id="a11y-close" aria-label="סגירה">',
       '    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>',
       '  </button>',
-      '</div>',
-
-      '<div class="a11y-lang-bar">',
-      '  <span class="a11y-lang-label" id="a11y-text-lang-label">שפת סרגל:</span>',
-      '  <select class="a11y-lang-select" id="a11y-lang-select">',
-      '    <option value="he">עברית</option>',
-      '    <option value="en">English</option>',
-      '    <option value="ru">Русский</option>',
-      '    <option value="ar">العربية</option>',
-      '    <option value="fr">Français</option>',
-      '  </select>',
       '</div>',
 
       '<div class="a11y-body">',
@@ -442,19 +429,6 @@
       }
     });
 
-    // Language select in toolbar
-    var langSelect = document.getElementById('a11y-lang-select');
-    if (langSelect) {
-      langSelect.addEventListener('change', function (e) {
-        state.lang = e.target.value;
-        savePrefs();
-        updateUI();
-        if (typeof window.setSiteLanguage === 'function') {
-          window.setSiteLanguage(state.lang);
-        }
-      });
-    }
-
     // Zoom Buttons
     addClick('a11y-btn-zoom-in', function () {
       if (state.fontSize === 'normal') state.fontSize = 'lg';
@@ -546,13 +520,11 @@
     applyState();
   }
 
-  // Global API to sync language
-  window.setA11yToolbarLanguage = function (newLang) {
-    if (I18N[newLang] && state.lang !== newLang) {
-      state.lang = newLang;
-      savePrefs();
-      updateUI();
-    }
+  // Global API to sync language (locked to Hebrew)
+  window.setA11yToolbarLanguage = function () {
+    state.lang = 'he';
+    savePrefs();
+    updateUI();
   };
 
   // Self-boot

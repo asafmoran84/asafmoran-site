@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ספריית וידאו ותוכן מעשי | אסף מורן</title>
+<meta name="description" content="ספריית סרטונים והדרכות מעשיות של אסף מורן - תכנים בפירוק ערפל מחשבתי, קבלת החלטות, ובניית ביטחון עצמי וחוסן פנימי.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://asafmoran.co.il/videos.html">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#14313B">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/accessibility.css">
+<style>
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-text-main);
+    font-family: "Heebo", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+
+  .videos-header {
+    padding-block: 3.5rem 2rem;
+    text-align: center;
+  }
+
+  .videos-title {
+    font-size: clamp(2.2rem, 5vw, 3rem);
+    font-weight: 800;
+    color: var(--color-primary);
+    margin-bottom: 0.85rem;
+    line-height: 1.2;
+  }
+
+  .videos-lead {
+    font-size: 1.15rem;
+    color: var(--color-text-muted);
+    max-width: 720px;
+    margin-inline: auto;
+    line-height: 1.7;
+    margin-bottom: 2.25rem;
+  }
+
+  /* Filter Navigation Bar */
+  .filter-bar {
+    display: flex;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-bottom: 3rem;
+    flex-wrap: wrap;
+  }
+
+  .filter-pill {
+    padding: 0.7rem 1.4rem;
+    border-radius: var(--radius-pill);
+    border: 1.5px solid var(--color-border);
+    background: var(--color-surface);
+    color: var(--color-text-main);
+    font-weight: 600;
+    font-size: 0.96rem;
+    cursor: pointer;
+    transition: var(--transition);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: inherit;
+  }
+
+  .filter-pill:hover {
+    border-color: var(--color-primary);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .filter-pill.is-active {
+    background: var(--color-primary);
+    color: #FFFFFF;
+    border-color: var(--color-primary);
+    box-shadow: 0 4px 14px rgba(20, 49, 59, 0.2);
+  }
+
+  .filter-pill.is-active.pill--mentoring {
+    background: linear-gradient(135deg, #785415 0%, #B88E3E 100%);
+    border-color: #B88E3E;
+  }
+
+  .filter-pill .pill-count {
+    display: inline-block;
+    padding: 0.15rem 0.55rem;
+    border-radius: var(--radius-pill);
+    font-size: 0.8rem;
+    background: rgba(0, 0, 0, 0.08);
+    color: inherit;
+    font-weight: 700;
+  }
+
+  .filter-pill.is-active .pill-count {
+    background: rgba(255, 255, 255, 0.25);
+    color: #FFFFFF;
+  }
+
+  /* Video Grid */
+  .videos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 2rem;
+    max-width: 1140px;
+    margin-inline: auto;
+    margin-bottom: 4.5rem;
+  }
+
+  .video-card {
+    background: var(--color-surface);
+    border: 1.5px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    transition: var(--transition);
+    position: relative;
+  }
+
+  .video-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--color-primary);
+    box-shadow: var(--shadow-md);
+  }
+
+  .video-thumb {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #14313B;
+    overflow: hidden;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .video-thumb-gradient {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(20, 49, 59, 0.85) 0%, rgba(31, 78, 91, 0.75) 100%);
+    transition: var(--transition);
+  }
+
+  .video-thumb-gradient.mentoring {
+    background: linear-gradient(135deg, rgba(40, 28, 10, 0.88) 0%, rgba(120, 84, 21, 0.8) 100%);
+  }
+
+  .video-card:hover .video-thumb-gradient {
+    opacity: 0.9;
+  }
+
+  .video-play-btn {
+    position: relative;
+    z-index: 2;
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background: #FFFFFF;
+    color: var(--color-primary);
+    display: grid;
+    place-items: center;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+    transition: var(--transition);
+  }
+
+  .video-card:hover .video-play-btn {
+    transform: scale(1.12);
+    background: var(--color-accent);
+    color: var(--color-primary-dark);
+  }
+
+  .video-thumb-meta {
+    position: absolute;
+    bottom: 0.75rem;
+    right: 0.75rem;
+    left: 0.75rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 2;
+  }
+
+  .video-duration {
+    background: rgba(0, 0, 0, 0.7);
+    color: #FFFFFF;
+    padding: 0.2rem 0.55rem;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    direction: ltr;
+  }
+
+  .video-thumb-topic {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.78rem;
+    font-weight: 500;
+  }
+
+  .video-content {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+  }
+
+  .video-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.25rem 0.75rem;
+    border-radius: var(--radius-pill);
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin-bottom: 0.85rem;
+    align-self: flex-start;
+  }
+
+  .video-tag.tag--coaching {
+    background: #E8F1F3;
+    color: #14313B;
+    border: 1px solid #C4D9DE;
+  }
+
+  .video-tag.tag--mentoring {
+    background: #FAF4E5;
+    color: #785415;
+    border: 1px solid #E8DCC4;
+  }
+
+  .video-title {
+    font-size: 1.22rem;
+    font-weight: 800;
+    color: var(--color-primary);
+    margin-bottom: 0.65rem;
+    line-height: 1.35;
+  }
+
+  .video-desc {
+    font-size: 0.94rem;
+    color: var(--color-text-muted);
+    line-height: 1.65;
+    margin-bottom: 1.25rem;
+    flex-grow: 1;
+  }
+
+  .video-footer-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 1rem;
+    border-top: 1px solid var(--color-border);
+    margin-top: auto;
+  }
+
+  .video-watch-btn {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    transition: var(--transition);
+    font-family: inherit;
+  }
+
+  .video-watch-btn:hover {
+    color: var(--color-accent-dark);
+  }
+
+  .video-track-link {
+    font-size: 0.84rem;
+    color: var(--color-text-dim);
+    text-decoration: none;
+    transition: var(--transition);
+  }
+
+  .video-track-link:hover {
+    color: var(--color-primary);
+    text-decoration: underline;
+  }
+
+  /* Synergy Promo Banner */
+  .synergy-banner {
+    background: linear-gradient(135deg, #FAF8F5 0%, #F5EFE6 100%);
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: 2.75rem 2rem;
+    max-width: 1140px;
+    margin-inline: auto;
+    margin-bottom: 4.5rem;
+    text-align: center;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .synergy-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.35rem 0.9rem;
+    border-radius: var(--radius-pill);
+    background: #FFFFFF;
+    color: var(--color-primary);
+    font-size: 0.86rem;
+    font-weight: 700;
+    border: 1px solid var(--color-border);
+    margin-bottom: 1.25rem;
+  }
+
+  .synergy-banner h2 {
+    font-size: clamp(1.6rem, 3.5vw, 2.1rem);
+    font-weight: 800;
+    color: var(--color-primary);
+    margin-bottom: 0.85rem;
+  }
+
+  .synergy-banner p {
+    font-size: 1.05rem;
+    color: var(--color-text-muted);
+    max-width: 780px;
+    margin-inline: auto;
+    line-height: 1.7;
+    margin-bottom: 2rem;
+  }
+
+  .synergy-actions {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  /* Video Modal Overlay */
+  .video-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 25, 30, 0.78);
+    backdrop-filter: blur(6px);
+    z-index: 9999;
+    display: none;
+    place-items: center;
+    padding: 1.5rem;
+  }
+
+  .video-modal-overlay.is-open {
+    display: grid;
+  }
+
+  .video-modal-box {
+    background: #FFFFFF;
+    border-radius: var(--radius-lg);
+    max-width: 760px;
+    width: 100%;
+    overflow: hidden;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+    position: relative;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .video-modal-close {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.5);
+    color: #FFFFFF;
+    border: none;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    z-index: 10;
+    transition: var(--transition);
+  }
+
+  .video-modal-close:hover {
+    background: rgba(0, 0, 0, 0.8);
+    transform: scale(1.1);
+  }
+
+  .modal-player-frame {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #14313B;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #FFFFFF;
+    position: relative;
+    padding: 2rem;
+    text-align: center;
+  }
+
+  .modal-player-frame svg.play-preview-icon {
+    width: 72px;
+    height: 72px;
+    fill: var(--color-accent);
+    margin-bottom: 1rem;
+    filter: drop-shadow(0 4px 12px rgba(0,0,0,0.4));
+  }
+
+  .modal-player-frame h3 {
+    font-size: 1.35rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+  }
+
+  .modal-player-frame p {
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.8);
+    max-width: 500px;
+    line-height: 1.5;
+  }
+
+  .modal-body {
+    padding: 1.75rem 2rem;
+    overflow-y: auto;
+  }
+
+  .modal-body h4 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    margin-bottom: 0.75rem;
+  }
+
+  .modal-takeaways {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1.5rem 0;
+  }
+
+  .modal-takeaways li {
+    padding-inline-start: 1.75rem;
+    position: relative;
+    margin-bottom: 0.65rem;
+    color: var(--color-text-main);
+    line-height: 1.6;
+    font-size: 0.96rem;
+  }
+
+  .modal-takeaways li::before {
+    content: "✓";
+    position: absolute;
+    right: 0;
+    color: var(--color-accent-dark);
+    font-weight: 800;
+  }
+
+  [dir="ltr"] .modal-takeaways li::before {
+    right: auto;
+    left: 0;
+  }
+
+  .modal-actions {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    flex-wrap: wrap;
+    padding-top: 1rem;
+    border-top: 1px solid var(--color-border);
+  }
+</style>
+</head>
+
+<body>
+<a class="skip-link" href="#main" data-i18n="skip">דילוג לתוכן הראשי</a>
+
+<!-- Header -->
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="מעבר לעמוד הבית">
+      <span class="brand__text">
+        <span class="brand__name" data-i18n="brand.name">אסף מורן</span>
+      </span>
+    </a>
+
+    <div class="header-actions" style="margin-inline-start:auto;">
+      <a href="index.html" class="btn btn--ghost" style="padding:0.45rem 1.1rem;font-size:0.9rem;" data-i18n="videos.back_home">
+        &larr; חזרה לעמוד הבית
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <!-- כותרת ראשית -->
+  <section class="videos-header">
+    <span class="hero__badge" style="margin-inline:auto;">
+      <span class="dot" aria-hidden="true"></span>
+      <span data-i18n="videos.badge">ספריית תוכן והדרכות מעשיות</span>
+    </span>
+
+    <h1 class="videos-title" data-i18n="videos.title">תובנות, עקרונות וכלים לצמיחה</h1>
+    <p class="videos-lead" data-i18n="videos.lead">
+      ספריית וידאו מעשית המשלבת שני עולמות המשלימים זה את זה: 
+      אימון אישי לפירוק ערפל מחשבתי וקבלת החלטות, לצד מנטורינג ממוקד לביטחון עצמי וחוסן פנימי.
+    </p>
+
+    <!-- סינון מובנה: הכל / אימון / מנטורינג לביטחון עצמי -->
+    <div class="filter-bar" role="tablist" aria-label="סינון קטגוריות סרטונים">
+      <button type="button" class="filter-pill is-active" data-filter="all" role="tab" aria-selected="true" id="tab-all">
+        <span data-i18n="videos.filter_all">הכל</span>
+        <span class="pill-count">8</span>
+      </button>
+
+      <button type="button" class="filter-pill" data-filter="coaching" role="tab" aria-selected="false" id="tab-coaching">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+        <span data-i18n="videos.filter_coaching">אימון אישי לבהירות</span>
+        <span class="pill-count">4</span>
+      </button>
+
+      <button type="button" class="filter-pill pill--mentoring" data-filter="mentoring" role="tab" aria-selected="false" id="tab-mentoring">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <span data-i18n="videos.filter_mentoring">מנטורינג לביטחון עצמי</span>
+        <span class="pill-count">4</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- רשת הסרטונים (8 סרטונים עשירים) -->
+  <section class="videos-grid" id="videos-grid">
+
+    <!-- וידאו 1: אימון אישי לבהירות -->
+    <article class="video-card" data-category="coaching" data-video-id="v1">
+      <div class="video-thumb" onclick="openVideoModal('v1')">
+        <div class="video-thumb-gradient"></div>
+        <div class="video-play-btn" aria-label="הפעל סרטון">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        </div>
+        <div class="video-thumb-meta">
+          <span class="video-thumb-topic">פירוק ערפל מחשבתי</span>
+          <span class="video-duration">08:45</span>
+        </div>
+      </div>
+      <div class="video-content">
+        <span class="video-tag tag--coaching" data-i18n="videos.c1_tag">אימון אישי לבהירות</span>
+        <h2 class="video-title" data-i18n="videos.v1_title">איך לפרק ערפל מחשבתי ולקבל החלטה ב-4 צעדים</h2>
+        <p class="video-desc" data-i18n="videos.v1_desc">
+          תהליך שיטתי ומעשי להפרדה בין רעשי רקע לבין מה שבאמת חשוב, כדי להפסיק להתלבט ללא קץ ולהתחיל לפעול מתוך ביטחון.
+        </p>
+        <div class="video-footer-link">
+          <button type="button" class="video-watch-btn" onclick="openVideoModal('v1')">
+            <span>צפייה בתקציר ודגשים</span> &larr;
+          </button>
+          <a href="index.html?track=coaching#how" class="video-track-link" onclick="sessionStorage.setItem('asaf_service_track','coaching')">
+            איך עובד האימון?
+          </a>
+        </div>
+      </div>
+    </article>
+
+    <!-- וידאו 2: מנטורינג לביטחון עצמי -->
+    <article class="video-card" data-category="mentoring" data-video-id="v2">
+      <div class="video-thumb" onclick="openVideoModal('v2')">
+        <div class="video-thumb-gradient mentoring"></div>
+        <div class="video-play-btn" aria-label="הפעל סרטון">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        </div>
+        <div class="video-thumb-meta">
+          <span class="video-thumb-topic">השתקת הביקורת הפנימית</span>
+          <span class="video-duration">11:20</span>
+        </div>
+      </div>
+      <div class="video-content">
+        <span class="video-tag tag--mentoring" data-i18n="videos.c2_tag">מנטורינג לביטחון עצמי</span>
+        <h2 class="video-title" data-i18n="videos.v2_title">הקול הפנימי המבקר: למה הוא שם ואיך משתיקים אותו</h2>
+        <p class="video-desc" data-i18n="videos.v2_desc">
+          הבנת המנגנון של ביקורת עצמית משתקת, וכלים מעשיים לעבור מעמדת ספק וחשש לעמדת נוכח יציב ובטוח בעצמו.
+        </p>
+        <div class="video-footer-link">
+          <button type="button" class="video-watch-btn" onclick="openVideoModal('v2')">
+            <span>צפייה בתקציר ודגשים</span> &larr;
+          </button>
+          <a href="index.html?track=mentoring#how" class="video-track-link" onclick="sessionStorage.setItem('asaf_service_track','mentoring')">
+            איך עובד המנטורינג?
+          </a>
+        </div>
+      </div>
+    </article>
+
+    <!-- וידאו 3: אימון אישי לבהירות -->
+    <article class="video-card" data-category="coaching" data-video-id="v3">
+      <div class="video-thumb" onclick="openVideoModal('v3')">
+        <div class="video-thumb-gradient"></div>
+        <div class="video-play-btn" aria-label="הפעל סרטון">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        </div>
+        <div class="video-thumb-meta">
+          <span class="video-thumb-topic">פול גז בניוטרל</span>
+          <span class="video-duration">09:15</span>
+        </div>
+      </div>
+      <div class="video-content">
+        <span class="video-tag tag--coaching" data-i18n="videos.c1_tag">אימון אישי לבהירות</span>
+        <h2 class="video-title" data-i18n="videos.v3_title">מלכודת ה'פול גז בניוטרל': למה אתם עובדים קשה בלי תוצאות</h2>
+        <p class="video-desc" data-i18n="videos.v3_desc">
+          ההבדל הקריטי בין עשייה מייצרת תוצאות לבין התעסקות סרק שנועדה להרגיע חרדה, ואיך מיישרים פעולות עם מטרות אמת.
+        </p>
+        <div class="video-footer-link">
+          <button type="button" class="video-watch-btn" onclick="openVideoModal('v3')">
+            <span>צפייה בתקציר ודגשים</span> &larr;
+          </button>
+          <a href="index.html?track=coaching#how" class="video-track-link" onclick="sessionStorage.setItem('asaf_service_track','coaching')">
+            איך עובד האימון?
+          </a>
+        </div>
+      </div>
+    </article>
+
+    <!-- וידאו 4: מנטורינג לביטחון עצמי -->
+    <article class="video-card" data-category="mentoring" data-video-id="v4">
+      <div class="video-thumb" onclick="openVideoModal('v4')">
+        <div class="video-thumb-gradient mentoring"></div>
+        <div class="video-play-btn" aria-label="הפעל סרטון">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        </div>
+        <div class="video-thumb-meta">
+          <span class="video-thumb-topic">הצבת גבולות ואסרטיביות</span>
+          <span class="video-duration">12:40</span>
+        </div>
+      </div>
+      <div class="video-content">
+        <span class="video-tag tag--mentoring" data-i18n="videos.c2_tag">מנטורינג לביטחון עצמי</span>
+        <h2 class="video-title" data-i18n="videos.v4_title">איך להציב גבולות ברורים בלי להתנצל ובלי לפחד ממה יגידו</h2>
+        <p class="video-desc" data-i18n="videos.v4_desc">
+          אסרטיביות שקטה וטבעית במערכות יחסים ובעבודה. ללמוד לומר ׳לא׳ ברור מתוך עוגן פנימי איתן ולא מתוך מגננה או אשמה.
+        </p>
+        <div class="video-footer-link">
+          <button type="button" class="video-watch-btn" onclick="openVideoModal('v4')">
+            <span>צפייה בתקציר ודגשים</span> &larr;
+          </button>
+          <a href="index.html?track=mentoring#how" class="video-track-link" onclick="sessionStorage.setItem('asaf_service_track','mentoring')">
+            איך עובד המנטורינג?
+          </a>
+        </div>
+      </div>
+    </article>
+
+    <!-- וידאו 5: אימון אישי לבהירות -->
+    <article class="video-card" data-category="coaching" data-video-id="v5">
+      <div class="video-thumb" onclick="openVideoModal('v5')">
+        <div class="video-thumb-gradient"></div>
+        <div class="video-play-btn" aria-label="הפעל סרטון">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        </div>
+        <div class="video-thumb-meta">
+          <span class="video-thumb-topic">צומת דרכים מקצועי</span>
+          <span class="video-duration">10:10</span>
+        </div>
+      </div>
+      <div class="video-content">
+        <span class="video-tag tag--coaching" data-i18n="videos.c1_tag">אימון אישי לבהירות</span>
+        <h2 class="video-title" data-i18n="videos.v5_title">צומת דרכים מקצועי: עקרון ה-80/20 לבחירת הכיוון הנכון</h2>
+        <p class="video-desc" data-i18n="videos.v5_desc">
+          איך למפות חלופות קריירה או פיתוח עסק מבלי להיכנס לשיתוק מרוב אופציות, ולקבל החלטה שמתאימה לערכים שלך.
+        </p>
+        <div class="video-footer-link">
+          <button type="button" class="video-watch-btn" onclick="openVideoModal('v5')">
+            <span>צפייה בתקציר ודגשים</span> &larr;
+          </button>
+          <a href="index.html?track=coaching#how" class="video-track-link" onclick="sessionStorage.setItem('asaf_service_track','coaching')">
+            איך עובד האימון?
+          </a>
+        </div>
+      </div>
+    </article>
+
+    <!-- וידאו 6: מנטורינג לביטחון עצמי -->
+    <article class="video-card" data-category="mentoring" data-video-id="v6">
+      <div class="video-thumb" onclick="openVideoModal('v6')">
+        <div class="video-thumb-gradient mentoring"></div>
+        <div class="video-play-btn" aria-label="הפעל סרטון">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        </div>
+        <div class="video-thumb-meta">
+          <span class="video-thumb-topic">נוכחות ושקט פנימי</span>
+          <span class="video-duration">14:05</span>
+        </div>
+      </div>
+      <div class="video-content">
+        <span class="video-tag tag--mentoring" data-i18n="videos.c2_tag">מנטורינג לביטחון עצמי</span>
+        <h2 class="video-title" data-i18n="videos.v6_title">בניית נוכחות פנימית ויציבה במפגשים ובשיחות מורכבות</h2>
+        <p class="video-desc" data-i18n="videos.v6_desc">
+          שפת גוף, טונציה ושקט פנימי מול לחץ, ביקורת או סמכות. כלים מעשיים מההתמודדות במחלקה הנוירולוגית ומעולם המשפט.
+        </p>
+        <div class="video-footer-link">
+          <button type="button" class="video-watch-btn" onclick="openVideoModal('v6')">
+            <span>צפייה בתקציר ודגשים</span> &larr;
+          </button>
+          <a href="index.html?track=mentoring#how" class="video-track-link" onclick="sessionStorage.setItem('asaf_service_track','mentoring')">
+            איך עובד המנטורינג?
+          </a>
+        </div>
+      </div>
+    </article>
+
+    <!-- וידאו 7: אימון אישי לבהירות -->
+    <article class="video-card" data-category="coaching" data-video-id="v7">
+      <div class="video-thumb" onclick="openVideoModal('v7')">
+        <div class="video-thumb-gradient"></div>
+        <div class="video-play-btn" aria-label="הפעל סרטון">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        </div>
+        <div class="video-thumb-meta">
+          <span class="video-thumb-topic">ריקון מוחי מעשי</span>
+          <span class="video-duration">07:50</span>
+        </div>
+      </div>
+      <div class="video-content">
+        <span class="video-tag tag--coaching" data-i18n="videos.c1_tag">אימון אישי לבהירות</span>
+        <h2 class="video-title" data-i18n="videos.v7_title">שיטת הריקון המוחי (Brain Dump): לפנות 80% מהרעש בראש ב-15 דקות</h2>
+        <p class="video-desc" data-i18n="videos.v7_desc">
+          תרגיל כתיבה ממוקד שמרוקן את הלופים המחשבתיים מהראש אל הדף והופך הצפה לתוכנית פעולה פשוטה וברורה.
+        </p>
+        <div class="video-footer-link">
+          <button type="button" class="video-watch-btn" onclick="openVideoModal('v7')">
+            <span>צפייה בתקציר ודגשים</span> &larr;
+          </button>
+          <a href="index.html?track=coaching#how" class="video-track-link" onclick="sessionStorage.setItem('asaf_service_track','coaching')">
+            איך עובד האימון?
+          </a>
+        </div>
+      </div>
+    </article>
+
+    <!-- וידאו 8: מנטורינג לביטחון עצמי -->
+    <article class="video-card" data-category="mentoring" data-video-id="v8">
+      <div class="video-thumb" onclick="openVideoModal('v8')">
+        <div class="video-thumb-gradient mentoring"></div>
+        <div class="video-play-btn" aria-label="הפעל סרטון">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        </div>
+        <div class="video-thumb-meta">
+          <span class="video-thumb-topic">חוסן מול פחד</span>
+          <span class="video-duration">13:15</span>
+        </div>
+      </div>
+      <div class="video-content">
+        <span class="video-tag tag--mentoring" data-i18n="videos.c2_tag">מנטורינג לביטחון עצמי</span>
+        <h2 class="video-title" data-i18n="videos.v8_title">להפוך פחד מכישלון למנוף צמיחה: שיעור מחוסר אונים לעוצמה</h2>
+        <p class="video-desc" data-i18n="videos.v8_desc">
+          איך עשרות אירועים מוחיים ביום אחד לימדו אותי שביטחון עצמי איננו היעדר פחד, אלא היכולת לפעול יחד איתו.
+        </p>
+        <div class="video-footer-link">
+          <button type="button" class="video-watch-btn" onclick="openVideoModal('v8')">
+            <span>צפייה בתקציר ודגשים</span> &larr;
+          </button>
+          <a href="index.html?track=mentoring#how" class="video-track-link" onclick="sessionStorage.setItem('asaf_service_track','mentoring')">
+            איך עובד המנטורינג?
+          </a>
+        </div>
+      </div>
+    </article>
+
+  </section>
+
+  <!-- באנר חיבור בין שני המסלולים (עידוד התעניינות בשניהם) -->
+  <section class="synergy-banner">
+    <span class="synergy-badge" data-i18n="videos.synergy_badge">חיבור בין בהירות לביטחון</span>
+    <h2 data-i18n="videos.synergy_title">שני מסלולים משלימים - לשינוי יציב ומעשי</h2>
+    <p data-i18n="videos.synergy_desc">
+      אימון אישי לבהירות מסייע לך להבין <strong>לאן</strong> ללכת ולפרק את הערפל המחשבתי. 
+      מנטורינג לביטחון עצמי מעניק לך את האומץ, העוגנים והחוסן הפנימי כדי <strong>לצעוד לשם</strong> ללא פחד. 
+      השילוב ביניהם מאפשר קבלת החלטות מדויקת לצד הוצאה לפועל אמיצה.
+    </p>
+    <div class="synergy-actions">
+      <a href="index.html?track=coaching#how" class="btn btn--outline" onclick="sessionStorage.setItem('asaf_service_track','coaching')" data-i18n="videos.btn_coaching">
+        מסלול אימון אישי לבהירות &larr;
+      </a>
+      <a href="index.html?track=mentoring#how" class="btn btn--outline" onclick="sessionStorage.setItem('asaf_service_track','mentoring')" style="border-color:#B88E3E; color:#785415;" data-i18n="videos.btn_mentoring">
+        מסלול מנטורינג לביטחון עצמי &larr;
+      </a>
+      <a href="https://wa.me/972544601984?text=%D7%94%D7%99%D7%99%20%D7%90%D7%A1%D7%A3%2C%20%D7%A6%D7%A4%D7%99%D7%AA%D7%99%20%D7%91%D7%A1%D7%A4%D7%A8%D7%99%D7%99%D7%AA%20%D7%94%D7%95%D7%99%D7%93%D7%90%D7%95%20%D7%A9%D7%9C%D7%9A%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%AA%D7%99%D7%99%D7%A2%D7%A5" class="btn btn--wa" target="_blank" rel="noopener" data-i18n="videos.btn_wa">
+        שיחת התאמה בוואטסאפ
+      </a>
+    </div>
+  </section>
+</main>
+
+<!-- Video Modal Player -->
+<div class="video-modal-overlay" id="videoModal" role="dialog" aria-modal="true" aria-labelledby="modalVideoTitle" onclick="if(event.target === this) closeVideoModal()">
+  <div class="video-modal-box">
+    <button type="button" class="video-modal-close" onclick="closeVideoModal()" aria-label="סגירת חלון סרטון">&times;</button>
+    
+    <div class="modal-player-frame">
+      <svg class="play-preview-icon" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>
+      <h3 id="modalVideoTitle">כותרת הסרטון</h3>
+      <p id="modalVideoSubtitle">משך: 10 דקות &middot; אסף מורן</p>
+    </div>
+
+    <div class="modal-body">
+      <h4>עיקרי ההדרכה ונקודות מפתח:</h4>
+      <ul class="modal-takeaways" id="modalTakeaways">
+        <li>מיפוי נקודות התקיעות והפחד מפני קבלת החלטה שגויה.</li>
+        <li>כלים מעשיים לפיתוח חוסן אישי ומעקפים מנטליים.</li>
+        <li>צעדים קונקרטיים להוצאה לפועל בקצב שמתאים לך.</li>
+      </ul>
+
+      <div class="modal-actions">
+        <a id="modalActionWa" href="https://wa.me/972544601984" class="btn btn--wa" target="_blank" rel="noopener">
+          <span>שיחת התאמה בנושא זה</span>
+        </a>
+        <a id="modalActionTrack" href="index.html#how" class="btn btn--ghost">
+          <span>איך זה עובד בליווי אישי? &larr;</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- פוטר מלא תואם לאתר הראשי -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3 class="brand__name" data-brand-name data-i18n="brand.name">אסף מורן</h3>
+        <p class="footer-brand__tagline" data-i18n="brand.tagline">מתקיעות - לפעולה</p>
+        <p class="precert-only" data-i18n="foot.desc_precert">תובנות וכלים מעשיים על בחירה, התמודדות עם שינוי וחוסן אישי. לקראת פתיחת הקליניקה לאימון אישי.</p>
+        <p class="certified-only" data-i18n="foot.desc_cert">אימון אישי לבהירות בחיים ובעסקים.</p>
+        <p style="margin-block-start:1rem;font-size:.85rem;color:rgba(255,255,255,0.6);" data-i18n="foot.disclaimer">
+          האימון אינו מהווה טיפול פסיכולוגי, פסיכיאטרי או ייעוץ רפואי, ואינו תחליף לייעוץ מקצועי כזה.
+        </p>
+        <p style="margin-block-start:0.5rem;font-size:.85rem;color:rgba(255,255,255,0.6);" data-i18n="foot.suitability_note">
+          השירותים המוצעים באתר אינם למי שמחפש פתרונות קסם חיצוניים שנועדו להחליף עבודה עצמית גם מעבר לשעות בקליניקה.
+        </p>
+      </div>
+
+      <nav aria-label="ניווט">
+        <div class="footer-links">
+          <a href="index.html#about" data-i18n="nav.about">עליי</a>
+          <a href="index.html#how" data-i18n="nav.how">איך זה עובד</a>
+          <a href="videos.html" class="is-active" data-i18n="nav.videos">ספריית וידאו</a>
+          <a href="credentials.html" class="certified-only" data-i18n="about.credentials_btn">תעודות והסמכות</a>
+          <a href="index.html#packages" class="certified-only" data-i18n="nav.packages">חבילות</a>
+          <a href="index.html#faq" data-i18n="nav.faq">שאלות נפוצות</a>
+        </div>
+      </nav>
+
+      <div>
+        <div class="footer-links">
+          <a href="https://wa.me/972544601984" target="_blank" rel="noopener"><span data-i18n="foot.whatsapp">וואטסאפ: 054-4601984</span></a>
+          <a href="mailto:asafmoran84@gmail.com">asafmoran84@gmail.com</a>
+          <div style="display:flex;align-items:center;gap:0.75rem;margin-block: 0.25rem;">
+            <a href="https://www.facebook.com/profile.php?id=61596001993730" class="social-link" target="_blank" rel="noopener" aria-label="Facebook">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/>
+              </svg>
+            </a>
+            <a href="https://www.instagram.com/asafmoran.official/" class="social-link" target="_blank" rel="noopener" aria-label="Instagram">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+              </svg>
+            </a>
+          </div>
+          <a href="privacy.html" data-i18n="foot.privacy">מדיניות פרטיות</a>
+          <a href="accessibility.html" data-i18n="foot.accessibility">הצהרת נגישות</a>
+          <a href="suitability.html" data-i18n="foot.suitability">למי השירותים אינם מתאימים</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>&copy; <span id="cur-year">2026</span> <span class="brand__name" data-brand-name data-i18n="brand.name">אסף מורן</span> &middot; <span data-i18n="foot.rights">כל הזכויות שמורות.</span></span>
+      <span>asafmoran.co.il</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/lang/legal.js"></script>
+<script src="assets/js/accessibility.js"></script>
+<script src="assets/js/i18n.js"></script>
+<script>
+  // Filter tabs logic
+  (function() {
+    var filterPills = document.querySelectorAll('.filter-pill');
+    var videoCards = document.querySelectorAll('.video-card');
+
+    filterPills.forEach(function(pill) {
+      pill.addEventListener('click', function() {
+        var filter = this.getAttribute('data-filter');
+
+        filterPills.forEach(function(p) {
+          p.classList.remove('is-active');
+          p.setAttribute('aria-selected', 'false');
+        });
+        this.classList.add('is-active');
+        this.setAttribute('aria-selected', 'true');
+
+        videoCards.forEach(function(card) {
+          var category = card.getAttribute('data-category');
+          if (filter === 'all' || category === filter) {
+            card.style.display = 'flex';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    var yr = document.getElementById('cur-year');
+    if (yr) yr.textContent = new Date().getFullYear();
+  })();
+
+  // Modal logic & data
+  var VIDEO_DATA = {
+    v1: {
+      title: "איך לפרק ערפל מחשבתי ולקבל החלטה ב-4 צעדים",
+      subtitle: "משך: 08:45 &middot; אימון אישי לבהירות",
+      track: "coaching",
+      takeaways: [
+        "זיהוי נקודת העומס המדויקת שיוצרת את השיתוק בקבלת ההחלטה.",
+        "הפרדת עובדות יבשות מפרשנויות אישיות שמנפחות את החשש.",
+        "יצירת 'צעד סף' קטן שאינו מאיים ומאפשר התחלת תנועה מעשית.",
+        "הפיכת תובנות לכללי פעולה פשוטים המונעים חזרה ללולאות התלבטות."
+      ]
+    },
+    v2: {
+      title: "הקול הפנימי המבקר: למה הוא שם ואיך משתיקים אותו",
+      subtitle: "משך: 11:20 &middot; מנטורינג לביטחון עצמי",
+      track: "mentoring",
+      takeaways: [
+        "הבנת תפקידו האבולוציוני של הקול המבקר כמנגנון הגנה לקוי.",
+        "פיתוח 'עמדת הנוכח': הפרדה בין מי שאתה לבין המחשבה החולפת בראש.",
+        "טכניקת המענה הענייני במקום ויכוח פנימי מעייף.",
+        "תרגול יומי לעיגון הערך העצמי ללא תלות באישורים חיצוניים."
+      ]
+    },
+    v3: {
+      title: "מלכודת ה'פול גז בניוטרל': למה אתם עובדים קשה בלי תוצאות",
+      subtitle: "משך: 09:15 &middot; אימון אישי לבהירות",
+      track: "coaching",
+      takeaways: [
+        "איך לזהות פעולות סרק שמרגישות כמו עבודה אך מהוות בריחה מהעיקר.",
+        "הגדרת מדד הצלחה ברור לכל שבוע במקום רשימת מטלות אינסופית.",
+        "הפחתת הפיזור המחשבתי ויצירת עבודה במקטעים ממוקדים.",
+        "שחרור האשלייה שחייבים להספיק הכל כדי להתקדם."
+      ]
+    },
+    v4: {
+      title: "איך להציב גבולות ברורים בלי להתנצל ובלי לפחד ממה יגידו",
+      subtitle: "משך: 12:40 &middot; מנטורינג לביטחון עצמי",
+      track: "mentoring",
+      takeaways: [
+        "למה אנשים מתקשים לומר 'לא' ואיך מחסום הריצוי נולד.",
+        "שפת גוף וטונציה בטוחה: להגיד 'לא' ענייני ללא הצטדקויות מיותרות.",
+        "התמודדות עם תגובת הצד השני מתוך שקט פנימי ועמידה איתנה.",
+        "ההבנה שגבול בריא מחזק מערכות יחסים במקום להרוס אותן."
+      ]
+    },
+    v5: {
+      title: "צומת דרכים מקצועי: עקרון ה-80/20 לבחירת הכיוון הנכון",
+      subtitle: "משך: 10:10 &middot; אימון אישי לבהירות",
+      track: "coaching",
+      takeaways: [
+        "מיפוי 20% מהגורמים שמייצרים 80% מאי-הנחת בכיוון הנוכחי.",
+        "סינון חלופות לפי ערכי ליבה ולא לפי ציפיות הסביבה.",
+        "בניית גשר מעבר הדרגתי במקום קפיצה עיוורת ולא מחושבת.",
+        "הפיכת החלטה מופשטת לתוכנית עבודה עם אבני דרך מוגדרות."
+      ]
+    },
+    v6: {
+      title: "בניית נוכחות פנימית ויציבה במפגשים ובשיחות מורכבות",
+      subtitle: "משך: 14:05 &middot; מנטורינג לביטחון עצמי",
+      track: "mentoring",
+      takeaways: [
+        "העוגן הגופני: נשימה, יציבה והאטת קצב הדיבור בשיחות טעונות.",
+        "שליטה במרחב האישי והתמודדות עם הפחד מהפסקות שתיקה.",
+        "איך להישאר מחובר לעצמך גם מול ביקורת או דמויות סמכות.",
+        "תרגול מעשי להעלאת תחושת המסוגלות והביטחון לפני אירועים מכריעים."
+      ]
+    },
+    v7: {
+      title: "שיטת הריקון המוחי (Brain Dump): לפנות 80% מהרעש בראש ב-15 דקות",
+      subtitle: "משך: 07:50 &middot; אימון אישי לבהירות",
+      track: "coaching",
+      takeaways: [
+        "ההסבר הנוירולוגי: למה המוח לא בנוי לאחסן משימות ורעיונות בו-זמנית.",
+        "פרוטוקול כתיבה מהיר ללא צנזורה שמרוקן את כל העומס.",
+        "סיווג מיידי לשלוש קטגוריות: לביצוע, להאצלה, ולמחיקה.",
+        "איך תרגיל זה מחזיר שקט מנטלי ושליטה מלאה בתוך רבע שעה."
+      ]
+    },
+    v8: {
+      title: "להפוך פחד מכישלון למנוף צמיחה: שיעור מחוסר אונים לעוצמה",
+      subtitle: "משך: 13:15 &middot; מנטורינג לביטחון עצמי",
+      track: "mentoring",
+      takeaways: [
+        "מה קורה כשהמציאות נשמטת מתחת לרגליים: התמודדות עם תסמונת סוסאק.",
+        "פירוק המילה 'שיקום' ל-'שי' (מתנה) ו-'קום' (עבודה קשה ומעשית).",
+        "המוח כאיבר גמיש: בניית מעקפים סביב מכשולים ופחדים.",
+        "פיתוח חוסן פנימי עמוק שאינו תלוי בנסיבות חיצוניות."
+      ]
+    }
+  };
+
+  function openVideoModal(id) {
+    var data = VIDEO_DATA[id];
+    if (!data) return;
+
+    document.getElementById('modalVideoTitle').textContent = data.title;
+    document.getElementById('modalVideoSubtitle').innerHTML = data.subtitle;
+
+    var ul = document.getElementById('modalTakeaways');
+    ul.innerHTML = '';
+    data.takeaways.forEach(function(item) {
+      var li = document.createElement('li');
+      li.textContent = item;
+      ul.appendChild(li);
+    });
+
+    var waMsg = "היי אסף, צפיתי בסרטון על \"" + data.title + "\" ואשמח לשיחת התאמה קצרה";
+    document.getElementById('modalActionWa').setAttribute('href', 'https://wa.me/972544601984?text=' + encodeURIComponent(waMsg));
+
+    var trackLink = (data.track === 'mentoring') 
+      ? 'index.html?track=mentoring#how' 
+      : 'index.html?track=coaching#how';
+    var trackLabel = (data.track === 'mentoring')
+      ? 'איך עובד מנטורינג לביטחון? &larr;'
+      : 'איך עובד אימון לבהירות? &larr;';
+    var trackEl = document.getElementById('modalActionTrack');
+    trackEl.setAttribute('href', trackLink);
+    trackEl.textContent = trackLabel;
+    trackEl.onclick = function() {
+      sessionStorage.setItem('asaf_service_track', data.track);
+    };
+
+    var modal = document.getElementById('videoModal');
+    modal.classList.add('is-open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeVideoModal() {
+    var modal = document.getElementById('videoModal');
+    modal.classList.remove('is-open');
+    document.body.style.overflow = '';
+  }
+
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') closeVideoModal();
+  });
+</script>
+</body>
+</html>

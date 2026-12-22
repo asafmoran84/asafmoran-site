@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>שירותים שאני מציע | אסף מורן</title>
+<meta name="description" content="שירותי אימון אישי לבהירות ומנטורינג לביטחון עצמי חזק מבית אסף מורן.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://asafmoran.co.il/services.html">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#14313B">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&family=Noto+Sans+Arabic:wght@400;600;700;800&family=Noto+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/accessibility.css">
+<style>
+  .services-hero {
+    padding-block: 4rem 3rem;
+    text-align: center;
+  }
+  .services-title {
+    font-size: 2.6rem;
+    font-weight: 800;
+    color: var(--color-primary);
+    margin-bottom: 1rem;
+  }
+  .services-sub {
+    font-size: 1.25rem;
+    color: var(--color-text-muted);
+    max-width: 620px;
+    margin-inline: auto;
+    margin-bottom: 3.5rem;
+    line-height: 1.6;
+  }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2.5rem;
+    max-width: 960px;
+    margin-inline: auto;
+    margin-bottom: 5rem;
+  }
+  .service-choice-card {
+    background: var(--color-surface);
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: 3rem 2.25rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    text-decoration: none;
+    color: inherit;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+  }
+  .service-choice-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 6px;
+    background: var(--color-accent);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  .service-choice-card:hover,
+  .service-choice-card:focus-visible {
+    transform: translateY(-8px);
+    border-color: var(--color-accent);
+    box-shadow: var(--shadow-lg);
+  }
+  .service-choice-card:hover::before,
+  .service-choice-card:focus-visible::before {
+    opacity: 1;
+  }
+  .service-icon-wrap {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: var(--color-accent-pale);
+    color: var(--color-accent-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.75rem;
+    border: 1px solid var(--color-accent-border);
+    transition: transform 0.3s ease;
+  }
+  .service-choice-card:hover .service-icon-wrap {
+    transform: scale(1.1);
+  }
+  .service-card-title {
+    font-size: 1.55rem;
+    font-weight: 800;
+    color: var(--color-primary);
+    margin-bottom: 1rem;
+    line-height: 1.35;
+  }
+  .service-card-desc {
+    font-size: 1.05rem;
+    color: var(--color-text-muted);
+    line-height: 1.7;
+    margin-bottom: 2rem;
+    flex-grow: 1;
+  }
+  .service-card-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 700;
+    color: var(--color-accent-dark);
+    font-size: 1.05rem;
+  }
+</style>
+</head>
+
+<body>
+<a class="skip-link" href="#main" data-i18n="skip">דילוג לתוכן הראשי</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="חזרה לעמוד הבית">
+      <span class="brand__text">
+        <span class="brand__name" data-i18n="brand.name">אסף מורן</span>
+      </span>
+    </a>
+
+    <div class="header-actions" style="margin-inline-start:auto">
+      <a href="index.html" class="btn btn--ghost" style="padding:0.45rem 1.1rem;font-size:0.9rem;">לעמוד הראשי</a>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="section">
+  <div class="wrap services-hero">
+    <h1 class="services-title" data-i18n="services.title">במה אתם מעוניינים?</h1>
+    <p class="services-sub" data-i18n="services.sub">בחרו את התחום שבו תרצו להתקדם, ונתאים את התהליך והתשובות עבורכם:</p>
+
+    <div class="services-grid">
+      <!-- Choice 1: Personal Coaching -->
+      <a href="index.html?track=coaching#how" class="service-choice-card" onclick="sessionStorage.setItem('asaf_service_track','coaching')">
+        <div class="service-icon-wrap" aria-hidden="true">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+          </svg>
+        </div>
+        <h2 class="service-card-title" data-i18n="track.coaching">אימון אישי שממוקד בך ובחייך</h2>
+        <p class="service-card-desc" data-i18n="track.coaching_desc">פירוק ערפל, קבלת החלטות מדויקות ויציאה לפעולה מעשית בקצב שלך.</p>
+        <span class="service-card-btn">
+          <span>להמשך המסלול &larr;</span>
+        </span>
+      </a>
+
+      <!-- Choice 2: Mentoring for Self-Confidence -->
+      <a href="index.html?track=mentoring#how" class="service-choice-card" onclick="sessionStorage.setItem('asaf_service_track','mentoring')">
+        <div class="service-icon-wrap" aria-hidden="true">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            <path d="M12 8v4"></path>
+            <path d="M12 16h.01"></path>
+          </svg>
+        </div>
+        <h2 class="service-card-title" data-i18n="track.mentoring">מנטורינג לביטחון עצמי חזק</h2>
+        <p class="service-card-desc" data-i18n="track.mentoring_desc">בניית חוסן אישי, נוכחות פנימית בלתי מעורערת ועמידה איתנה מול אתגרים וספקות.</p>
+        <span class="service-card-btn">
+          <span>להמשך המסלול &larr;</span>
+        </span>
+      </a>
+    </div>
+  </div>
+</main>
+
+<!-- Full Site Footer -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3 data-i18n="brand.name">אסף מורן</h3>
+        <p class="footer-brand__tagline" data-i18n="foot.tagline">מתקיעות - לפעולה</p>
+        <p class="precert-only" data-i18n="foot.precert_desc">תובנות וכלים מעשיים על בחירה, התמודדות עם שינוי וחוסן אישי. לקראת פתיחת הקליניקה לאימון אישי.</p>
+        <p class="certified-only" data-i18n="foot.cert_desc">אימון אישי לבהירות בחיים ובעסקים.</p>
+        <p style="margin-block-start:1rem;font-size:.85rem;color:rgba(255,255,255,0.6);" data-i18n="foot.disclaimer">
+          האימון אינו מהווה טיפול פסיכולוגי, פסיכיאטרי או ייעוץ רפואי, ואינו תחליף לייעוץ מקצועי כזה.
+        </p>
+        <p style="margin-block-start:0.5rem;font-size:.85rem;color:rgba(255,255,255,0.6);" data-i18n="foot.suitability_note">
+          השירותים המוצעים באתר אינם למי שמחפש פתרונות קסם חיצוניים שנועדו להחליף עבודה עצמית גם מעבר לשעות בקליניקה.
+        </p>
+      </div>
+
+      <nav aria-label="ניווט באתר">
+        <div class="footer-links">
+          <a href="index.html#about" data-i18n="nav.about">עליי</a>
+          <a href="index.html#how" data-i18n="nav.how">איך זה עובד</a>
+          <a href="index.html#guide" class="precert-only" data-i18n="nav.guides">מדריכים</a>
+          <a href="index.html#packages" class="certified-only" data-i18n="nav.packages">חבילות</a>
+          <a href="index.html#faq" data-i18n="nav.faq">שאלות נפוצות</a>
+        </div>
+      </nav>
+
+      <div>
+        <div class="footer-links">
+          <a href="https://wa.me/972544601984" target="_blank" rel="noopener"><span data-i18n="foot.whatsapp">וואטסאפ: 054-4601984</span></a>
+          <a href="mailto:asafmoran84@gmail.com">asafmoran84@gmail.com</a>
+          <div style="display:flex;align-items:center;gap:0.75rem;margin-block: 0.25rem;">
+            <a href="https://www.facebook.com/profile.php?id=61596001993730" class="social-link" target="_blank" rel="noopener" aria-label="Facebook">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/>
+              </svg>
+            </a>
+            <a href="https://www.instagram.com/asafmoran.official/" class="social-link" target="_blank" rel="noopener" aria-label="Instagram">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+              </svg>
+            </a>
+          </div>
+          <a href="privacy.html" data-i18n="foot.privacy">מדיניות פרטיות</a>
+          <a href="accessibility.html" data-i18n="foot.a11y">הצהרת נגישות</a>
+          <a href="suitability.html" data-i18n="foot.suitability">למי השירותים אינם מתאימים</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>&copy; <span id="cur-year">2026</span> <span data-i18n="brand.name">אסף מורן</span> &middot; <span data-i18n="foot.rights">כל הזכויות שמורות.</span></span>
+      <span>asafmoran.co.il</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/lang/legal.js"></script>
+<script src="assets/js/accessibility.js"></script>
+<script src="assets/js/i18n.js"></script>
+<script>
+  var yr = document.getElementById('cur-year');
+  if (yr) yr.textContent = new Date().getFullYear();
+</script>
+</body>
+</html>

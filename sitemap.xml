@@ -24,6 +24,11 @@
     <priority>0.3</priority>
   </url>
   <url>
+    <loc>https://asafmoran.co.il/services.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://asafmoran.co.il/decision-guide.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -34,8 +39,49 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://asafmoran.co.il/brain-dump-en.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://asafmoran.co.il/brain-dump-ru.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://asafmoran.co.il/brain-dump-ar.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://asafmoran.co.il/brain-dump-fr.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://asafmoran.co.il/eisenhower-matrix.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://asafmoran.co.il/credentials.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://asafmoran.co.il/videos.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://asafmoran.co.il/mentoring-packages.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://asafmoran.co.il/suitability.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>
+

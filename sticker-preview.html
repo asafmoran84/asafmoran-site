@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>אסף מורן | מנטור לביטחון עצמי חזק</title>
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/accessibility.css">
+<style>
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-text-main);
+    font-family: "Heebo", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    margin: 0;
+    padding: 0;
+  }
+
+  .preview-container {
+    max-width: var(--max-w);
+    margin-inline: auto;
+    padding: 2rem 1.5rem 4rem;
+  }
+
+  .btn--mentoring-glow {
+    background: linear-gradient(135deg, #FFF0C2 0%, #E5C158 50%, #C8A130 100%);
+    color: #14313B !important;
+    font-weight: 800;
+    border: 2px solid #D8B550;
+    box-shadow: 0 4px 20px rgba(184, 142, 40, 0.45);
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.4);
+    transition: var(--transition);
+  }
+
+  .btn--mentoring-glow:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 26px rgba(184, 142, 40, 0.65);
+    filter: brightness(1.06);
+  }
+
+  .action-nav-box {
+    text-align: center;
+    padding-top: 2rem;
+  }
+
+  .action-nav-box a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    font-size: 1.05rem;
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+    transition: var(--transition);
+  }
+
+  .action-nav-box a:hover {
+    color: var(--color-accent-dark);
+    border-bottom-color: var(--color-accent-dark);
+  }
+</style>
+</head>
+
+<body>
+
+<!-- Header זהה לעמוד הראשי -->
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="מעבר לעמוד הבית">
+      <span class="brand__text">
+        <span class="brand__name">אסף מורן</span>
+      </span>
+    </a>
+
+    <div class="header-actions" style="margin-inline-start:auto;">
+      <a href="index.html" class="btn btn--ghost" style="padding:0.45rem 1.1rem;font-size:0.9rem;">
+        לעמוד הראשי
+      </a>
+    </div>
+  </div>
+</header>
+
+<main class="preview-container">
+
+  <section class="hero" id="hero" style="padding-top:1.5rem; border:none; box-shadow:none; background:transparent;">
+    <div class="hero__grid">
+      <div>
+        <span class="hero__badge">
+          <span class="dot" aria-hidden="true"></span>
+          <span>בתוכנית להכשרתי כמאמן אישי ומשתף מהמסע שלי</span>
+        </span>
+
+        <h1 style="font-size:clamp(2rem, 4vw, 2.8rem); font-weight:800; line-height:1.2; color:var(--color-primary); margin-bottom:1rem;">
+          לצאת מהערפל. <span class="hl">להחליט.</span> ולפעול
+        </h1>
+
+        <p class="hero__sub" style="font-size:1.15rem; margin-bottom:1.75rem;">
+          מפגשים אישיים להתמודדות עם המקומות שבהם אתם תקועים.<br>
+          בלי נוסחאות קסם ובלי קיצורי דרך - תהליך כן ובגובה העיניים, שמאפשר לדברים להתפרק ולהתבהר בקצב הנכון להם.
+        </p>
+
+        <!-- כפתורי פעולה: כפתור המנטורינג מואר ומופיע לפני המדריכים -->
+        <div class="hero__cta">
+          <a class="btn btn--mentoring-glow btn--lg" href="mentoring-packages.html">
+            שירותי מנטורינג לביטחון עצמי חזק
+          </a>
+          <a class="btn btn--ghost btn--lg" href="index.html#guide">
+            לקריאת המדריכים והתכנים
+          </a>
+        </div>
+
+        <!-- רשימת אמון הכוללת וי ושורה של מנטור לביטחון עצמי חזק -->
+        <ul class="hero__trust">
+          <li>
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>
+            <strong>מנטור לביטחון עצמי חזק</strong>
+          </li>
+          <li>
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>
+            <span>לומד אימון אישי בגישת co-active</span>
+          </li>
+          <li>
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>
+            <span>כלים מעשיים ללא סיסמאות</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- עמודת התמונה עם המדבקה המוזהבת -->
+      <figure class="hero__figure" style="position:relative; margin:0;">
+        <div id="preview-sticker" class="mentor-badge-sticker" title="מנטור מוסמך לביטחון עצמי" aria-label="מנטור מוסמך לביטחון עצמי">
+          <svg class="sticker-svg" viewBox="0 0 160 160" width="138" height="138" aria-hidden="true">
+            <defs>
+              <linearGradient id="goldGradLight" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FFF5D6" />
+                <stop offset="25%" stop-color="#F3DC95" />
+                <stop offset="50%" stop-color="#E5C158" />
+                <stop offset="75%" stop-color="#D4AF37" />
+                <stop offset="100%" stop-color="#FBF0C0" />
+              </linearGradient>
+              <linearGradient id="goldGradInner" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FFF9E5" />
+                <stop offset="40%" stop-color="#F5E4B2" />
+                <stop offset="100%" stop-color="#E6C875" />
+              </linearGradient>
+              <filter id="stickerShadow" x="-15%" y="-15%" width="130%" height="130%">
+                <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#14313B" flood-opacity="0.22" />
+              </filter>
+            </defs>
+            <g filter="url(#stickerShadow)">
+              <!-- 24 משולשים שקודקודיהם מופנים כלפי חוץ בצבע זהב בהיר -->
+              <path d="
+                M 80,4 L 86,16 L 98,6 L 101,20 L 115,13 L 115,28 L 130,24 L 126,39 L 142,39 L 134,53 L 150,57 L 139,70 L 154,77 L 139,88 L 152,98 L 135,106 L 145,119 L 128,123 L 134,138 L 117,137 L 120,152 L 104,147 L 102,162 L 88,152 L 80,165 L 72,152 L 58,162 L 56,147 L 40,152 L 43,137 L 26,138 L 32,123 L 15,119 L 25,106 L 8,98 L 21,88 L 6,77 L 21,70 L 10,57 L 26,53 L 18,39 L 34,39 L 30,24 L 45,28 L 45,13 L 59,20 L 62,6 L 74,16 Z
+              " fill="url(#goldGradLight)" stroke="#C8A130" stroke-width="1.5" stroke-linejoin="round" />
+              <!-- עיגול פנימי אלגנטי -->
+              <circle cx="80" cy="80" r="54" fill="url(#goldGradInner)" stroke="#B88E28" stroke-width="2" />
+              <circle cx="80" cy="80" r="49" fill="none" stroke="#D8B550" stroke-width="1" stroke-dasharray="2,2" />
+              <!-- כיתוב פנימי -->
+              <text x="80" y="65" text-anchor="middle" font-family="'Heebo', sans-serif" font-weight="800" font-size="12.5" fill="#14313B" letter-spacing="0.5">מנטור מוסמך</text>
+              <line x1="45" y1="73" x2="115" y2="73" stroke="#9E761E" stroke-width="1.2" stroke-linecap="round" />
+              <circle cx="80" cy="73" r="2.2" fill="#B88E28" />
+              <text x="80" y="93" text-anchor="middle" font-family="'Heebo', sans-serif" font-weight="800" font-size="12" fill="#14313B" letter-spacing="0.5">לביטחון עצמי</text>
+              <path d="M 68,103 Q 80,108 92,103" fill="none" stroke="#9E761E" stroke-width="1.5" stroke-linecap="round" />
+            </g>
+          </svg>
+        </div>
+
+        <img class="hero__portrait" src="assets/img/asaf-portrait.jpg" width="819" height="1024" alt="אסף מורן">
+        <figcaption class="hero__quote">
+          <span>רוב האנשים לא תקועים כי חסר להם ידע. הם תקועים כי חסרה להם בהירות.</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <div class="action-nav-box">
+    <a href="index.html">לעמוד הראשי &larr;</a>
+  </div>
+</main>
+
+<!-- פוטר זהה לעמוד הראשי -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3 class="brand__name">אסף מורן</h3>
+        <p class="footer-brand__tagline">מתקיעות - לפעולה</p>
+        <p class="precert-only">תובנות וכלים מעשיים על בחירה, התמודדות עם שינוי וחוסן אישי. לקראת פתיחת הקליניקה לאימון אישי.</p>
+      </div>
+
+      <nav aria-label="ניווט">
+        <div class="footer-links">
+          <a href="index.html#about">עליי</a>
+          <a href="index.html#how">איך זה עובד</a>
+          <a href="mentoring-packages.html">שירותי מנטורינג לביטחון עצמי חזק</a>
+          <a href="index.html#guide">מדריכים</a>
+          <a href="index.html#faq">שאלות נפוצות</a>
+        </div>
+      </nav>
+
+      <div>
+        <div class="footer-links">
+          <a href="https://wa.me/972544601984" target="_blank" rel="noopener">וואטסאפ: 054-4601984</a>
+          <a href="mailto:asafmoran84@gmail.com">asafmoran84@gmail.com</a>
+          <div style="margin-block: 0.25rem;">
+            <a href="https://www.facebook.com/profile.php?id=61596001993730" class="social-link" target="_blank" rel="noopener" aria-label="Facebook">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/>
+              </svg>
+            </a>
+          </div>
+          <a href="privacy.html">מדיניות פרטיות</a>
+          <a href="accessibility.html">הצהרת נגישות</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>&copy; <span id="cur-year">2026</span> אסף מורן &middot; כל הזכויות שמורות.</span>
+      <span>asafmoran.co.il</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  var yr = document.getElementById('cur-year');
+  if (yr) yr.textContent = new Date().getFullYear();
+</script>
+</body>
+</html>

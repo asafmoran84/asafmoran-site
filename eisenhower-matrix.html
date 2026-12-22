@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>מטריצת אייזנהאוור: תעדוף משימות ועשיית סדר בראש | אסף מורן</title>
-  <meta name="description" content="כלי אינטראקטיבי ומדריך מעשי מבית אסף מורן לתעדוף משימות לפי מטריצת אייזנהאוור: הפרדה בין דחוף לחשוב, שמירה אוטומטית מקומית והדפסה נקייה.">
+  <title>לעשות סדר במשימות - מטריצת אייזנהאוור | אסף מורן</title>
+  <meta name="description" content="כלי אינטראקטיבי לעשות סדר במשימות: מפרידים בין מה שדחוף למה שבאמת חשוב, ממיינים, מפסיקים לכבות שריפות ומתקדמים.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&family=Frank+Ruhl+Libre:wght@500;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/accessibility.css">
   <style>
@@ -95,7 +95,7 @@
     }
 
     body {
-      font-family: "Heebo", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      font-family: "Heebo", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       line-height: 1.75;
       min-height: 100vh;
       background:
@@ -157,34 +157,6 @@
       transform: translateX(2px);
     }
 
-    .brand-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.6rem;
-      padding: 0.4rem 0.95rem;
-      border-radius: var(--radius-pill);
-      background: var(--bg-surface);
-      border: 1px solid var(--brass-border);
-      box-shadow: var(--shadow-soft);
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: var(--night-primary);
-    }
-
-    .swatch-pair {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .swatch {
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-    }
-    .swatch.night { background: var(--night-primary); }
-    .swatch.brass { background: var(--brass-rich); box-shadow: 0 0 5px rgba(184, 142, 62, 0.4); }
-
     .action-btn {
       display: inline-flex;
       align-items: center;
@@ -206,6 +178,51 @@
       background: var(--bg-brass-wash);
       border-color: var(--brass-rich);
       transform: translateY(-1px);
+    }
+
+    .action-btn.btn-outline {
+      color: var(--night-secondary);
+      border-color: #CBD5E1;
+    }
+    .action-btn.btn-outline:hover {
+      background: #F1F5F9;
+      color: var(--night-primary);
+      border-color: #94A3B8;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      padding: 0.75rem 1.65rem;
+      border-radius: 9999px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1.5px solid transparent;
+      transition: all 0.25s ease;
+      text-align: center;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+    .btn .ico {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+      flex-shrink: 0;
+    }
+    .btn--wa {
+      background: linear-gradient(135deg, #25D366 0%, #1EBE5D 100%);
+      color: #FFFFFF !important;
+      box-shadow: 0 4px 14px rgba(37, 211, 102, 0.3);
+    }
+    .btn--wa:hover {
+      background: linear-gradient(135deg, #1EBE5D 0%, #16A851 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+      color: #FFFFFF !important;
     }
 
     /* Header Card */
@@ -245,7 +262,7 @@
     }
 
     .guide-title {
-      font-family: "Frank Ruhl Libre", Georgia, serif;
+      font-family: "Heebo", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       font-size: clamp(2rem, 4.5vw, 2.75rem);
       font-weight: 900;
       line-height: 1.25;
@@ -264,7 +281,7 @@
       font-size: 1.12rem;
       line-height: 1.85;
       color: var(--night-body);
-      max-width: 720px;
+      max-width: 820px;
       margin-inline: auto;
       font-weight: 400;
     }
@@ -307,7 +324,7 @@
     }
 
     .section-title {
-      font-family: "Frank Ruhl Libre", Georgia, serif;
+      font-family: "Heebo", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       font-size: 1.6rem;
       font-weight: 800;
       color: var(--night-primary);
@@ -455,7 +472,7 @@
     }
 
     .app-title-group h2 {
-      font-family: "Frank Ruhl Libre", Georgia, serif;
+      font-family: "Heebo", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       font-size: 1.75rem;
       font-weight: 900;
       color: var(--night-primary);
@@ -464,19 +481,6 @@
     .app-title-group p {
       font-size: 0.92rem;
       color: var(--night-muted);
-    }
-
-    .autosave-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: #15803D;
-      background: #F0FDF4;
-      border: 1px solid #BBF7D0;
-      padding: 0.35rem 0.8rem;
-      border-radius: var(--radius-pill);
     }
 
     /* Task Input Form */
@@ -1055,6 +1059,8 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="assets/css/guide-funnel.css">
+  <script src="assets/js/guide-guard.js"></script>
 </head>
 <body>
   <a href="#main-content" class="skip-to-content">דלג לתוכן המרכזי</a>
@@ -1062,59 +1068,27 @@
   <main id="main-content" class="container" tabindex="-1">
     <!-- Top Bar -->
     <header class="top-actions">
-      <a href="index.html" class="back-link">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <line x1="19" y1="12" x2="5" y2="12"></line>
-          <polyline points="12 19 19 12 12 5"></polyline>
-        </svg>
-        <span>חזרה לאתר הראשי</span>
-      </a>
-
-      <div class="brand-badge">
-        <div class="swatch-pair" aria-hidden="true">
-          <div class="swatch night"></div>
-          <div class="swatch brass"></div>
-        </div>
-        <span>אסף מורן &middot; כלי עבודה אינטראקטיבי</span>
-      </div>
-
-      <div style="display:flex;align-items:center;gap:0.65rem;">
-        <!-- Language Switcher -->
-        <div class="lang">
-          <button type="button" class="lang__btn" data-lang-toggle aria-expanded="false" aria-haspopup="true" aria-label="בחירת שפה">
-            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;fill:currentColor;"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.9 6h-2.6a15.6 15.6 0 0 0-1.4-3.6A8 8 0 0 1 18.9 8zM12 4c.7 1 1.3 2.4 1.7 4h-3.4c.4-1.6 1-3 1.7-4zM4.3 14a8 8 0 0 1 0-4h3a17.7 17.7 0 0 0 0 4h-3zm.8 2h2.6c.3 1.3.8 2.5 1.4 3.6A8 8 0 0 1 5.1 16zm2.6-8H5.1a8 8 0 0 1 4-3.6A15.6 15.6 0 0 0 7.7 8zM12 20c-.7-1-1.3-2.4-1.7-4h3.4c-.4 1.6-1 3-1.7 4zm2.1-6H9.9a15.6 15.6 0 0 1 0-4h4.2a15.6 15.6 0 0 1 0 4zm.8 5.6c.6-1.1 1.1-2.3 1.4-3.6h2.6a8 8 0 0 1-4 3.6zm1.8-5.6a17.7 17.7 0 0 0 0-4h3a8 8 0 0 1 0 4h-3z"/></svg>
-            <span data-lang-current>עברית</span>
-          </button>
-          <div class="lang__menu" data-lang-menu data-open="false" role="menu">
-            <button type="button" class="lang__opt" data-lang-opt="he" role="menuitem" lang="he"><span class="flag" aria-hidden="true">🇮🇱</span> עברית</button>
-            <button type="button" class="lang__opt" data-lang-opt="en" role="menuitem" lang="en"><span class="flag" aria-hidden="true">🇬🇧</span> English</button>
-            <button type="button" class="lang__opt" data-lang-opt="ru" role="menuitem" lang="ru"><span class="flag" aria-hidden="true">🇷🇺</span> Русский</button>
-            <button type="button" class="lang__opt" data-lang-opt="ar" role="menuitem" lang="ar"><span class="flag" aria-hidden="true">🇸🇦</span> العربية</button>
-            <button type="button" class="lang__opt" data-lang-opt="fr" role="menuitem" lang="fr"><span class="flag" aria-hidden="true">🇫🇷</span> Français</button>
-            <p class="lang__note">שים לב: המפגשים עצמם מתקיימים בעברית בלבד.</p>
-          </div>
-        </div>
-
-        <button class="action-btn" onclick="window.print()" title="הדפסת הלוח כמסמך PDF או על דף פיזי">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <polyline points="6 9 6 2 18 2 18 9"></polyline>
-            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
-            <rect x="6" y="14" width="12" height="8"></rect>
+      <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;">
+        <a href="index.html#guide" class="action-btn btn-outline back-guides-link" style="text-decoration:none;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 19 12 12 5"></polyline>
           </svg>
-          <span>הדפסת לוח עבודה / PDF</span>
-        </button>
+          <span>חזרה לכלים במתנה</span>
+        </a>
       </div>
     </header>
 
     <!-- Header Card -->
     <div class="guide-header">
-      <span class="header-sub-tag">כלי אינטראקטיבי &middot; ניהול זמן ותשומת לב</span>
+      <span class="header-sub-tag">כלי אינטראקטיבי</span>
       <h1 class="guide-title">
-        מטריצת אייזנהאוור: <span>תעדוף משימות ועשיית סדר בראש</span>
+        לעשות סדר במשימות: <span>מטריצת אייזנהאוור</span>
       </h1>
       <p class="lead-manifesto">
-        דרך פשוטה להפריד בין מה שבאמת דורש טיפול לבין מה שסתם מלחיץ.<br>
-        ממיינים את המשימות לפי דחיפות וחשיבות, כדי להפסיק לכבות שריפות ולהתמקד במה שמקדם אותך.
+        כשהכול דחוף וחשוב, כלום לא קורה.<br>
+        אתם מפרידים בין מה שבאמת דורש טיפול למה שסתם מרעיש.<br>
+        <strong>ממיינים. מפסיקים לכבות שריפות. מתקדמים.</strong>
       </p>
     </div>
 
@@ -1127,11 +1101,11 @@
             <polyline points="12 6 12 12 16 14"></polyline>
           </svg>
         </div>
-        <h2 class="section-title">למה אנחנו נשאבים לדחוף במקום לחשוב?</h2>
+        <h2 class="section-title">הודעה קופצת? אתם רצים. אבל לאן?</h2>
       </div>
 
-      <p class="text-p">קל להתבלבל בין מה שדחוף לבין מה שחשוב. הודעה שמצפצפת או בקשה של הרגע מרגישות דחופות, אבל ברוב המקרים הן לא מקדמות אותנו לשום מקום.</p>
-      <p class="text-p">המטריצה עוזרת לעצור את התגובה האוטומטית ולחלק כל משימה לארבעה חלקים פשוטים:</p>
+      <p class="text-p">קל לבלבל בין דחוף לחשוב.<br>הודעה מצפצפת. בקשה של הרגע. הכול מרגיש בוער.<br>בפועל? רוב הדברים האלה לא מקדמים אתכם לשום מקום.</p>
+      <p class="text-p">הלוח הזה עוצר את האוטומט. אתם מחלקים כל משימה לארבעה רביעים פשוטים:</p>
 
       <!-- 4 Quadrants Detailed -->
       <h3 style="font-size: 1.25rem; font-weight: 800; color: var(--night-primary); margin-top: 1.75rem; margin-bottom: 0.5rem;">
@@ -1142,60 +1116,60 @@
         <div class="quad-explain-card q1">
           <div class="quad-explain-header">
             <h4 class="quad-explain-title">
-              <span>🔥</span> רביע 1: דחוף וחשוב
+              <span>🔥</span> 1. דחוף וחשוב
             </h4>
-            <span class="quad-badge">לעשות עכשיו</span>
+            <span class="quad-badge">עכשיו</span>
           </div>
           <p class="quad-explain-desc">
-            תקלות בוערות ומשימות עם תאריך יעד קריטי להיום.
+            תקלות בוערות ומשימות עם דד-ליין להיום.
           </p>
           <div class="quad-explain-rule">
-            לטפל מיד, ולשאוף לצמצם אותו דרך תכנון מוקדם.
+            אתם מטפלים עכשיו. מתכננים מראש כדי שיהיו פחות כאלה.
           </div>
         </div>
 
         <div class="quad-explain-card q2">
           <div class="quad-explain-header">
             <h4 class="quad-explain-title">
-              <span>⭐</span> רביע 2: חשוב אך לא דחוף
+              <span>⭐</span> 2. חשוב, לא דחוף
             </h4>
-            <span class="quad-badge">לשריין ביומן</span>
+            <span class="quad-badge">ליומן</span>
           </div>
           <p class="quad-explain-desc">
-            המשימות שבאמת מקדמות אותנו (בריאות, תכנון, למידה). אף אחד לא לוחץ עליך לעשות אותן, ולכן קל לדחות אותן.
+            בריאות. תכנון. למידה. המשימות שבאמת מקדמות אתכם.<br>אף אחד לא לוחץ עליכם לעשות אותן, אז קל לדחות.
           </p>
           <div class="quad-explain-rule">
-            לקבוע לזה זמן קבוע ומוגן ביומן.
+            אתם משריינים להן זמן מוגן ביומן.
           </div>
         </div>
 
         <div class="quad-explain-card q3">
           <div class="quad-explain-header">
             <h4 class="quad-explain-title">
-              <span>⚡</span> רביע 3: דחוף אך לא חשוב
+              <span>⚡</span> 3. דחוף, לא חשוב
             </h4>
-            <span class="quad-badge">להאציל הלאה</span>
+            <span class="quad-badge">להאציל</span>
           </div>
           <p class="quad-explain-desc">
-            משימות שגוזלות זמן, הפרעות ובקשות של הרגע שלא דורשות בהכרח אותך.
+            הפרעות ובקשות של הרגע שלא דורשות דווקא אתכם.
           </p>
           <div class="quad-explain-rule">
-            להאציל למי שיכול להחליף אותך, או להיעזר בכלי AI לביצוע המשימה.
+            אתם מעבירים הלאה למי שיכול לבצע, או נעזרים ב-AI.
           </div>
         </div>
 
         <div class="quad-explain-card q4">
           <div class="quad-explain-header">
             <h4 class="quad-explain-title">
-              <span>🗑️</span> רביע 4: לא דחוף ולא חשוב
+              <span>🗑️</span> 4. לא דחוף, לא חשוב
             </h4>
-            <span class="quad-badge">לוותר ולמחוק</span>
+            <span class="quad-badge">למחוק</span>
           </div>
           <p class="quad-explain-desc">
-            הסחות דעת וגלילה פסיבית במסכים מתוך עייפות.
+            הסחות דעת וגלילה אינסופית מתוך עייפות.
           </p>
           <div class="quad-explain-rule">
-            למחוק בלי ייסורי מצפון.
+            אתם מוחקים. בלי ייסורי מצפון.
           </div>
         </div>
       </div>
@@ -1205,15 +1179,8 @@
     <main class="matrix-app" id="interactive-tool">
       <div class="matrix-app-header">
         <div class="app-title-group">
-          <h2>לוח משימות</h2>
-          <p>מוסיפים משימה, משבצים לרביע המתאים ומנקים את הראש.</p>
-        </div>
-
-        <div class="autosave-pill" id="autosaveStatus">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="20 6 9 17 4 12"></polyline>
-          </svg>
-          <span>נשמר מקומית במכשירך</span>
+          <h2>לוח המשימות שלכם</h2>
+          <p>אתם מוסיפים משימה. בוחרים רביע. מנקים את הראש.</p>
         </div>
       </div>
 
@@ -1225,7 +1192,7 @@
               type="text" 
               id="taskInput" 
               class="task-text-input" 
-              placeholder="מה המשימה שעומדת על הפרק? (לדוגמה: לשריין שעה ביומן לאימון כושר)" 
+              placeholder="מה המשימה שיושבת לך בראש? למשל: לשריין שעה לאימון כושר" 
               autocomplete="off"
               required
             >
@@ -1234,31 +1201,31 @@
                 <line x1="12" y1="5" x2="12" y2="19"></line>
                 <line x1="5" y1="12" x2="19" y2="12"></line>
               </svg>
-              <span>הוסף למטריצה</span>
+              <span>הוסף ללוח</span>
             </button>
           </div>
 
           <div class="quad-selector-group">
-            <span class="quad-selector-label">בחר לאיזה רביע לשבץ:</span>
+            <span class="quad-selector-label">לאן המשימה שייכת?</span>
 
             <div class="quad-choice choice-q1">
               <input type="radio" name="quadChoice" id="choice-q1" value="q1">
-              <label for="choice-q1">🔥 1. דחוף וחשוב (עכשיו)</label>
+              <label for="choice-q1">🔥 1. דחוף וחשוב - עכשיו</label>
             </div>
 
             <div class="quad-choice choice-q2">
               <input type="radio" name="quadChoice" id="choice-q2" value="q2" checked>
-              <label for="choice-q2">⭐ 2. חשוב אך לא דחוף (ביומן)</label>
+              <label for="choice-q2">⭐ 2. חשוב, לא דחוף - ליומן</label>
             </div>
 
             <div class="quad-choice choice-q3">
               <input type="radio" name="quadChoice" id="choice-q3" value="q3">
-              <label for="choice-q3">⚡ 3. דחוף אך לא חשוב (להאציל)</label>
+              <label for="choice-q3">⚡ 3. דחוף, לא חשוב - להאציל</label>
             </div>
 
             <div class="quad-choice choice-q4">
               <input type="radio" name="quadChoice" id="choice-q4" value="q4">
-              <label for="choice-q4">🗑️ 4. לא דחוף ולא חשוב (למחוק)</label>
+              <label for="choice-q4">🗑️ 4. לא דחוף, לא חשוב - למחוק</label>
             </div>
           </div>
         </form>
@@ -1375,47 +1342,85 @@
             <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path>
           </svg>
         </div>
-        <h2 class="section-title">כמה דגשים לעבודה עם הלוח</h2>
+        <h2 class="section-title">ארבעה כללים. בלי תירוצים.</h2>
       </div>
 
       <div class="golden-rules-grid">
         <div class="rule-card">
-          <h4 class="rule-title">1. לשריין זמן לרביע 2</h4>
+          <h4 class="rule-title">1. משריינים זמן לרביע 2</h4>
           <p class="rule-desc">
-            אם לא תקבע זמן מוגדר ביומן לדברים שחשובים לך, השוטף תמיד יבלע אותם.
+            לא קובעים זמן ביומן למה שחשוב לכם? השוטף יבלע את הכול.
           </p>
         </div>
 
         <div class="rule-card">
           <h4 class="rule-title">2. עד 3 משימות ברביע 1</h4>
           <p class="rule-desc">
-            אם הלוח ברביע 1 מלא, לא הכל באמת קריטי. דייק את ההגדרה כדי לא לייצר עומס מיותר.
+            רביע 1 מפוצץ? לא הכול באמת קריטי. אתם מדייקים ומורידים עומס מיותר.
           </p>
         </div>
 
         <div class="rule-card">
-          <h4 class="rule-title">3. להאציל את רביע 3</h4>
+          <h4 class="rule-title">3. מאצילים את רביע 3</h4>
           <p class="rule-desc">
-            לא הכל חייב להתבצע ישירות על ידך. אפשר להעביר משימות הלאה או להשתמש בכלי AI כדי לפנות לעצמך זמן לדברים שחשובים באמת.
+            לא הכול חייב לעבור דרך הידיים שלכם. אתם מעבירים הלאה, או מפילים על AI, ומפנים זמן למה שחשוב.
           </p>
         </div>
 
         <div class="rule-card">
-          <h4 class="rule-title">4. לוותר על רביע 4</h4>
+          <h4 class="rule-title">4. מוחקים את רביע 4</h4>
           <p class="rule-desc">
-            לוותר על פעולה שלא מקדמת אותך זה לא הפסד — זה שקט נפשי ופחות רעש.
+            לוותר על פעולה שלא מקדמת אתכם זה לא הפסד. זה שקט בראש.
           </p>
         </div>
       </div>
     </section>
 
+    <!-- Laser Coaching CTA -->
+    <section class="laser-cta-section" aria-labelledby="laser-cta-title">
+      <div class="laser-cta-copy">
+        <span class="laser-cta-eyebrow">מוכן לצעד הבא שלך?</span>
+        <h2 id="laser-cta-title" class="laser-cta-title">
+          אהבת את הכלי?<br>
+          רוצה עזרה אישית לעשות סדר במשימות שלך?
+        </h2>
+        <p class="laser-cta-text">
+          קראת עליי. הבנת שאני כאן בשבילך.<br>
+          ללוות אותך במקומות שאיש לא ליווה אותי.<br>
+          <strong>אימון לייזר. פגישה אחת ממוקדת בזום. 180 ש״ח.</strong><br>
+          מלא פרטים למטה. נקבע פגישה.
+        </p>
+      </div>
+
+      <form class="funnel-form" data-laser-cta-form data-source-guide="eisenhower-matrix.html" novalidate>
+        <div class="funnel-form-alert" role="alert" aria-live="assertive"></div>
+        <div class="funnel-fields">
+          <div class="funnel-field">
+            <label for="em-cta-name" class="funnel-label">שם מלא<span class="funnel-req" aria-hidden="true">*</span></label>
+            <input id="em-cta-name" name="name" type="text" class="funnel-input" data-field="name" autocomplete="name" required aria-required="true" aria-describedby="em-cta-name-err" placeholder="השם המלא שלך">
+            <span id="em-cta-name-err" class="funnel-error" data-error-for="name"></span>
+          </div>
+          <div class="funnel-field">
+            <label for="em-cta-email" class="funnel-label">מייל<span class="funnel-req" aria-hidden="true">*</span></label>
+            <input id="em-cta-email" name="email" type="text" inputmode="email" class="funnel-input" data-field="email" autocomplete="email" required aria-required="true" aria-describedby="em-cta-email-err" placeholder="name@example.com">
+            <span id="em-cta-email-err" class="funnel-error" data-error-for="email"></span>
+          </div>
+          <div class="funnel-field">
+            <label for="em-cta-phone" class="funnel-label">טלפון<span class="funnel-req" aria-hidden="true">*</span></label>
+            <input id="em-cta-phone" name="phone" type="text" inputmode="tel" class="funnel-input" data-field="phone" autocomplete="tel" required aria-required="true" aria-describedby="em-cta-phone-err" placeholder="050-0000000">
+            <span id="em-cta-phone-err" class="funnel-error" data-error-for="phone"></span>
+          </div>
+        </div>
+        <button type="submit" class="funnel-submit is-locked" aria-disabled="true">כן! מוכן לקחת אותי ברצינות</button>
+      </form>
+    </section>
+
     <!-- Footer -->
     <footer class="guide-footer">
-      <p>&copy; <span id="curYear">2026</span> אסף מורן &middot; כל הזכויות שמורות &middot; asafmoran.co.il</p>
+      <p style="margin-bottom: 0.65rem;">אימון הוא לא טיפול פסיכולוגי, לא טיפול פסיכיאטרי ולא ייעוץ רפואי. והוא לא תחליף להם.</p>
+      <p>&copy; <span id="curYear">2026</span> Asaf Moran &middot; כל הזכויות שמורות &middot; asafmoran.co.il</p>
       <div class="footer-links">
         <a href="index.html">עמוד הבית</a>
-        <a href="decision-guide.html">מדריך לקבלת החלטות</a>
-        <a href="brain-dump-guide.html">מדריך פריקה יומית (Brain Dump)</a>
       </div>
     </footer>
   </main>
@@ -1714,7 +1719,8 @@
       init();
     })();
   </script>
+  <script src="assets/js/config.js"></script>
   <script src="assets/js/accessibility.js"></script>
-  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/guide-funnel.js"></script>
 </body>
 </html>

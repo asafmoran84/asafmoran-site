@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>להאיר את הדרך: מפת הדרכים לפעולה ובהירות | אסף מורן</title>
+  <meta name="description" content="מפת דרכים מעשית לפיתוח אישי, בהירות מחשבתית, ניהול זמן ואנרגיה, הצבת יעדים והרגלים מנצחים מבית אסף מורן.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/accessibility.css">
+  <style>
+    /* ==========================================================================
+       DESIGN SYSTEM: ASAF MORAN (NIGHT TEAL & BRASS ACCENTS)
+       ========================================================================== */
+    :root {
+      --bg-base: #FBF9F5;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F5F1E8;
+      --bg-brass-wash: #FAF4E6;
+      --bg-quote: #F8F5EE;
+      --night-primary: #14313B;
+      --night-body: #1E293B;
+      --night-secondary: #475569;
+      --night-muted: #64748B;
+      --brass-dark: #785415;
+      --brass-core: #9E7428;
+      --brass-rich: #B88E3E;
+      --brass-light: #D4AF37;
+      --brass-border: #DECFAA;
+      --brass-border-subtle: rgba(184, 142, 62, 0.22);
+      --grad-brass: linear-gradient(135deg, #7A5716 0%, #B88E3E 50%, #9E7428 100%);
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-xl: 26px;
+      --shadow-soft: 0 4px 20px -2px rgba(20, 49, 59, 0.05), 0 2px 6px rgba(184, 142, 62, 0.06);
+      --shadow-card: 0 10px 30px -4px rgba(20, 49, 59, 0.07), 0 2px 8px rgba(184, 142, 62, 0.08);
+      --shadow-hover: 0 14px 34px -4px rgba(20, 49, 59, 0.12), 0 4px 12px rgba(184, 142, 62, 0.14);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; scroll-behavior: smooth; background-color: var(--bg-base); color: var(--night-body); }
+    body {
+      font-family: "Heebo", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.8;
+      min-height: 100vh;
+      background: radial-gradient(ellipse 90% 50% at 50% -5%, #F5EEE1 0%, transparent 70%), var(--bg-base);
+      padding: 1.5rem 1.25rem 5rem;
+      position: relative;
+    }
+    .container { position: relative; z-index: 1; max-width: 860px; margin-inline: auto; }
+    
+    /* Top Banner required by user */
+    .source-basis-banner {
+      background: #14313B;
+      color: #FAF4E5;
+      padding: 0.9rem 1.4rem;
+      text-align: center;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: 0.03em;
+      border: 1.5px solid var(--brass-rich);
+      border-radius: var(--radius-md);
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .top-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--brass-border);
+      color: var(--brass-dark);
+      padding: 0.5rem 1.15rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: var(--shadow-soft);
+      transition: all 0.2s ease;
+    }
+    .action-btn:hover { background: var(--bg-brass-wash); border-color: var(--brass-rich); transform: translateY(-1px); }
+
+    /* Header */
+    .guide-header {
+      text-align: center;
+      padding: 3.25rem 2.25rem 2.75rem;
+      border-radius: var(--radius-xl);
+      background: var(--bg-surface);
+      border: 1px solid var(--brass-border);
+      box-shadow: var(--shadow-card);
+      margin-bottom: 2.25rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .guide-header::after {
+      content: "";
+      position: absolute;
+      top: 0; right: 15%; left: 15%; height: 3.5px;
+      background: var(--grad-brass);
+    }
+    .header-badge {
+      display: inline-block;
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--brass-dark);
+      background: var(--bg-brass-wash);
+      border: 1px solid var(--brass-border);
+      padding: 0.35rem 1.1rem;
+      border-radius: 99px;
+      margin-bottom: 1rem;
+    }
+    .guide-title {
+      font-family: "Heebo", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: clamp(2.1rem, 4.5vw, 2.9rem);
+      font-weight: 900;
+      color: var(--night-primary);
+      line-height: 1.25;
+      margin-bottom: 1.25rem;
+    }
+    .guide-title span {
+      background: var(--grad-brass);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .guide-lead {
+      font-size: 1.15rem;
+      line-height: 1.85;
+      color: var(--night-body);
+      max-width: 740px;
+      margin-inline: auto;
+    }
+    .guide-lead strong { color: var(--brass-dark); }
+
+    /* Section Cards */
+    .section-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--brass-border);
+      border-radius: var(--radius-lg);
+      padding: 2.25rem;
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow-card);
+      transition: box-shadow 0.25s ease;
+    }
+    .section-card:hover { box-shadow: var(--shadow-hover); }
+
+    .step-banner {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      margin-bottom: 1.5rem;
+      border-bottom: 2px solid var(--bg-subtle);
+      padding-bottom: 1.25rem;
+    }
+    .step-number {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--night-primary);
+      border: 2px solid var(--brass-rich);
+      display: grid;
+      place-items: center;
+      font-family: "Heebo", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-weight: 900;
+      font-size: 1.4rem;
+      color: #FAF4E5;
+      flex-shrink: 0;
+    }
+    .step-info h2 {
+      font-family: "Heebo", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--night-primary);
+      line-height: 1.25;
+      margin-bottom: 0.25rem;
+    }
+    .step-info p { font-size: 0.98rem; color: var(--night-secondary); }
+
+    .card-body p { margin-bottom: 1.2rem; font-size: 1.05rem; }
+    .card-body strong { color: var(--night-primary); }
+
+    /* Feature Grid */
+    .feature-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+    @media (min-width: 680px) { .feature-grid { grid-template-columns: 1fr 1fr; } }
+    .feature-item {
+      background: var(--bg-subtle);
+      border: 1px solid var(--brass-border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+    }
+    .feature-item h3 {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--night-primary);
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .feature-item p { font-size: 0.96rem; margin-bottom: 0; color: var(--night-secondary); }
+
+    /* Verbatim Quote Box */
+    .quote-box {
+      background: linear-gradient(135deg, #FFFDF8 0%, #FAF4E5 100%);
+      border: 1.5px solid var(--brass-border);
+      border-right: 5px solid var(--brass-rich);
+      border-radius: var(--radius-md);
+      padding: 1.4rem 1.6rem;
+      margin: 1.6rem 0;
+      box-shadow: var(--shadow-soft);
+    }
+    .quote-text {
+      font-family: "Heebo", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 1.18rem;
+      font-weight: 700;
+      line-height: 1.65;
+      color: var(--night-primary);
+      margin-bottom: 0.6rem;
+    }
+    .quote-author {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--brass-dark);
+      text-align: left;
+      direction: ltr;
+    }
+
+    /* Worksheet / Exercise Box */
+    .exercise-box {
+      background: #FDFBF7;
+      border: 1.5px dashed var(--brass-rich);
+      border-radius: var(--radius-md);
+      padding: 1.5rem 1.75rem;
+      margin: 1.75rem 0 0.5rem;
+    }
+    .exercise-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--brass-dark);
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .exercise-list { list-style: none; padding: 0; }
+    .exercise-list li {
+      position: relative;
+      padding-inline-start: 1.6rem;
+      margin-bottom: 0.65rem;
+      font-size: 0.98rem;
+    }
+    .exercise-list li::before {
+      content: "✔";
+      position: absolute;
+      inset-inline-start: 0;
+      color: var(--brass-core);
+      font-weight: 900;
+    }
+
+    /* Practical Table */
+    .clarity-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.5rem 0;
+      background: var(--bg-surface);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--brass-border);
+    }
+    .clarity-table th {
+      background: var(--bg-brass-wash);
+      color: var(--night-primary);
+      padding: 0.9rem 1.1rem;
+      font-family: "Heebo", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-weight: 800;
+      font-size: 1.02rem;
+      text-align: right;
+      border-bottom: 1.5px solid var(--brass-border);
+    }
+    .clarity-table td {
+      padding: 0.9rem 1.1rem;
+      border-bottom: 1px solid var(--bg-subtle);
+      font-size: 0.96rem;
+      vertical-align: top;
+    }
+    .clarity-table tr:last-child td { border-bottom: none; }
+
+    /* Footer & CTA */
+    .cta-footer-card {
+      text-align: center;
+      background: var(--night-primary);
+      color: #FAF4E5;
+      border-radius: var(--radius-xl);
+      padding: 3rem 2rem;
+      margin-top: 3rem;
+      border: 2px solid var(--brass-rich);
+      box-shadow: var(--shadow-card);
+    }
+    .cta-footer-card h2 {
+      font-family: "Heebo", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      color: #FFFFFF;
+    }
+    .cta-footer-card p {
+      max-width: 600px;
+      margin: 0 auto 1.75rem;
+      color: #CBD5E1;
+      font-size: 1.05rem;
+    }
+    .btn-wa {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: #25D366;
+      color: #FFFFFF;
+      padding: 0.85rem 2rem;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      text-decoration: none;
+      transition: all 0.25s ease;
+      box-shadow: 0 4px 15px rgba(37, 211, 102, 0.35);
+    }
+    .btn-wa:hover {
+      background: #1EBE5D;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 22px rgba(37, 211, 102, 0.45);
+    }
+    .disclaimer-box {
+      margin-top: 2rem;
+      font-size: 0.84rem;
+      color: #94A3B8;
+      line-height: 1.6;
+      border-top: 1px solid rgba(255,255,255,0.12);
+      padding-top: 1.25rem;
+      max-width: 680px;
+      margin-inline: auto;
+    }
+
+    @media print {
+      body { background: #FFFFFF; padding: 0; color: #000; }
+      .source-basis-banner, .section-card, .guide-header { box-shadow: none; border: 1px solid #CCC; }
+      .top-actions, .btn-wa { display: none !important; }
+    }
+  </style>
+  <script src="assets/js/guide-guard.js"></script>
+</head>
+<body>
+  <div class="container">
+    
+    <!-- User Requirement: First line prominent source basis -->
+    <div class="source-basis-banner">
+      ### מבוסס על הקובץ: להאיר את הדרך מפת דרכים ###
+    </div>
+
+    <!-- Navigation Top Actions -->
+    <div class="top-actions">
+      <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
+        <a href="index.html#guide" class="action-btn">
+          <span>חזרה למדריכים</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        </a>
+        <a href="guides-collection.html" class="action-btn">
+          <span>ריכוז כל המדריכים</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+        </a>
+      </div>
+      <button onclick="window.print()" class="action-btn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+        <span>הדפסה ושמירה</span>
+      </button>
+    </div>
+
+    <!-- Main Header Card -->
+    <header class="guide-header">
+      <span class="header-badge">מפת דרכים מעשית לפעולה</span>
+      <h1 class="guide-title">להאיר את הדרך: <span>מערכת הפעלה לבהירות והגשמה</span></h1>
+      <p class="guide-lead">
+        התפתחות אישית אינה הבטחה רוחנית מופשטת ולא רגע של קסם חד-פעמי. היא <strong>מערך שיטתי של החלטות יומיומיות, ניהול מודע של אנרגיה וזמן, ובחירה מודעת בעשייה עקבית</strong>.
+        מדריך זה מפרק את המסע לשלבים מדידים ומעשיים, מהקרקע המוצקה של ההווה ועד להגשמת יעדים בביטחון ובמיקוד.
+      </p>
+    </header>
+
+    <!-- Chapter 1 -->
+    <section class="section-card">
+      <div class="step-banner">
+        <div class="step-number">01</div>
+        <div class="step-info">
+          <h2>המסע להתפתחות אישית: ממיפוי מציאות לתנועה</h2>
+          <p>הכרה במצב הקיים, הבנת הפוטנציאל והגדרת כיוון צמיחה</p>
+        </div>
+      </div>
+      <div class="card-body">
+        <p>
+          כל שינוי משמעותי מתחיל מנקודת מוצא אחת: <strong>ראיית המציאות בדיוק כפי שהיא, ללא ייפוי וללא הלקאה עצמית</strong>. 
+          כאשר אנחנו חשים תקיעות או שחיקה, הנטייה הטבעית היא להמתין לתנאים מושלמים או להשראה חיצונית. בפועל, בהירות נוצרת רק מתוך תנועה.
+        </p>
+        <p>
+          המסע אינו ניסיון להפוך לאדם אחר, אלא פיתוח היכולת להוציא לפועל את הכישורים והעוצמות שכבר קיימים בך, תוך יצירת הרגלים שמשרתים את המטרות שבחרת.
+        </p>
+
+        <div class="feature-grid">
+          <div class="feature-item">
+            <h3><span>🎯</span> בהירות כיוון</h3>
+            <p>הגדרה חדה של מה שבאמת חשוב לך כעת, במקום לרוץ על אוטומט בעקבות ציפיות של אחרים.</p>
+          </div>
+          <div class="feature-item">
+            <h3><span>⚡</span> מעבר לפעולה</h3>
+            <p>החלפת התלבטות אין-סופית בצעדים קטנים ומיידיים שמייצרים מומנטום של הצלחה.</p>
+          </div>
+        </div>
+
+        <div class="exercise-box">
+          <div class="exercise-title">תרגיל מעשי: מפת המצב הקיים</div>
+          <ul class="exercise-list">
+            <li>רשום על דף שלושה תחומים בחייך (עבודה, בריאות, מערכות יחסים) שבהם דרושה בהירות חדשה.</li>
+            <li>ליד כל תחום, נסח פעולה אחת פשוטה, שאינה תלויה באף גורם חיצוני, שתוכל לבצע כבר ב-24 השעות הקרובות.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 2 -->
+    <section class="section-card">
+      <div class="step-banner">
+        <div class="step-number">02</div>
+        <div class="step-info">
+          <h2>הבסיס האיתן: מיפוי ערכים, חוזקות ומשאבים</h2>
+          <p>בניית תשתית אישית שאינה מתערערת ממשבי רוח חולפים</p>
+        </div>
+      </div>
+      <div class="card-body">
+        <p>
+          אי אפשר לבנות תוכנית עבודה יציבה על בסיס הנחות מעורפלות. הבסיס לכל תהליך עבודה אפקטיבי הוא <strong>היכרות מפוכחת עם סרגל הערכים המוביל שלך ועם החוזקות המרכזיות שלך</strong>.
+        </p>
+        <p>
+          כשאתה פועל בהלימה לערכי הליבה שלך (כמו חופש בחירה, מקצוענות, משפחה או יצירה), ההחלטות הופכות פשוטות יותר, והמאמץ מפסיק להרגיש כמו שחיקה.
+        </p>
+
+        <div class="exercise-box">
+          <div class="exercise-title">תרגיל עבודה: עוגני הכוח וההתרחבות</div>
+          <ul class="exercise-list">
+            <li><strong>5 החוזקות המנצחות:</strong> זהה חמש יכולות שהוכחת בעבר שהביאו אותך לתוצאות טובות.</li>
+            <li><strong>5 נקודות לעיגון:</strong> סמן חולשות או הרגלים מעכבים שדורשים גידור מערכתי (למשל: סביבת עבודה לא מאורגנת, היעדר לוח זמנים מוגדר).</li>
+            <li><strong>תמונת יום עבודה אידיאלי:</strong> תאר בפסקה קצרה כיצד נראה יום עבודה מאוזן, ממוקד ומספק בחייך.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 3 -->
+    <section class="section-card">
+      <div class="step-banner">
+        <div class="step-number">03</div>
+        <div class="step-info">
+          <h2>ביטחון עצמי מבוסס עשייה וניהול שיח פנימי</h2>
+          <p>החלפת ספקות וחששות בהוכחות מעשיות בשטח</p>
+        </div>
+      </div>
+      <div class="card-body">
+        <p>
+          ביטחון עצמי אינו תחושה מולדת שממתינים לה, אלא <strong>תוצר לוואי של עשייה שחוזרת על עצמה</strong>. 
+          המוח האנושי נוטה להפריז בהערכת סיכונים ולייצר נרטיבים מעכבים כמו אני עדיין לא מוכן או זה עלול להיכשל.
+        </p>
+        <p>
+          ניהול מחשבות אינו דורש חשיבה חיובית עיוורת, אלא <strong>חשיבה מציאותית ומקדמת</strong>: הפרדת עובדות מפרשנויות, ובדיקה מעשית האם המחשבה מקדמת אותך לעבר המטרה או כולאת אותך בהיסוס.
+        </p>
+
+        <table class="clarity-table">
+          <thead>
+            <tr>
+              <th>נרטיב מעכב (עמדת הנמנע)</th>
+              <th>ניסוח מציאותי מקדם (עמדת הנוכח)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>אני לא יודע מספיק, אין לי סיכוי להצליח בזה</td>
+              <td>אני מחזיק בכלים מספקים כדי להתחיל, ואת הפערים אלמד תוך כדי תנועה</td>
+            </tr>
+            <tr>
+              <td>אם אעשה טעות זו תהיה הוכחה שאני לא מתאים</td>
+              <td>כל טעות היא משוב מדויק שמחדד את הצעד הבא שלי ומקצר את הדרך</td>
+            </tr>
+            <tr>
+              <td>אין לי מספיק זמן או אנרגיה כרגע</td>
+              <td>אני מקדיש 15 דקות ממוקדות למשימה אחת בלבד, ומתקדם משם</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Chapter 4 -->
+    <section class="section-card">
+      <div class="step-banner">
+        <div class="step-number">04</div>
+        <div class="step-info">
+          <h2>הגדרת יעדים מדויקת ופירוק למיקרו-משימות</h2>
+          <p>ממעבר מרצונות כלליים ליעדים מדידים וברי-ביצוע</p>
+        </div>
+      </div>
+      <div class="card-body">
+        <p>
+          מטרה שאינה מנוסחת בבירור נשארת בגדר משאלה. כדי שמטרה תניע פעולה, עליה להיות חדה, קשורה בלוח זמנים, ומפורקת לחלקים כה קטנים שאינם מעוררים התנגדות פנימית.
+        </p>
+        <p>
+          עקרון <strong>הצעד הקטן והמנצח</strong> קובע: מוטב לבצע פעולה זעירה ומדויקת מדי יום (כמו כתיבת פסקה אחת, שליחת מייל בודד, או הליכה של 10 דקות) מאשר לתכנן מהפכה גדולה שמתמוססת לאחר יומיים.
+        </p>
+
+        <div class="exercise-box">
+          <div class="exercise-title">סכמת יעדים ממוקדת SMART</div>
+          <ul class="exercise-list">
+            <li><strong>ספציפי (Specific):</strong> מה בדיוק התוצר המבוקש? (למשל: סגירת טיוטת חוזה, ולא לטפל בעניינים).</li>
+            <li><strong>מדיד (Measurable):</strong> איך תדע בדיוק שהמשימה הושלמה במלואה?</li>
+            <li><strong>בר-השגה (Achievable):</strong> האם יש בידך את המשאבים הנדרשים לצעד הנוכחי?</li>
+            <li><strong>רלוונטי (Relevant):</strong> האם צעד זה משרת ישירות את המטרה השנתית/העסקית שלך?</li>
+            <li><strong>תחום בזמן (Time-bound):</strong> יום ושעה מוגדרים לביצוע ביומן.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 5 -->
+    <section class="section-card">
+      <div class="step-banner">
+        <div class="step-number">05</div>
+        <div class="step-info">
+          <h2>ניהול אנרגיה וקשב לצד ניהול זמן</h2>
+          <p>זיהוי שעות שיא, מניעת דליפות תשומת לב ועבודה במקטעים</p>
+        </div>
+      </div>
+      <div class="card-body">
+        <p>
+          זמן הוא משאב קבוע, אך <strong>רמת האנרגיה והמיקוד שלך היא משאב משתנה שניתן לנהל ולהגביר</strong>. אנשים רבים מנהלים יומן צפוף אך מוצאים את עצמם חסרי יכולת ריכוז מול המשימות המרכזיות.
+        </p>
+        <p>
+          ניהול אנרגיה מוצלח דורש זיהוי של שעות הזהב שלך ביום (שעות של חדות קוגניטיבית גבוהה) והקדשתן למשימות החשובות באמת, תוך דחיית משימות מנהלתיות ושגרתיות לשעות של אנרגיה נמוכה.
+        </p>
+
+        <div class="feature-grid">
+          <div class="feature-item">
+            <h3><span>🛡️</span> חסימת מסיחי דעת</h3>
+            <p>השתקת התראות וסגירת לשוניות מיותרות בזמן עבודה ממוקדת כדי לשמור על רצף מחשבתי.</p>
+          </div>
+          <div class="feature-item">
+            <h3><span>🔋</span> הפוגות יזומות</h3>
+            <p>הפסקות קצרות של נשימה, שתייה ומתיחה בין מקטעי עבודה מונעות צניחת אנרגיה חדה.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 6 -->
+    <section class="section-card">
+      <div class="step-banner">
+        <div class="step-number">06</div>
+        <div class="step-info">
+          <h2>בניית הרגלים יציבים ושגרת בוקר מעצימה</h2>
+          <p>הפיכת עשייה נכונה לדפוס אוטומטי שאינו תלוי בכוח רצון רגעי</p>
+        </div>
+      </div>
+      <div class="card-body">
+        <p>
+          כוח רצון הוא משאב מתכלה. אם תצטרך לנהל משא ומתן עם עצמך בכל בוקר מחדש האם לפעול, הסיכוי לעקביות צונח. 
+          <strong>הסוד לעקביות טמון בהפיכת פעולות המפתח להרגלים מוטמעים</strong>.
+        </p>
+        <p>
+          הצמדת הרגל חדש להרגל קיים (למשל: תכנון 3 משימות היום מיד לאחר כוס המים הראשונה בבוקר) מפחיתה דרמטית את החיכוך המנטלי ומבטיחה יישום.
+        </p>
+
+        <div class="exercise-box">
+          <div class="exercise-title">עוגני שגרת בוקר מנצחת</div>
+          <ul class="exercise-list">
+            <li><strong>שחרור עומס (Brain Dump):</strong> פריקה קצרה של כל המטלות המרחפות בראש על דף נייר.</li>
+            <li><strong>בחירת ה-אחת הגדולה:</strong> סימון המשימה האחת שאם תושלם היום, היום הזה ייחשב להצלחה מובהקת.</li>
+            <li><strong>התחלה ללא מסכים:</strong> הקדשת 20 הדקות הראשונות להתארגנות מודעת ולא לגלילה פסיבית ברשתות.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 7 -->
+    <section class="section-card">
+      <div class="step-banner">
+        <div class="step-number">07</div>
+        <div class="step-info">
+          <h2>תקשורת בהירה והצבת גבולות מקצועיים ואישיים</h2>
+          <p>העברת מסרים מדויקת, הקשבה פעילה ואמירת לא מתוך כבוד עצמי</p>
+        </div>
+      </div>
+      <div class="card-body">
+        <p>
+          איכות החיים והתוצאות שלנו מושפעות ישירות מאיכות מערכות היחסים והאינטראקציות שלנו. 
+          תקשורת אפקטיבית אינה שכנוע כוחני, אלא <strong>יכולת להקשיב למה שנאמר בין השורות, לנסח ציפיות בבהירות, ולעמוד על גבולות אישיים</strong>.
+        </p>
+        <p>
+          היכולת לומר לא לדברים שאינם משרתים את סדרי העדיפויות שלך היא התנאי ההכרחי ליכולת לומר כן אמיתי ומחויב לדברים שחשובים לך.
+        </p>
+      </div>
+    </section>
+
+    <!-- Chapter 8 -->
+    <section class="section-card">
+      <div class="step-banner">
+        <div class="step-number">08</div>
+        <div class="step-info">
+          <h2>חוסן נפשי: הפקת תובנות מכישלונות ואכזבות</h2>
+          <p>הפיכת חיכוך וקשיים למנוף לצמיחה והתפתחות מואצת</p>
+        </div>
+      </div>
+      <div class="card-body">
+        <p>
+          אין מסלול הגשמה נטול מהמורות, דחיות או אכזבות. ההבדל בין מי שממצה את הפוטנציאל לבין מי שמוותר אינו היעדר מכשולים, אלא <strong>הפרשנות והתגובה למכשול</strong>.
+        </p>
+        <p>
+          במקום לראות בתוצאה לא רצויה עדות לכישלון אישי, אנו בוחנים אותה כנתון מעבדתי: מה עבד? מה לא פעל כמצופה? ואיזו התאמה יש לבצע כעת?
+        </p>
+      </div>
+    </section>
+
+    <!-- Chapter 9 -->
+    <section class="section-card">
+      <div class="step-banner">
+        <div class="step-number">09</div>
+        <div class="step-info">
+          <h2>ארגז הכלים המעשי: תרגולים יומיים מוכחים</h2>
+          <p>טכניקות מעשיות להטמעה בשגרת השבוע</p>
+        </div>
+      </div>
+      <div class="card-body">
+        <p>
+          כדי לשמר את ההתקדמות, לפניך שלושת כלי העבודה היומיומיים שמייצרים יציבות לאורך זמן:
+        </p>
+
+        <div class="feature-grid">
+          <div class="feature-item">
+            <h3><span>📝</span> יומן מעקב הצלחות</h3>
+            <p>רישום של 3 הצלחות קטנות בסוף כל יום. זהו אימון מוכח למוח לזהות התקדמות במקום לחפש חסרים.</p>
+          </div>
+          <div class="feature-item">
+            <h3><span>⏱️</span> מקטעי מיקוד עמוק (Sprint)</h3>
+            <p>עבודה של 25 עד 45 דקות על משימה אחת בודדת, ללא כל הסחת דעת, ולאחריה 5 דקות התאווררות.</p>
+          </div>
+          <div class="feature-item">
+            <h3><span>🔍</span> תחקיר שבועי קצר</h3>
+            <p>10 דקות ביום חמישי או שישי: מה קידם אותי השבוע? מה תקע אותי? ומה הפעולה הראשונה לשבוע הבא?</p>
+          </div>
+          <div class="feature-item">
+            <h3><span>📜</span> הצהרת כוונות אישית</h3>
+            <p>משפט תמציתי אחד שמגדיר את זהות הפעולה שלך לתקופה הקרובה, תלוי במקום גלוי לעין.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 10 & Quotes -->
+    <section class="section-card">
+      <div class="step-banner">
+        <div class="step-number">10</div>
+        <div class="step-info">
+          <h2>סיכום והמשך הדרך: למידה מתמדת ומבט קדימה</h2>
+          <p>העמקת התוצאות, שימור המומנטום ועקרונות מעוררי השראה</p>
+        </div>
+      </div>
+      <div class="card-body">
+        <p>
+          הצלחה ואיכות חיים אינן קו סיום סטטי אליו מגיעים ואז עוצרים. הן הרגל יומיומי של למידה, התאמה וסקרנות מתמדת. 
+          ככל שתמשיך לחקור, להעשיר את ארגז הכלים שלך ולפעול מתוך בהירות, כך גבולות האפשר שלך יתרחבו.
+        </p>
+        
+        <p>
+          להלן שלושה ציטוטי מפתח מובילים שיש לזכור ולשאת עמך בכל צומת החלטה:
+        </p>
+
+        <!-- VERBATIM QUOTES FROM ORIGINAL FILE -->
+        <div class="quote-box">
+          <div class="quote-text">
+            הדרך הכי טובה לחזות את העתיד היא ליצור אותו
+          </div>
+          <div class="quote-author">- אברהם לינקולן</div>
+        </div>
+
+        <div class="quote-box">
+          <div class="quote-text">
+            כל כישלון הוא הזדמנות להתחיל מחדש, והפעם בצורה חכמה יותר
+          </div>
+          <div class="quote-author">- הנרי פורד</div>
+        </div>
+
+        <div class="quote-box">
+          <div class="quote-text">
+            הגדר את ההצלחה במונחים שלך, השג אותה בתנאים שלך, ואל תוותר עד שתשיג אותה
+          </div>
+          <div class="quote-author">- אופרה ווינפרי</div>
+        </div>
+
+        <div class="exercise-box">
+          <div class="exercise-title">תרגיל סיום: כתיבת חזון אישי מעשי</div>
+          <p style="margin-bottom:0.75rem; font-size:0.95rem; color:var(--night-secondary);">
+            הקדש 15 דקות במקום שקט לענות על שלוש שאלות אלו בכתב יד:
+          </p>
+          <ul class="exercise-list">
+            <li>היכן בדיוק אני רוצה לראות את עצמי בעוד 12 חודשים מבחינת עיסוק, איזון ושקט נפשי?</li>
+            <li>מהם שלושת ההרגלים המרכזיים שעלי לשמר בעקביות כדי להגיע לשם?</li>
+            <li>מה הצעד האחד, הממשי והקטן, שאני מתחייב לבצע כבר מחר בבוקר?</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA & Footer Section -->
+    <footer class="cta-footer-card">
+      <h2>רוצה להפוך את מפת הדרכים לפעולה יומיומית?</h2>
+      <p>
+        בהירות אמיתית מושגת כשמפסיקים להתלבט לבד ומתחילים לפעול בתוך מסגרת אימונית מדויקת ומחייבת. 
+        בוא נבנה יחד את סדר היום והצעדים הבאים שלך.
+      </p>
+      <a href="https://wa.me/972544601984?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%90%D7%A1%D7%A3%2C%20%D7%A7%D7%A8%D7%90%D7%AA%D7%99%20%D7%90%D7%AA%20%D7%9E%D7%A4%D7%AA%20%D7%94%D7%93%D7%A8%D7%9B%D7%99%D7%9D%20%D7%95%D7%90%D7%A0%D7%99%20%D7%A8%D7%95%D7%A6%D7%94%20%D7%9C%D7%AA%D7%90%D7%95%D7%9F%20%D7%A9%D7%99%D7%97%D7%AA%20%D7%94%D7%99%D7%9B%D7%A8%D7%95%D7%AA" class="btn-wa" target="_blank" rel="noopener noreferrer">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2z"/></svg>
+        <span>פנייה ישירה לאסף ב-WhatsApp</span>
+      </a>
+      <div class="disclaimer-box">
+        הבהרה: תהליך האימון אינו מהווה תחליף לייעוץ רפואי, פסיכולוגי או פסיכיאטרי. כל המידע והכלים המוצגים מיועדים לפיתוח אישי, בהירות מחשבתית ועשייה פרקטית מודעת.
+        <br>© כל הזכויות שמורות לאסף מורן.<br>כל ציטוט הובא כלשונו. משמעותו מעוגנת כזכויות יוצרים של הכותב, אסף מורן.
+      </div>
+    </footer>
+
+  </div>
+</body>
+</html>

@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>מדריך פריקה יומית (Brain Dump) | לילה ופליז על רקע בהיר</title>
+  <title>מדיטציה לראש - פריקה יומית | אסף מורן</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&family=Frank+Ruhl+Libre:wght@500;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/accessibility.css">
   <style>
     /* ==========================================================================
@@ -67,7 +67,7 @@
     }
 
     body {
-      font-family: "Heebo", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      font-family: "Heebo", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       line-height: 1.75;
       min-height: 100vh;
       background:
@@ -107,34 +107,6 @@
       flex-wrap: wrap;
     }
 
-    .palette-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.65rem;
-      padding: 0.4rem 0.95rem;
-      border-radius: 999px;
-      background: var(--bg-surface);
-      border: 1px solid var(--brass-border);
-      box-shadow: var(--shadow-soft);
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: var(--night-primary);
-    }
-
-    .swatch-pair {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .swatch {
-      width: 13px;
-      height: 13px;
-      border-radius: 50%;
-    }
-    .swatch.night { background: var(--night-primary); }
-    .swatch.brass { background: var(--brass-rich); box-shadow: 0 0 5px rgba(184, 142, 62, 0.4); }
-
     .action-btn {
       display: inline-flex;
       align-items: center;
@@ -156,6 +128,16 @@
       background: var(--bg-brass-wash);
       border-color: var(--brass-rich);
       transform: translateY(-1px);
+    }
+
+    .action-btn.btn-outline {
+      color: var(--night-secondary);
+      border-color: #CBD5E1;
+    }
+    .action-btn.btn-outline:hover {
+      background: #F1F5F9;
+      color: var(--night-primary);
+      border-color: #94A3B8;
     }
 
     /* Mandatory Physical Paper Banner */
@@ -231,7 +213,7 @@
     }
 
     .guide-title {
-      font-family: "Frank Ruhl Libre", Georgia, serif;
+      font-family: "Heebo", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       font-size: clamp(2rem, 4.5vw, 2.85rem);
       font-weight: 900;
       line-height: 1.25;
@@ -293,7 +275,7 @@
     }
 
     .section-title {
-      font-family: "Frank Ruhl Libre", Georgia, serif;
+      font-family: "Heebo", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       font-size: 1.6rem;
       font-weight: 800;
       color: var(--night-primary);
@@ -435,7 +417,7 @@
       border: 2px solid var(--brass-rich);
       display: grid;
       place-items: center;
-      font-family: "Frank Ruhl Libre", serif;
+      font-family: "Heebo", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       font-weight: 900;
       font-size: 1.3rem;
       color: #FAF4E5;
@@ -493,7 +475,7 @@
     }
 
     .timer-display {
-      font-family: "Frank Ruhl Libre", monospace, serif;
+      font-family: "Heebo", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       font-size: clamp(3.2rem, 7vw, 4.2rem);
       font-weight: 900;
       letter-spacing: 0.04em;
@@ -798,6 +780,8 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="assets/css/guide-funnel.css">
+  <script src="assets/js/guide-guard.js"></script>
 </head>
 <body>
   <a href="#main-content" class="skip-to-content">דלג לתוכן המרכזי</a>
@@ -806,46 +790,24 @@
     
     <!-- Top Action Bar -->
     <div class="top-actions">
-      <a href="index.html" class="action-btn btn-outline back-link" style="text-decoration:none;">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <line x1="19" y1="12" x2="5" y2="12"></line>
-          <polyline points="12 19 19 12 12 5"></polyline>
-        </svg>
-        <span>חזרה לאתר הראשי</span>
-      </a>
-
-      <div class="palette-badge">
-        <div class="swatch-pair">
-          <span class="swatch night" title="דיו כחול-לילה (Night Navy Ink)"></span>
-          <span class="swatch brass" title="פליז מוזהב (Brushed Brass)"></span>
-        </div>
-        <span>פלטת לילה ופליז על רקע בהיר (Fine Stationery)</span>
+      <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;">
+        <a href="index.html#guide" class="action-btn btn-outline back-guides-link" style="text-decoration:none;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 19 12 12 5"></polyline>
+          </svg>
+          <span>חזרה לכלים במתנה</span>
+        </a>
       </div>
 
       <div style="display:flex;align-items:center;gap:0.65rem;">
-        <!-- Language Switcher -->
-        <div class="lang">
-          <button type="button" class="lang__btn" data-lang-toggle aria-expanded="false" aria-haspopup="true" aria-label="בחירת שפה">
-            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;fill:currentColor;"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.9 6h-2.6a15.6 15.6 0 0 0-1.4-3.6A8 8 0 0 1 18.9 8zM12 4c.7 1 1.3 2.4 1.7 4h-3.4c.4-1.6 1-3 1.7-4zM4.3 14a8 8 0 0 1 0-4h3a17.7 17.7 0 0 0 0 4h-3zm.8 2h2.6c.3 1.3.8 2.5 1.4 3.6A8 8 0 0 1 5.1 16zm2.6-8H5.1a8 8 0 0 1 4-3.6A15.6 15.6 0 0 0 7.7 8zM12 20c-.7-1-1.3-2.4-1.7-4h3.4c-.4 1.6-1 3-1.7 4zm2.1-6H9.9a15.6 15.6 0 0 1 0-4h4.2a15.6 15.6 0 0 1 0 4zm.8 5.6c.6-1.1 1.1-2.3 1.4-3.6h2.6a8 8 0 0 1-4 3.6zm1.8-5.6a17.7 17.7 0 0 0 0-4h3a8 8 0 0 1 0 4h-3z"/></svg>
-            <span data-lang-current>עברית</span>
-          </button>
-          <div class="lang__menu" data-lang-menu data-open="false" role="menu">
-            <button type="button" class="lang__opt" data-lang-opt="he" role="menuitem" lang="he"><span class="flag" aria-hidden="true">🇮🇱</span> עברית</button>
-            <button type="button" class="lang__opt" data-lang-opt="en" role="menuitem" lang="en"><span class="flag" aria-hidden="true">🇬🇧</span> English</button>
-            <button type="button" class="lang__opt" data-lang-opt="ru" role="menuitem" lang="ru"><span class="flag" aria-hidden="true">🇷🇺</span> Русский</button>
-            <button type="button" class="lang__opt" data-lang-opt="ar" role="menuitem" lang="ar"><span class="flag" aria-hidden="true">🇸🇦</span> العربية</button>
-            <button type="button" class="lang__opt" data-lang-opt="fr" role="menuitem" lang="fr"><span class="flag" aria-hidden="true">🇫🇷</span> Français</button>
-            <p class="lang__note">שים לב: המפגשים עצמם מתקיימים בעברית בלבד.</p>
-          </div>
-        </div>
-
         <button class="action-btn" onclick="window.print()" title="שמור כ-PDF או הדפס למשרד">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <polyline points="6 9 6 2 18 2 18 9"></polyline>
             <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
             <rect x="6" y="14" width="12" height="8"></rect>
           </svg>
-          הדפסה / PDF
+          <span>הדפסה / PDF</span>
         </button>
       </div>
     </div>
@@ -861,19 +823,19 @@
         </svg>
       </div>
       <div class="notice-text">
-        <strong>כלל ברזל: הפריקה נכתבת אך ורק בכתב יד על גבי נייר אמיתי.</strong>
-        ללא מסכים, ללא מקלדות וללא אפליקציות פתקים. החיבור הפיזי בין היד, העט, סיבי הנייר וההשלכה לפח הוא מהות הפרוטוקול.
+        <strong>כלל ברזל: אתם כותבים אך ורק בכתב יד על נייר אמיתי.</strong>
+        <span>בלי מסכים. בלי מקלדת. בלי אפליקציות פתקים. היד, העט, הנייר והפח - זה כל הסיפור.</span>
       </div>
     </div>
 
     <!-- Header / Hero -->
     <header class="guide-header">
-      <span class="header-sub-tag">פרוטוקול היגיינה מנטלית</span>
-      <h1 class="guide-title">כתיבת פריקה יומית <span>(Brain Dump)</span></h1>
+      <span class="header-sub-tag">תרגיל כתיבה + טיימר</span>
+      <h1 class="guide-title">מדיטציה לראש: <span>פריקה יומית</span></h1>
       <p class="lead-manifesto">
-        כתיבת פריקה יומית (Brain Dump) היא <strong>פרוטוקול של היגיינה מנטלית</strong> שמטרתו אחת: 
-        <strong>ריקון מכני וחד-כיווני</strong> של עומס קוגניטיבי מהמוח ישירות אל הדף, 
-        מתוך ידיעה מוחלטת שהטקסט מיועד להשמדה מיידית מבלי שאיש – כולל אתם – יקרא אותו שוב.
+        זו לא עוד רשימת משימות. זו מדיטציה לראש.<br>
+        אתם מרוקנים עומס מהמוח ישירות אל הדף.<br>
+        <strong>והרעש? לפח. יחד עם הדף.</strong> בלי שאיש, כולל אתכם, יקרא אותו שוב.
       </p>
     </header>
 
@@ -885,7 +847,7 @@
             <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
           </svg>
         </div>
-        <h2 class="section-title">עקרונות היסוד של הפריקה</h2>
+        <h2 class="section-title">איך מרוקנים את הראש. ארבעה כללים:</h2>
       </div>
 
       <div class="principles-grid">
@@ -893,10 +855,10 @@
         <article class="principle-item">
           <div class="principle-header">
             <span class="brass-bullet"></span>
-            <h3 class="principle-name">כתיבה מכנית ללא סינון</h3>
+            <h3 class="principle-name">כתיבה מכנית בלי סינון</h3>
           </div>
           <p class="principle-desc">
-            פולטים על הדף כל מחשבה, שיפוט, קללה, חרדה או שטות שעוברת בראש, בדיוק בצורה הגולמית שבה היא מופיעה.
+            אתם פולטים אל הדף כל מחשבה, שיפוט, קללה, חרדה או שטות שעוברת בראש. בדיוק בצורה הגולמית שהיא מופיעה.
           </p>
         </article>
 
@@ -904,10 +866,10 @@
         <article class="principle-item">
           <div class="principle-header">
             <span class="brass-bullet"></span>
-            <h3 class="principle-name">אפס שיפוטיות ועריכה</h3>
+            <h3 class="principle-name">אפס עריכה ושיפוטיות</h3>
           </div>
           <p class="principle-desc">
-            אין צורך לפסק, לתקן שגיאות כתיב, לנסח יפה או לשמור על היגיון פנימי. זו אינה יצירה ספרותית ואינו יומן אישי.
+            אתם לא מפסקים, לא מתקנים שגיאות כתיב, לא מנסחים יפה ולא שומרים על היגיון. זה לא יומן אישי. זו לא ספרות.
           </p>
         </article>
 
@@ -918,7 +880,7 @@
             <h3 class="principle-name">איסור קריאה חוזרת</h3>
           </div>
           <p class="principle-desc">
-            העין לא חוזרת אחורה לקרוא שורות קודמות. המטרה היא להוציא החוצה, לא לעבד או לנתח.
+            העין לא חוזרת אחורה לשורות קודמות. המטרה היא להוציא החוצה. לא לנתח.
           </p>
         </article>
 
@@ -929,7 +891,7 @@
             <h3 class="principle-name">השמדה מלאה</h3>
           </div>
           <p class="principle-desc">
-            ברגע שהעט מורם, הדף נתלש, נקרע ונזרק לפח. פעולת ההשלכה היא חלק מהותי מהפרוטוקול – היא מאותתת למערכת העצבים שהמטען נפרק והלולאה נסגרה.
+            הרמתם את העט? הדף נתלש, נקרע ונזרק לפח. הזריקה מאותתת למערכת העצבים שהמטען ירד והלולאה נסגרה.
           </p>
         </article>
       </div>
@@ -951,7 +913,7 @@
       <div class="tip-body">
         <h3 class="tip-label">טיפ פרקטי: מחברת ספירלה</h3>
         <p class="tip-content">
-          מומלץ להקצות לתהליך מחברת ספירלה פשוטה. ספירלת המתכת מאפשרת לתלוש דפים במהירות, בתנועה חלקה וללא התנגדות פיזית, מבלי לפרק את שדרת המחברת, מה שמקל על הפיכת התלישה וההשלכה לאקט אוטומטי ומשחרר.
+          אתם מקצים לתרגיל מחברת ספירלה פשוטה. הספירלה מאפשרת לתלוש דפים במהירות ובתנועה חלקה, בלי לפרק את המחברת. כך התלישה והזריקה הופכות לפעולה אוטומטית ומשחררת.
         </p>
       </div>
     </aside>
@@ -969,7 +931,7 @@
             <polyline points="3 18 4 19 6 17"></polyline>
           </svg>
         </div>
-        <h2 class="section-title">פרוטוקול ביצוע שלב-אחר-שלב</h2>
+        <h2 class="section-title">שלושה צעדים. עשר דקות. ראש שקט.</h2>
       </div>
 
       <div class="protocol-steps">
@@ -977,9 +939,9 @@
         <div class="step-card">
           <div class="step-medallion">1</div>
           <div class="step-body">
-            <h3 class="step-title">הקצבת זמן מוגדרת</h3>
+            <h3 class="step-title">זמן מוגדר</h3>
             <p class="step-text">
-              מכוונים טיימר ל-5 עד 10 דקות (בבוקר לפינוי עומסים לפני תחילת העבודה, או בלילה להרגעת התודעה).
+              אתם מכוונים טיימר ל-5 עד 10 דקות. בבוקר כדי לנקות עומסים לפני העבודה, או בלילה כדי להשקיט את הראש.
             </p>
           </div>
         </div>
@@ -990,7 +952,7 @@
           <div class="step-body">
             <h3 class="step-title">תנועת יד רציפה</h3>
             <p class="step-text">
-              כותבים ברצף בלי להרים את העט מהדף. אם המוח "נתקע", כותבים שוב ושוב: <code>"אין לי מה לכתוב, אין לי מה לכתוב"</code> עד שהמחשבה הבאה צפה מעצמה.
+              אתם כותבים ברצף בלי להרים את העט מהדף. נתקעתם? כותבים שוב ושוב: <code>אין לי מה לכתוב, אין לי מה לכתוב</code> - עד שהמחשבה הבאה צפה לבד.
             </p>
           </div>
         </div>
@@ -999,9 +961,9 @@
         <div class="step-card">
           <div class="step-medallion">3</div>
           <div class="step-body">
-            <h3 class="step-title">תלישה והשלכה</h3>
+            <h3 class="step-title">תלישה וזריקה</h3>
             <p class="step-text">
-              עם הצלצול, תולשים את הדף מהספירלה, מקמטים או קורעים אותו לשניים, ומשליכים ישר לפח האשפה.
+              הטיימר מצלצל? אתם תולשים את הדף, מקמטים או קורעים לשניים, וזורקים ישר לפח.
             </p>
           </div>
         </div>
@@ -1014,7 +976,7 @@
             <circle cx="12" cy="12" r="10"></circle>
             <polyline points="12 6 12 12 16 14"></polyline>
           </svg>
-          <span>טיימר לשולחן העבודה — מכוונים, מניחים בצד וכותבים בעט על הדף:</span>
+          <span>טיימר לשולחן העבודה - אתם מכוונים, מניחים בצד וכותבים בעט על הדף:</span>
         </div>
 
         <div class="timer-presets">
@@ -1026,7 +988,7 @@
         <div class="timer-display" id="timerDisplay">05:00</div>
 
         <div class="timer-controls">
-          <button class="timer-btn primary" id="timerToggle" onclick="toggleTimer()">התחל סשן כתיבה</button>
+          <button class="timer-btn primary" id="timerToggle" onclick="toggleTimer()">הפעל טיימר</button>
           <button class="timer-btn secondary" onclick="resetTimer()">איפוס</button>
         </div>
       </div>
@@ -1044,7 +1006,7 @@
             <polyline points="10 9 9 9 8 9"></polyline>
           </svg>
         </div>
-        <h2 class="section-title">דוגמאות לאיך נראית פריקה על הדף</h2>
+        <h2 class="section-title">ככה זה נראה על הדף</h2>
       </div>
 
       <!-- Example 1 -->
@@ -1053,10 +1015,10 @@
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" color="var(--brass-dark)">
             <polyline points="9 18 15 12 9 6"></polyline>
           </svg>
-          דוגמה 1: עומס תפעולי ומשימות שלוחצות על הראש
+          דוגמה 1: עומס ומשימות שלוחצות על הראש
         </h3>
         <blockquote class="example-quote">
-          "נמאס לי מהטלפונים האלה, למה כולם נזכרים בי בבת אחת. חייב להתקשר לרואה חשבון אבל אין לי כוח לשמוע אותו בכלל. מתי אני מספיק לסיים את המצגת? זה יושב עליי כמו אבן. הראש שלי מרגיש כמו דייסה, עוד כוס קפה לא תעזור פה. שכחתי לקנות חלב. למה אני תמיד דוחה את הדברים האלה לרגע האחרון? פשוט שיעזבו אותי בשקט היום."
+          נמאס לי מהטלפונים האלה, למה כולם נזכרים בי בבת אחת. חייב להתקשר לרואה חשבון אבל אין לי כוח לשמוע אותו בכלל. מתי אני מספיק לסיים את המצגת? זה יושב עליי כמו אבן. הראש שלי מרגיש כמו דייסה, עוד כוס קפה לא תעזור פה. שכחתי לקנות חלב. למה אני תמיד דוחה את הדברים האלה לרגע האחרון? פשוט שיעזבו אותי בשקט היום.
         </blockquote>
       </div>
 
@@ -1066,10 +1028,10 @@
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" color="var(--brass-dark)">
             <polyline points="9 18 15 12 9 6"></polyline>
           </svg>
-          דוגמה 2: פריקת כעס, ביקורת פנימית ושיפוטיות
+          דוגמה 2: כעס וביקורת פנימית
         </h3>
         <blockquote class="example-quote">
-          "אני כל כך כועס על איך שהפגישה הזו נגמרה. יצאתי קטן, פשוט שתקתי ולא אמרתי את מה שחשבתי באמת. שונא את התגובה הזו שלי. תמיד נזכר באיחור מה היה נכון לעשות. מרגיש תסכול עצום. הכל מעצבן אותי עכשיו, אפילו הרעש של המזגן. שחרר מזה כבר, שחרר, שחרר. אין לי כוח להעמיד פנים שהכל טוב."
+          אני כל כך כועס על איך שהפגישה הזו נגמרה. יצאתי קטן, פשוט שתקתי ולא אמרתי את מה שחשבתי באמת. שונא את התגובה הזו שלי. תמיד נזכר באיחור מה היה נכון לעשות. מרגיש תסכול עצום. הכל מעצבן אותי עכשיו, אפילו הרעש של המזגן. שחרר מזה כבר, שחרר, שחרר. אין לי כוח להעמיד פנים שהכל טוב.
         </blockquote>
       </div>
     </section>
@@ -1082,11 +1044,11 @@
             <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
           </svg>
         </div>
-        <h2 class="section-title">המנגנון הפסיכולוגי של הפח</h2>
+        <h2 class="section-title">למה דווקא הפח?</h2>
       </div>
 
       <p style="margin-bottom: 1.25rem; font-size: 1.05rem; color: var(--night-primary); font-weight: 600;">
-        כשהתודעה יודעת בוודאות שהדף מושמד תוך דקות:
+        כשהמוח יודע בוודאות שהדף מושמד תוך דקות:
       </p>
 
       <div class="psych-points">
@@ -1099,9 +1061,9 @@
             </svg>
           </div>
           <div>
-            <h3 class="psych-title">מוסר מנגנון ההגנה</h3>
+            <h3 class="psych-title">יורדות ההגנות</h3>
             <p class="psych-text">
-              אין חשש שמישהו ימצא את הדף או ישפוט את התוכן. זה מאפשר <strong>כנות רדיקלית</strong> שאינה מתאפשרת בשום פורמט אחר.
+              אתם לא מפחדים שמישהו ימצא את הדף או ישפוט אתכם. כאן נפתחת <strong>כנות אמיתית</strong> שלא קיימת בשום מקום אחר.
             </p>
           </div>
         </div>
@@ -1114,9 +1076,9 @@
             </svg>
           </div>
           <div>
-            <h3 class="psych-title">מתרוקן זיכרון העבודה (Working Memory)</h3>
+            <h3 class="psych-title">זיכרון העבודה מתפנה</h3>
             <p class="psych-text">
-              המוח מפסיק להחזיק את המחשבות ב"לולאות פתוחות" כדי לא לשכוח אותן. עצם הרישום הפיזי מרגיע את מנגנון הדריכות הפנימי ומאפשר בהירות מחשבתית מיידית.
+              המוח מפסיק להחזיק מחשבות בלולאות פתוחות כדי לא לשכוח אותן. הרישום הפיזי מרגיע את הדריכות ומשאיר ראש צלול.
             </p>
           </div>
         </div>
@@ -1126,9 +1088,48 @@
       <div class="closing-box">
         <span class="closing-icon" role="img" aria-label="רוגע">✨</span>
         <p class="closing-text">
-          מומלץ להגדיר לכם 10 דקות בסוף כל יום, עם טיימר, ולתת למוחכם לשחרר ולהירגע. אתם תודו לי 😊
+          10 דקות בסוף כל יום, עם טיימר. תנו לראש לשחרר ולהירגע. אתם תודו לי 😊
         </p>
       </div>
+    </section>
+
+    <!-- Laser Coaching CTA -->
+    <section class="laser-cta-section" aria-labelledby="laser-cta-title">
+      <div class="laser-cta-copy">
+        <span class="laser-cta-eyebrow">מוכן לצעד הבא שלך?</span>
+        <h2 id="laser-cta-title" class="laser-cta-title">
+          שחררת כל מה שישב לך על הראש לדף ולפח.<br>
+          וזה עדיין יושב עליך?
+        </h2>
+        <p class="laser-cta-text">
+          קראת עליי. הבנת שאני כאן בשבילך.<br>
+          ללוות אותך במקומות שאיש לא ליווה אותי.<br>
+          <strong>אימון לייזר. פגישה אחת ממוקדת בזום. 180 ש״ח.</strong><br>
+          מלא פרטים למטה. נקבע פגישה. וביחד נשחרר את מה שממשיך לשבת עליך.
+        </p>
+      </div>
+
+      <form class="funnel-form" data-laser-cta-form data-source-guide="brain-dump-guide.html" novalidate>
+        <div class="funnel-form-alert" role="alert" aria-live="assertive"></div>
+        <div class="funnel-fields">
+          <div class="funnel-field">
+            <label for="bd-cta-name" class="funnel-label">שם מלא<span class="funnel-req" aria-hidden="true">*</span></label>
+            <input id="bd-cta-name" name="name" type="text" class="funnel-input" data-field="name" autocomplete="name" required aria-required="true" aria-describedby="bd-cta-name-err" placeholder="השם המלא שלך">
+            <span id="bd-cta-name-err" class="funnel-error" data-error-for="name"></span>
+          </div>
+          <div class="funnel-field">
+            <label for="bd-cta-email" class="funnel-label">מייל<span class="funnel-req" aria-hidden="true">*</span></label>
+            <input id="bd-cta-email" name="email" type="text" inputmode="email" class="funnel-input" data-field="email" autocomplete="email" required aria-required="true" aria-describedby="bd-cta-email-err" placeholder="name@example.com">
+            <span id="bd-cta-email-err" class="funnel-error" data-error-for="email"></span>
+          </div>
+          <div class="funnel-field">
+            <label for="bd-cta-phone" class="funnel-label">טלפון<span class="funnel-req" aria-hidden="true">*</span></label>
+            <input id="bd-cta-phone" name="phone" type="text" inputmode="tel" class="funnel-input" data-field="phone" autocomplete="tel" required aria-required="true" aria-describedby="bd-cta-phone-err" placeholder="050-0000000">
+            <span id="bd-cta-phone-err" class="funnel-error" data-error-for="phone"></span>
+          </div>
+        </div>
+        <button type="submit" class="funnel-submit is-locked" aria-disabled="true">כן! מוכן לקחת אותי ברצינות</button>
+      </form>
     </section>
 
     <!-- Footer & Copyright -->
@@ -1136,20 +1137,20 @@
       <div class="copyright-box">
         <div class="copyright-head">
           <span class="copyright-badge" aria-label="זכויות יוצרים">&copy;</span>
-          <span class="copyright-holder">כל הזכויות שמורות לאסף מורן &middot; <a href="https://asafmoran.co.il" target="_blank" rel="noopener">asafmoran.co.il</a></span>
+          <span class="copyright-holder">כל הזכויות שמורות לאסף מורן &middot; <a href="index.html">asafmoran.co.il</a></span>
         </div>
         <p class="copyright-legal">
-          אין להעתיק, להפיץ, לפרסם, לשדר, ולעשות כל פעולה אחרת ללא אישור בכתב ומראש מאסף מורן באמצעות <a href="https://asafmoran.co.il/#contact" target="_blank" rel="noopener">עמוד צור קשר באתר</a>.
+          אין להעתיק, להפיץ, לפרסם, לשדר או לעשות שימוש אחר ללא אישור מראש ובכתב מאסף מורן דרך <a href="index.html#contact">עמוד צור קשר באתר</a>.
         </p>
         <p class="disclaimer-note">
-          מדריך זה הינו כלי להיגיינה מנטלית אישית ואינו תחליף לייעוץ רפואי או פסיכולוגי.
+          אימון הוא לא טיפול פסיכולוגי, לא טיפול פסיכיאטרי ולא ייעוץ רפואי. והוא לא תחליף להם.
         </p>
       </div>
     </footer>
 
     <!-- Fixed Print Footer for every physical printed page -->
     <div class="print-page-footer" aria-hidden="true">
-      &copy; כל הזכויות שמורות לאסף מורן asafmoran.co.il | אין להעתיק, להפיץ, לפרסם, לשדר, ולעשות כל פעולה אחרת ללא אישור בכתב ומראש מאסף מורן באמצעות עמוד צור קשר באתר
+      &copy; כל הזכויות שמורות לאסף מורן asafmoran.co.il | מדיטציה לראש | אין להעתיק ללא אישור מראש
     </div>
 
   </main>
@@ -1218,7 +1219,7 @@
       isRunning = false;
       remainingSeconds = totalSeconds;
       updateDisplay();
-      toggleBtn.textContent = "התחל סשן כתיבה";
+      toggleBtn.textContent = "הפעל טיימר";
       toggleBtn.classList.add("primary");
       toggleBtn.classList.remove("secondary");
     }
@@ -1294,7 +1295,8 @@
       });
     })();
   </script>
+  <script src="assets/js/config.js"></script>
   <script src="assets/js/accessibility.js"></script>
-  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/guide-funnel.js"></script>
 </body>
 </html>

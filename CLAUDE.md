@@ -12,7 +12,7 @@ Guidance for Claude Code when working in this repository.
 and business. Static HTML/CSS/JS, no build step, six languages, three coaching packages that all
 funnel to a pre-filled WhatsApp message.
 
-Three pages: `index.html` (everything), `privacy.html`, `accessibility.html`.
+Pages: `index.html`, `privacy.html`, `accessibility.html`, `suitability.html`, `mentoring-packages.html`, `services.html`, `credentials.html`, `videos.html`.
 
 ## No toolchain — this is deliberate
 
@@ -150,7 +150,7 @@ for bringing an interpreter at their own expense.
 **Hours** (Sun–Thu both): business hours **9:00–15:00**; WhatsApp text support **15:00–20:00**.
 He noted these depend on circumstances, being self-employed — treat them as current, not fixed.
 
-Tagline: **אימון לבהירות שממקסמת תוצאות**. It sits in the footer and in the JSON-LD `slogan`,
+Tagline: **מתקיעות - לפעולה**. It sits in the footer and in the JSON-LD `slogan`,
 deliberately **not** in the header — he asked for it out of the header, and the keywords are
 already carried by the title, description, H1 and structured data.
 

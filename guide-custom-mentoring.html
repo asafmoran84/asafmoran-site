@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>מנטורינג בהזמנה אישית: עקרונות המפתח לפעולה והצלחה | אסף מורן</title>
+  <meta name="description" content="מדריך מעשי מבית אסף מורן המזקק את עקרונות המפתח של גדולי המנטורים והחוקרים בעולם: הרגלים אטומיים, קבלת החלטות, ניהול זמן, מיינדסט וחוסן אישי.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/accessibility.css">
+  <style>
+    :root {
+      --bg-base: #FBF9F5;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F5F1E8;
+      --bg-brass-wash: #FAF4E6;
+      --bg-quote: #F8F5EE;
+      --night-primary: #14313B;
+      --night-body: #1E293B;
+      --night-secondary: #475569;
+      --night-muted: #64748B;
+      --brass-dark: #785415;
+      --brass-core: #9E7428;
+      --brass-rich: #B88E3E;
+      --brass-light: #D4AF37;
+      --brass-border: #DECFAA;
+      --brass-border-subtle: rgba(184, 142, 62, 0.22);
+      --grad-brass: linear-gradient(135deg, #7A5716 0%, #B88E3E 50%, #9E7428 100%);
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-xl: 26px;
+      --shadow-soft: 0 4px 20px -2px rgba(20, 49, 59, 0.05), 0 2px 6px rgba(184, 142, 62, 0.06);
+      --shadow-card: 0 10px 30px -4px rgba(20, 49, 59, 0.07), 0 2px 8px rgba(184, 142, 62, 0.08);
+      --shadow-hover: 0 14px 34px -4px rgba(20, 49, 59, 0.12), 0 4px 12px rgba(184, 142, 62, 0.14);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; scroll-behavior: smooth; background-color: var(--bg-base); color: var(--night-body); }
+    body {
+      font-family: "Heebo", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.8;
+      min-height: 100vh;
+      background: radial-gradient(ellipse 90% 50% at 50% -5%, #F5EEE1 0%, transparent 70%), var(--bg-base);
+      padding: 1.5rem 1.25rem 5rem;
+      position: relative;
+    }
+    .container { position: relative; z-index: 1; max-width: 860px; margin-inline: auto; }
+    
+    .source-basis-banner {
+      background: #14313B;
+      color: #FAF4E5;
+      padding: 0.9rem 1.4rem;
+      text-align: center;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: 0.03em;
+      border: 1.5px solid var(--brass-rich);
+      border-radius: var(--radius-md);
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .top-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--brass-border);
+      color: var(--brass-dark);
+      padding: 0.5rem 1.15rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: var(--shadow-soft);
+      transition: all 0.2s ease;
+    }
+    .action-btn:hover { background: var(--bg-brass-wash); border-color: var(--brass-rich); transform: translateY(-1px); }
+
+    .guide-header {
+      text-align: center;
+      padding: 3.25rem 2.25rem 2.75rem;
+      border-radius: var(--radius-xl);
+      background: var(--bg-surface);
+      border: 1px solid var(--brass-border);
+      box-shadow: var(--shadow-card);
+      margin-bottom: 2.25rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .guide-header::after {
+      content: "";
+      position: absolute;
+      top: 0; right: 15%; left: 15%; height: 3.5px;
+      background: var(--grad-brass);
+    }
+    .header-badge {
+      display: inline-block;
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--brass-dark);
+      background: var(--bg-brass-wash);
+      border: 1px solid var(--brass-border);
+      padding: 0.35rem 1.1rem;
+      border-radius: 99px;
+      margin-bottom: 1rem;
+    }
+    .guide-title {
+      font-family: "Heebo", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: clamp(2.1rem, 4.5vw, 2.9rem);
+      font-weight: 900;
+      color: var(--night-primary);
+      line-height: 1.25;
+      margin-bottom: 1.25rem;
+    }
+    .guide-title span {
+      background: var(--grad-brass);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .guide-lead {
+      font-size: 1.15rem;
+      line-height: 1.85;
+      color: var(--night-body);
+      max-width: 740px;
+      margin-inline: auto;
+    }
+    .guide-lead strong { color: var(--brass-dark); }
+
+    .section-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--brass-border);
+      border-radius: var(--radius-lg);
+      padding: 2.25rem;
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow-card);
+      transition: box-shadow 0.25s ease;
+    }
+    .section-card:hover { box-shadow: var(--shadow-hover); }
+
+    .step-banner {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      margin-bottom: 1.5rem;
+      border-bottom: 2px solid var(--bg-subtle);
+      padding-bottom: 1.25rem;
+    }
+    .step-number {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--night-primary);
+      border: 2px solid var(--brass-rich);
+      display: grid;
+      place-items: center;
+      font-family: "Heebo", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-weight: 900;
+      font-size: 1.4rem;
+      color: #FAF4E5;
+      flex-shrink: 0;
+    }
+    .step-info h2 {
+      font-family: "Heebo", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--night-primary);
+      line-height: 1.25;
+      margin-bottom: 0.25rem;
+    }
+    .step-info p { font-size: 0.98rem; color: var(--night-secondary); }
+
+    .quote-box {
+      background: linear-gradient(135deg, #FFFDF8 0%, #FAF4E5 100%);
+      border: 1.5px solid var(--brass-border);
+      border-right: 5px solid var(--brass-rich);
+      border-radius: var(--radius-md);
+      padding: 1.4rem 1.6rem;
+      margin: 1.5rem 0;
+      box-shadow: var(--shadow-soft);
+    }
+    .quote-text {
+      font-family: "Heebo", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 1.18rem;
+      font-weight: 700;
+      line-height: 1.65;
+      color: var(--night-primary);
+      margin-bottom: 0.6rem;
+    }
+    .quote-author {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--brass-dark);
+      text-align: left;
+      direction: ltr;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+    @media (min-width: 680px) { .feature-grid { grid-template-columns: 1fr 1fr; } }
+    .feature-item {
+      background: var(--bg-subtle);
+      border: 1px solid var(--brass-border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+    }
+    .feature-item h3 {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--night-primary);
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .feature-item p { font-size: 0.96rem; margin-bottom: 0; color: var(--night-secondary); }
+
+    .exercise-box {
+      background: #FDFBF7;
+      border: 1.5px dashed var(--brass-rich);
+      border-radius: var(--radius-md);
+      padding: 1.5rem 1.75rem;
+      margin: 1.75rem 0 0.5rem;
+    }
+    .exercise-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--brass-dark);
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .exercise-list { list-style: none; padding: 0; }
+    .exercise-list li {
+      position: relative;
+      padding-inline-start: 1.6rem;
+      margin-bottom: 0.65rem;
+      font-size: 0.98rem;
+    }
+    .exercise-list li::before {
+      content: "✔";
+      position: absolute;
+      inset-inline-start: 0;
+      color: var(--brass-core);
+      font-weight: 900;
+    }
+
+    .cta-footer-card {
+      text-align: center;
+      background: var(--night-primary);
+      color: #FAF4E5;
+      border-radius: var(--radius-xl);
+      padding: 3rem 2rem;
+      margin-top: 3rem;
+      border: 2px solid var(--brass-rich);
+      box-shadow: var(--shadow-card);
+    }
+    .cta-footer-card h2 {
+      font-family: "Heebo", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      color: #FFFFFF;
+    }
+    .cta-footer-card p {
+      max-width: 600px;
+      margin: 0 auto 1.75rem;
+      color: #CBD5E1;
+      font-size: 1.05rem;
+    }
+    .btn-wa {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: #25D366;
+      color: #FFFFFF;
+      padding: 0.85rem 2rem;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      text-decoration: none;
+      transition: all 0.25s ease;
+      box-shadow: 0 4px 15px rgba(37, 211, 102, 0.35);
+    }
+    .btn-wa:hover {
+      background: #1EBE5D;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 22px rgba(37, 211, 102, 0.45);
+    }
+    .disclaimer-box {
+      margin-top: 2rem;
+      font-size: 0.84rem;
+      color: #94A3B8;
+      line-height: 1.6;
+      border-top: 1px solid rgba(255,255,255,0.12);
+      padding-top: 1.25rem;
+      max-width: 680px;
+      margin-inline: auto;
+    }
+  </style>
+  <script src="assets/js/guide-guard.js"></script>
+</head>
+<body>
+  <div class="container">
+    
+    <div class="source-basis-banner">
+      ### מבוסס על הקובץ: מנטורינג בהזמנה אישית הדרך שלך לגרום לדברים לקרות ###
+    </div>
+
+    <div class="top-actions">
+      <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
+        <a href="index.html#guide" class="action-btn">
+          <span>חזרה למדריכים</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        </a>
+        <a href="guides-collection.html" class="action-btn">
+          <span>ריכוז כל המדריכים</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+        </a>
+      </div>
+      <button onclick="window.print()" class="action-btn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+        <span>הדפסה ושמירה</span>
+      </button>
+    </div>
+
+    <header class="guide-header">
+      <span class="header-badge">מנטורינג מבוסס תוצאות</span>
+      <h1 class="guide-title">מה למדתי מהמנטורים ששינו למיליונים את חייהם: <span>עקרונות המפתח לפעולה</span></h1>
+      <p class="guide-lead">
+        לגרום לדברים לקרות אינו עניין של מזל עיוור, אלא של <strong>אימוץ מודלים מוכחים, הרגלים יומיומיים ומשמעת אישית</strong>.
+        מדריך זה מזקק את עקרונות הליבה של גדולי המנטורים, החוקרים ומובילי הביצוע בעולם, ומתרגם אותם לארגז כלים אימוני ממוקד, מדוד ויישומי.
+      </p>
+    </header>
+
+    <!-- Mentor 1: Tony Robbins -->
+    <section class="section-card">
+      <div class="step-banner">
+        <div class="step-number">01</div>
+        <div class="step-info">
+          <h2>טוני רובינס: ריבונות אישית וכוח ההכרעה</h2>
+          <p>ההחלטות היומיומיות שלך מעצבות את המציאות ולא הנסיבות שסביבך</p>
+        </div>
+      </div>
+      <div class="card-body">
+        <p>
+          כולנו פוגשים מכשולים בלתי צפויים, אך מה שמבדיל בין מי שמתקדם למי שנשאר תקוע אינו מה שקורה לו - אלא האופן שבו הוא מחליט להגיב. 
+          כאשר אתה רואה בעצמך מנהיג ולא קורבן של המציאות, כל החלטה קטנה הופכת לכוח מניע.
+        </p>
+
+        <!-- VERBATIM QUOTE -->
+        <div class="quote-box">
+          <div class="quote-text">
+            ההחלטות שלך הן אלה שקובעות את העתיד שלך - לא הנסיבות שלך
+          </div>
+          <div class="quote-author">- טוני רובינס</div>
+        </div>
+
+        <div class="exercise-box">
+          <div class="exercise-title">תרגיל אימוני מנצח</div>
+          <ul class="exercise-list">
+            <li>זהה תחום אחד שבו אתה מרגיש תקוע בגלל הנסיבות (מעסיק, שוק, זמן).</li>
+            <li>קבל כעת החלטה אקטיבית אחת: מה הצעד המעשי שבשליטתך המלאה ושתוציא לפועל עוד היום?</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mentor 2: James Clear -->
+    <section class="section-card">
+      <div class="step-banner">
+        <div class="step-number">02</div>
+        <div class="step-info">
+          <h2>ג'יימס קליר: שיפור מצטבר והרגלים אטומיים</h2>
+          <p>הכוח של שיפור זעיר ועקבי מול אשליית הקפיצות הגדולות</p>
+        </div>
+      </div>
+      <div class="card-body">
+        <p>
+          הצלחה יציבה אינה תוצר של אירוע דרמטי חד-פעמי, אלא של מערכת הרגלים יומיומית. שיפור זעיר של אחוז בודד ביום מצטבר לתוצאה אדירה לאורך חודשים ושנים.
+        </p>
+
+        <!-- VERBATIM QUOTE -->
+        <div class="quote-box">
+          <div class="quote-text">
+            שיפור של 1% בכל יום - יוצר הצלחה ענקית לאורך זמן
+          </div>
+          <div class="quote-author">- ג'יימס קליר (הרגלים אטומיים)</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mentor 3: Brian Tracy -->
+    <section class="section-card">
+      <div class="step-banner">
+        <div class="step-number">03</div>
+        <div class="step-info">
+          <h2>בריאן טרייסי: מיקוד במהות וביעילות קשיחה</h2>
+          <p>לבלוע את הצפרדע - ביצוע המשימה החשובה ביותר בתחילת היום</p>
+        </div>
+      </div>
+      <div class="card-body">
+        <p>
+          ניהול זמן מוצלח הוא למעשה ניהול סדרי עדיפויות חסר פשרות. היכולת לבודד את המשימה המרכזית שמשפיעה ביותר על התוצאות שלך ולהשלים אותה ללא הסחות דעת היא המפתח ליעילות מקסימלית.
+        </p>
+
+        <!-- VERBATIM QUOTE -->
+        <div class="quote-box">
+          <div class="quote-text">
+            תמקד את האנרגיה שלך במה שחשוב
+          </div>
+          <div class="quote-author">- בריאן טרייסי</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mentor 4: Gary Vaynerchuk & Jack Canfield -->
+    <section class="section-card">
+      <div class="step-banner">
+        <div class="step-number">04</div>
+        <div class="step-info">
+          <h2>גארי ויינרצ'וק וג'ק קנפילד: אומץ לבקש ושחרור מדעות של אחרים</h2>
+          <p>התגברות על הפחד מדחייה ופתיחת דלתות להזדמנויות</p>
+        </div>
+      </div>
+      <div class="card-body">
+        <p>
+          רוב האנשים נשארים במקום לא מחוסר כישרון, אלא מתוך דאגה משתקת ממה שאחרים יגידו עליהם, או מחשש לקבל תשובה שלילית. 
+          מי שמעז לבקש, ליזום ולהציע את שירותיו - זוכה בהזדמנויות הגדולות ביותר.
+        </p>
+
+        <!-- VERBATIM QUOTES -->
+        <div class="quote-box">
+          <div class="quote-text">
+            כשאתה מפסיק לדאוג מה אנשים יגידו - אתה מתחיל לחיות באמת
+          </div>
+          <div class="quote-author">- גארי ויינרצ'וק</div>
+        </div>
+
+        <div class="quote-box">
+          <div class="quote-text">
+            תמיד בקש את מה שאתה רוצה - גם אם יש סיכוי שתקבל 'לא'!
+          </div>
+          <div class="quote-author">- ג'ק קנפילד (מרק עוף לנשמה)</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mentor 5: Mel Robbins & Carol Dweck -->
+    <section class="section-card">
+      <div class="step-banner">
+        <div class="step-number">05</div>
+        <div class="step-info">
+          <h2>מל רובינס וקרול דווק: כלל 5 השניות ומיינדסט של צמיחה</h2>
+          <p>עקיפת מנגנון ההיסוס של המוח ופיתוח גמישות קוגניטיבית</p>
+        </div>
+      </div>
+      <div class="card-body">
+        <p>
+          כאשר עולה בך דחף לפעול (להתקשר, לקום, להתחיל לכתוב), יש לך חלון של חמש שניות לפני שהמוח מייצר תירוצים ופחדים. 
+          ספירה לאחור: 5, 4, 3, 2, 1 - ותנועה מיידית מונעת קיפאון מנטלי.
+        </p>
+
+        <!-- VERBATIM QUOTE -->
+        <div class="quote-box">
+          <div class="quote-text">
+            ההצלחה לא מגיעה ממה שאתה עושה לעיתים רחוקות, אלא ממה שאתה עושה כל יום
+          </div>
+          <div class="quote-author">- דרן הארדי</div>
+        </div>
+
+        <div class="quote-box">
+          <div class="quote-text">
+            המוח שלך כמו שריר - מה שאתה מתאמן עליו, הוא יתחזק
+          </div>
+          <div class="quote-author">- ג'ים קוויק</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mentor 6: Oprah Winfrey & Hal Elrod -->
+    <section class="section-card">
+      <div class="step-banner">
+        <div class="step-number">06</div>
+        <div class="step-info">
+          <h2>אופרה ווינפרי והאל אלרוד: שגרת בוקר ואמונת הליבה</h2>
+          <p>איך עיצוב ההתחלה של היום מגדיר את כל מהלך חייך</p>
+        </div>
+      </div>
+      <div class="card-body">
+        <p>
+          האופן שבו אתה פותח את השעה הראשונה של היום מכתיב את רמת הנוכחות, השלווה והמיקוד שלך. 
+          פתיחת בוקר מכוונת - ללא טלפונים, עם תנועה, שקט וכתיבת יעדים - הופכת אותך למנהל היום במקום לנגרר אחרי נסיבותיו.
+        </p>
+
+        <!-- VERBATIM QUOTES -->
+        <div class="quote-box">
+          <div class="quote-text">
+            הכוח שלך טמון במה שאתה בוחר להאמין בו
+          </div>
+          <div class="quote-author">- אופרה ווינפרי</div>
+        </div>
+
+        <div class="quote-box">
+          <div class="quote-text">
+            איך שהבוקר שלך נראה - ככה כל החיים שלך נראים!
+          </div>
+          <div class="quote-author">- האל אלרוד (בוקר טוב)</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 7: Action Blueprint -->
+    <section class="section-card">
+      <div class="step-banner">
+        <div class="step-number">07</div>
+        <div class="step-info">
+          <h2>ארגז הכלים המזוקק: מתווה עבודה שבועי</h2>
+          <p>הטמעת עקרונות המנטורינג בשגרת הפעולה השבועית שלך</p>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="feature-grid">
+          <div class="feature-item">
+            <h3><span>⚡</span> שעת פוקוס בוקר</h3>
+            <p>60 דקות על המשימה העסקית או האישית החשובה ביותר בלבד, לפני פתיחת דואר והודעות.</p>
+          </div>
+          <div class="feature-item">
+            <h3><span>🎯</span> חוק ה-1% היומי</h3>
+            <p>שדרוג קבוע של תהליך אחד: ייעול מסמך, סדר בשולחן, או שיחת משוב קצרה.</p>
+          </div>
+          <div class="feature-item">
+            <h3><span>🛡️</span> סינון שיפוטיות ורעשי רקע</h3>
+            <p>התמקדות מלאה במדדי הפעולה שלך במקום השוואה אינסופית לאחרים.</p>
+          </div>
+          <div class="feature-item">
+            <h3><span>🔄</span> תחקיר סופ״ש ממוקד</h3>
+            <p>סיכום הניצחונות הקטנים והגדרת הצעד הראשון המנצח לשבוע הבא.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA & Footer Section -->
+    <footer class="cta-footer-card">
+      <h2>רוצה תהליך מנטורינג אישי ממוקד תוצאות?</h2>
+      <p>
+        ידע ללא יישום נשאר תיאוריה. בוא נבנה יחד תוכנית עבודה אישית, עקבית ומחייבת שתביא את היעדים שלך לידי מימוש.
+      </p>
+      <a href="https://wa.me/972544601984?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%90%D7%A1%D7%A3%2C%20%D7%A7%D7%A8%D7%90%D7%AA%D7%99%20%D7%90%D7%AA%20%D7%9E%D7%93%D7%A8%D7%99%D7%9A%20%D7%94%D7%9E%D7%A0%D7%98%D7%95%D7%A8%D7%99%D7%A0%D7%92%20%D7%95%D7%90%D7%A0%D7%99%20%D7%A8%D7%95%D7%A6%D7%94%20%D7%9C%D7%AA%D7%90%D7%95%D7%9F%20%D7%A9%D7%99%D7%97%D7%AA%20%D7%94%D7%99%D7%9B%D7%A8%D7%95%D7%AA" class="btn-wa" target="_blank" rel="noopener noreferrer">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2z"/></svg>
+        <span>פנייה ישירה לאסף ב-WhatsApp</span>
+      </a>
+      <div class="disclaimer-box">
+        הבהרה: תהליך האימון אינו מהווה תחליף לייעוץ רפואי, פסיכולוגי או פסיכיאטרי. כל המידע והכלים המוצגים מיועדים לפיתוח אישי, בהירות מחשבתית ועשייה פרקטית מודעת.
+        <br>© כל הזכויות שמורות לאסף מורן.<br>כל ציטוט הובא כלשונו. משמעותו מעוגנת כזכויות יוצרים של הכותב, אסף מורן.
+      </div>
+    </footer>
+
+  </div>
+</body>
+</html>
